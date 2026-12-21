@@ -1,0 +1,37 @@
+{
+  "2": {
+    "graded": 93.72,
+    "strict": 88.57,
+    "planted": 99.38
+  },
+  "3": {
+    "graded": 99.32,
+    "strict": 99.72,
+    "planted": 100.0
+  },
+  "4": {
+    "graded": 98.08,
+    "strict": 96.5,
+    "planted": 100.0
+  },
+  "5": {
+    "graded": 100.0,
+    "strict": 100.0,
+    "planted": 100.0
+  },
+  "6": {
+    "graded": 91.25,
+    "strict": 83.33,
+    "planted": 100.0
+  },
+  "7": {
+    "graded": 98.95,
+    "strict": 100.0,
+    "planted": 100.0
+  },
+  "8": {
+    "graded": 98.5,
+    "strict": 99.04,
+    "planted": 100.0
+  }
+}

@@ -1,0 +1,4 @@
+{"src":"PR18-E1-35","agent":"A10","reads":["client_record"],"capsule":["CX014","CX048","CX102","CX136","CX138"]}
+{"src":"PR24-E1-04","agent":"A08","reads":["operational"],"capsule":["CX001","CX053","CX145"]}
+{"src":"PR25-E1-13","agent":"A08","reads":["client_record"],"capsule":["CX075","CX136"]}
+{"src":"PR37-E1-04","agent":"A08","reads":["client_record"],"capsule":["CX136","CX141","CX162"]}

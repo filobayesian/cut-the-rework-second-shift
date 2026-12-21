@@ -1,0 +1,121 @@
+{
+  "D01_identical_votes_job4": {
+    "minority_first": 0.0,
+    "minority_last": 1.0
+  },
+  "D01_public_scores_job4": {
+    "minority_first": {
+      "sources": [
+        "PR09-E1-02",
+        "PR09-E2-01",
+        "PR09-E3-01"
+      ],
+      "autonomy": [
+        0,
+        1,
+        1
+      ],
+      "validation_errors": [],
+      "graded": 99.87,
+      "strict": 99.76852
+    },
+    "minority_last": {
+      "sources": [
+        "PR09-E3-01",
+        "PR09-E2-01",
+        "PR09-E1-02"
+      ],
+      "autonomy": [
+        1,
+        1,
+        0
+      ],
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    }
+  },
+  "D01_job4_three_rows": [
+    {
+      "src": "PR09-E1-02",
+      "performer": "D2-R2",
+      "reviewer": "NONE",
+      "escalation": "D2-R5",
+      "autonomy": 0,
+      "triggers": [
+        "deadline_risk"
+      ],
+      "limit": 0,
+      "skill": "data_entry",
+      "level": 3,
+      "evidence": "any"
+    },
+    {
+      "src": "PR09-E2-01",
+      "performer": "D2-R2",
+      "reviewer": "NONE",
+      "escalation": "D2-R5",
+      "autonomy": 1,
+      "triggers": [
+        "deadline_risk"
+      ],
+      "limit": 0,
+      "skill": "data_entry",
+      "level": 3,
+      "evidence": "any"
+    },
+    {
+      "src": "PR09-E3-01",
+      "performer": "D2-R2",
+      "reviewer": "NONE",
+      "escalation": "D2-R5",
+      "autonomy": 1,
+      "triggers": [
+        "deadline_risk"
+      ],
+      "limit": 0,
+      "skill": "data_entry",
+      "level": 3,
+      "evidence": "any"
+    }
+  ],
+  "D03_new_reviewers": {
+    "PR38-C07": {
+      "performer": "D3-R5",
+      "reviewer": "D3-R5",
+      "accepted_as_is": true,
+      "accepted_with_deputy": false
+    },
+    "PR41-C09": {
+      "performer": "D3-R5",
+      "reviewer": "D3-R5",
+      "accepted_as_is": true,
+      "accepted_with_deputy": false
+    }
+  },
+  "D01_stop_after_reassignment": [
+    "PR23-C06",
+    "PR23-C07",
+    "PR47-C09"
+  ],
+  "D03_early_start": {
+    "value": 22241.7,
+    "rate12": 2471.3,
+    "live_volume": 12400,
+    "slips": 2,
+    "scheduled": 1,
+    "started": {
+      "PR16": 3
+    },
+    "ratio": 2.2291,
+    "rework": 0.15,
+    "adoption": -1.0
+  },
+  "T02_reference_plan": {
+    "support": 314,
+    "rate12": 56790.0,
+    "ratio": -0.6839,
+    "rework": 0.084,
+    "adoption": 1.0
+  }
+}

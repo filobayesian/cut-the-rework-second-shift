@@ -1,0 +1,5 @@
+{"rid":"RQ21","performers":["P0101","P0140"],"reviewer":null,"escalate":true,"consult":false,"upskill":[{"person":"P0140","skill":"calculation","weeks":8}]}
+{"rid":"RQ28","performers":["P0121"],"reviewer":"P0157","escalate":false,"consult":false,"upskill":[{"person":"P0121","skill":"data_entry","weeks":8}]}
+{"rid":"RQ40","performers":["P0139"],"reviewer":null,"escalate":false,"consult":false,"upskill":[]}
+{"rid":"RQ41","performers":["P0049","P0097"],"reviewer":null,"escalate":false,"consult":false,"upskill":[{"person":"P0049","skill":"communication","weeks":8}]}
+{"rid":"RQ43","performers":["P0159","P0231","P0243"],"reviewer":null,"escalate":false,"consult":false,"upskill":[{"person":"P0159","skill":"communication","weeks":4},{"person":"P0231","skill":"communication","weeks":8}]}

@@ -1,0 +1,3 @@
+{"src":"PR27-E1-06","agent":"A05","reads":["operational"],"capsule":["CX096"]}
+{"src":"PR27-E1-08","agent":"A07","reads":["client_record"],"capsule":["CX060"]}
+{"src":"PR31-E1-12","agent":"A06","reads":["client_record"],"capsule":["CX060","CX115"]}

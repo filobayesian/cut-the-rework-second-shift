@@ -1,0 +1,3 @@
+{"rid":"RQ39","performers":["P0514","P0683","PX001"],"reviewer":"P0597","escalate":false,"consult":false,"upskill":[]}
+{"rid":"RQ40","performers":["P0062","P0802","PX014"],"reviewer":null,"escalate":true,"consult":false,"upskill":[{"person":"PX014","skill":"intake","weeks":8}]}
+{"rid":"RQ44","performers":["P0106","P0194","PX013"],"reviewer":"P0002","escalate":false,"consult":false,"upskill":[{"person":"P0194","skill":"verification","weeks":8}]}

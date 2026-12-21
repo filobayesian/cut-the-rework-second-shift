@@ -1,0 +1,310 @@
+{
+  "companies": 18,
+  "validated_folders": 270,
+  "files": 3660,
+  "replayed": 180,
+  "repeats_equal_full": true,
+  "submission_sha256": "16f6dab3e9428d57a4ccd4b3724e50c7a5c33c1f98b101577c0fdb5fcd7a4001",
+  "by_arm": {
+    "full": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "fresh_replays": 18,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "off": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2168,
+      "teams_checked": 256,
+      "plans": 6,
+      "monthly_changes": 453,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "8f03b40da93050259f507c1697f8a804c089ff604a0c8e84aad4ea8c49a81549"
+    },
+    "on": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2174,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 451,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "782e00b134249c65d98ed9f3a22dd902d62c813ea652c3cc74a72bc107a9508b"
+    },
+    "card_off": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "fresh_replays": 18,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "untrained": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2097,
+      "capsules_checked": 2284,
+      "teams_checked": 252,
+      "plans": 6,
+      "monthly_changes": 489,
+      "stops": 107,
+      "fresh_replays": 18,
+      "sha256": "49174f4352caab71e65520b31da13959a57865ed92e9244c3a4d7ae6da2da48d"
+    },
+    "curve/n0": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2174,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 451,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "782e00b134249c65d98ed9f3a22dd902d62c813ea652c3cc74a72bc107a9508b"
+    },
+    "curve/n1": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2174,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 451,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "7b770d6e3029d833ebe963c62718b38c003e62f766eb82706e49b1d33490b9a1"
+    },
+    "curve/n3": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2174,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 451,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "7b770d6e3029d833ebe963c62718b38c003e62f766eb82706e49b1d33490b9a1"
+    },
+    "curve/n6": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2174,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 451,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "a3daab973832ef0d4af8ecc1a542591ec4866f0fbdc6a659b15d222f92c2a799"
+    },
+    "curve/n12": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2107,
+      "capsules_checked": 2175,
+      "teams_checked": 248,
+      "plans": 6,
+      "monthly_changes": 452,
+      "stops": 99,
+      "fresh_replays": 18,
+      "sha256": "0686d98c3ca4f41bcd4a6df03413117be1970d97fbaabec9b15fc85dd224c517"
+    },
+    "runs/1": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "runs/2": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "runs/3": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "runs/4": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    },
+    "runs/5": {
+      "files": 244,
+      "official_folders": 18,
+      "drafts": 3050,
+      "contracts_checked": 2095,
+      "capsules_checked": 2171,
+      "teams_checked": 247,
+      "plans": 6,
+      "monthly_changes": 435,
+      "stops": 105,
+      "sha256": "40abf0a90c2c5d72fff732c047e31fa726a14754bd897dab3c8b233b9d3395e3"
+    }
+  },
+  "official_stability": {
+    "R01": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0,
+        "job4": 1.0,
+        "job5": 1.0,
+        "job6": 1.0
+      }
+    },
+    "R02": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0,
+        "job4": 1.0,
+        "job5": 1.0,
+        "job6": 1.0
+      }
+    },
+    "R03": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0,
+        "job4": 1.0,
+        "job5": 1.0,
+        "job6": 1.0
+      }
+    },
+    "R04": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0,
+        "job4": 1.0,
+        "job5": 1.0,
+        "job6": 1.0
+      }
+    },
+    "R05": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    },
+    "R06": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    },
+    "R07": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0
+      }
+    },
+    "R08": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job3": 1.0
+      }
+    },
+    "R09": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job4": 1.0
+      }
+    },
+    "R10": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job4": 1.0
+      }
+    },
+    "R11": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job5": 1.0
+      }
+    },
+    "R12": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job5": 1.0
+      }
+    },
+    "R13": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job6": 1.0
+      }
+    },
+    "R14": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {
+        "job6": 1.0
+      }
+    },
+    "R15": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    },
+    "R16": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    },
+    "R17": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    },
+    "R18": {
+      "runs": 5,
+      "share_of_rows_identical_in_every_run": {}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Second Shift
+Copyright 2026 Filippo Gombac
+
+This entry incorporates the public vocabulary in vocabulary.json from
+baselines/train_vocab.json in Cut the Rework 2, Round A.
+Copyright 2026 WORK-SELF Ltd. Licensed under Apache License 2.0.
+https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a
+
+The instruction keywords and initial policy defaults in shift/initial.py
+are adapted from the kit's baselines/plain_code.py. The model uses the
+public task definitions, skill and gate conventions, and forecast equations.
+The fitted vocabulary is also contained in model.json. The remaining
+prediction, fitting, testing and packaging code is specific to this entry.
+The original kit, scorers, company inputs and answer keys are not bundled.

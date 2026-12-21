@@ -1,0 +1,5 @@
+{"rid":"RQ19","performers":["P0520","P0663"],"reviewer":"P0742","escalate":false,"consult":true,"upskill":[{"person":"P0520","skill":"intake","weeks":8}]}
+{"rid":"RQ26","performers":["P0215","P0620"],"reviewer":null,"escalate":false,"consult":true,"upskill":[{"person":"P0215","skill":"verification","weeks":8}]}
+{"rid":"RQ37","performers":["P0731","P0802"],"reviewer":null,"escalate":true,"consult":true,"upskill":[{"person":"P0802","skill":"approval","weeks":8}]}
+{"rid":"RQ38","performers":["P0261","P0731"],"reviewer":null,"escalate":false,"consult":true,"upskill":[{"person":"P0731","skill":"scheduling","weeks":8}]}
+{"rid":"RQ43","performers":["P0443","P0520"],"reviewer":null,"escalate":false,"consult":true,"upskill":[]}

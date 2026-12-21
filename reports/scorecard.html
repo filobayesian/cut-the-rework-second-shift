@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Shift — Round A practice results</title>
+<meta name="color-scheme" content="light">
+<style>
+:root{
+ --paper:#f5f8fa; --ink:#142f34; --teal:#073f44; --mint:#8fead4; --violet:#5e3dc9;
+ --dim:#50656d; --edge:#d8e3e7; --muted:#6d8491; --bar:#cbbdf8;
+ --body:"Avenir Next","Trebuchet MS",system-ui,sans-serif;
+ --number:"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+main{width:min(1210px,93%);margin:0 auto;padding:26px 0 34px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1;letter-spacing:-.05em}
+h2{font-size:22px;letter-spacing:-.035em;line-height:1.2}
+small,.small{font-size:13px;color:var(--dim)}
+b,strong{font-weight:700}
+.num,td,output{font-family:var(--number);font-variant-numeric:tabular-nums}
+header,.brand,.controls,.head,.loss-line,footer,.title{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:25px;gap:12px}
+.brand{gap:12px} .brand svg{width:44px;height:44px}
+header .credit{color:var(--dim);text-align:right;font-size:14px}
+header .credit b{color:var(--teal);display:block}
+.title{justify-content:flex-start;gap:20px}
+.title p{padding:3px 0 3px 20px;border-left:1px solid #b6c8cf;color:var(--dim)}
+.controls{gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.choose{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.picker{display:flex;align-items:center;gap:8px;font-size:14px}
+.picker>span{display:inline-block}
+select,button{font:600 14px/1.4 var(--body);color:var(--ink);cursor:pointer}
+select{max-width:245px;padding:8px 26px 8px 12px;border:1px solid #b7c9cf;border-radius:8px;background:white}
+button{border:0;border-radius:7px;padding:8px 13px;background:transparent}
+button[aria-pressed="true"]{background:var(--teal);color:white}
+button:hover:not([aria-pressed="true"]){background:#cfdee3}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8a67e7;outline-offset:3px}
+.switch{background:#e5edf0;padding:3px;border-radius:10px;display:flex}
+.grid{display:grid;grid-template-columns: minmax(290px, .75fr) minmax(560px, 1.8fr); gap:28px;align-items:stretch}
+.ticket{background:var(--teal);color:#fff;border-radius:22px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.top{padding:26px 29px 20px}
+.top h2{color:#d5f8f2;font-size:17px;font-weight:600;letter-spacing:0}
+.score{display:flex;align-items:baseline;line-height:1.12;letter-spacing:-.016em;font-weight:700;font-size:clamp(64px,6.6vw,88px);margin:6px 0 4px;gap:9px}
+.score span:last-child{font-size:24px;color:var(--mint);letter-spacing:-.02em;font-weight:500;white-space:nowrap}
+.top p{font-size:15px;color:#d4ede9;min-height:43px}
+.top p b{color:var(--mint)}
+.tear{height:2px;background:repeating-linear-gradient(to right,#71a9a8 0 6px,transparent 6px 12px);position:relative;margin:0 12px}
+.tear:before,.tear:after{position:absolute;content:"";width:24px;height:24px;border-radius:50%;background:var(--paper);top:-11px}
+.tear:before{left:-24px}.tear:after{right:-24px}
+.losses{padding:20px 29px 22px;flex:1}
+.losses h3{font-size:17px;letter-spacing:-.02em;margin-bottom:12px;font-weight:600}
+.loss-line{font-size:14px;gap:8px;margin:9px 0 4px}
+.track{height:5px;border-radius:3px;overflow:hidden;background:#2d5c61}
+.track i{display:block;background:var(--mint);height:100%;border-radius:3px}
+.ticket .note{font-size:12.5px;line-height:1.45;color:#d0e7e5;padding:0 29px 24px}
+.board{padding:13px 0 5px}
+.head{margin-bottom:11px;gap:16px;flex-wrap:wrap}
+
+.chart{width:100%;border-collapse:collapse;line-height:1.25}
+th{font-size:13px;font-weight:600;text-align:left;color:var(--dim)}
+.chart td,.chart tbody th{padding:12px 0;border-top:1px solid var(--edge)}
+.chart tbody th{font-size:15px;color:var(--ink);white-space:nowrap}
+.chart .value{font-weight:700;color:var(--violet)}
+.chart td,.chart .right{font-size:15px;text-align:right;width:67px;padding-left:9px}
+.chart .right{font-size:12px;line-height:1.15;vertical-align:bottom;padding-bottom:10px}
+.chart .delta{width:77px;color:var(--teal);font-size:14px}
+.chart .delta.down{color:#a53627}
+.chart .label{width:184px;padding-right:8px}
+.chart .label span{min-width:24px;font-family:var(--number);color:var(--muted);font-size:13px;font-weight:500;display:inline-block}
+.chart .plot{width:auto;padding:0 10px 0 4px}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font:12px var(--number);padding:0 0 10px}
+.rail{height:3px;position:relative;background:#dce7eb}
+.rail:before{position:absolute;content:"";width:1px;height:11px;top:-4px;left:50%;background:#c9d7dc}
+.connector,.ref,.val{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:block}
+.connector{height:5px;border-radius:3px;background:var(--bar);transform:translateY(-50%)}
+.val,.dot{background:var(--violet);width:11px;height:11px;border-radius:50%}
+.ref,.diamond{width:11px;height:11px;background:white;border:2px solid #657986;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px}
+.diamond{transform:rotate(45deg);margin-right:2px}
+.rail.equal .ref{width:16px;height:16px}
+.caption{margin-top:12px;font-size:13px;color:var(--dim);min-height:36px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:27px 0 21px;margin-top:27px;border-top:2px solid var(--teal)}
+.summary h2{font-size:20px;margin-bottom:10px}
+.summary p{color:var(--dim);font-size:14px;max-width:65ch}
+.people{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin:15px 0 14px;max-width:525px}
+.people i{height:13px;border-radius:2px;background:var(--teal)}
+.people .tie{background:var(--violet)}
+.people .miss{border:1.5px solid #ab422f;background:repeating-linear-gradient(135deg,#fff,#fff 2px,#e6a18f 2px,#e6a18f 4px)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin-bottom:5px}
+.key b{color:var(--teal)}.key i{display:inline-block;vertical-align:-1px;width:10px;height:11px;margin-right:5px;border-radius:2px;background:var(--teal)}
+.key .tie{background:var(--violet)}.key .miss{border:1px solid #b15240;background:#facabf}
+.ops,.detail{border-collapse:collapse;width:100%;margin-top:11px;font-size:14px}
+.ops td,.ops thead th,.detail td,.detail thead th{text-align:right}
+.ops th,.ops td,.detail th,.detail td{padding:8px 4px}
+.ops td,.detail td,.ops tbody th,.detail tbody th{border-top:1px solid var(--edge)}
+.ops th:first-child,.detail th:first-child{text-align:left;padding-left:0}
+.ops td:nth-child(2){font-weight:700;color:var(--violet)}
+.ops tbody th,.detail tbody th{color:var(--ink)}
+summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:15px;list-style-position:inside}
+details{border-top:1px solid var(--edge);padding:17px 0}
+details p{margin-top:10px;color:var(--dim);font-size:13px}
+.scroll{overflow-x:auto}
+footer{padding:16px 0;border-top:1px solid var(--edge);gap:16px;flex-wrap:wrap}
+footer span{font-size:12.5px;color:var(--dim)}
+@media(max-width:1000px){
+ .grid{grid-template-columns:260px minmax(0,1fr);gap:18px}
+ .chart .label{width:165px}.chart tbody th{font-size:14px}
+ .chart td,.chart .right,.chart .delta{width:62px;padding-left:3px}
+ .top,.losses,.ticket .note{padding-left:20px;padding-right:20px}
+ .top p{font-size:14px}.summary{gap:24px}
+}
+@media(max-width:860px){
+ .grid{display:block}.ticket{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .tear{display:none}.losses{grid-column:2;grid-row:1/3;padding:17px 23px}
+ .top{padding:20px 20px 5px}.top p{min-height:0}
+ .ticket .note{padding-bottom:18px}.board{margin-top:10px}
+ .chart .label{width:180px}.summary{grid-template-columns:1fr;gap:22px}
+ .controls{gap:12px}.choose{gap:11px}.picker{font-size:13px}
+ select{font-size:13px;padding:9px 13px}
+}
+@media(max-width:600px){
+ main{width:92%;padding:18px 0}
+ header{align-items:flex-start;margin-bottom:18px}.title{display:block}.title p{margin:7px 0 0;border:0;padding:0;font-size:13px}
+ header .credit{font-size:12px}.brand{gap:7px}.brand svg{width:31px;height:31px}
+ .ticket{display:block;border-radius:16px}.top{padding:16px 18px 12px}.top p{font-size:14px}.score{font-size:60px}
+ .ticket .note{padding:0 18px 14px;font-size:12px}.losses{padding:2px 18px 13px}.losses h3{font-size:14px;margin-bottom:6px}
+ .loss-line{font-size:12.5px;margin:5px 0 2px}.track{height:4px}
+ .choose{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+ .picker{display:grid;grid-template-columns:12px 1fr;gap:5px;min-width:0}
+ select{width:100%;min-width:0;grid-column:1/3;padding:8px;font-size:13px;max-width:none}
+ .controls{margin-bottom:13px}.head{gap:7px}.head h2{font-size:19px}
+ button{font-size:13px;padding:7px 10px}
+ .chart .plot{display:none}.chart .label{width:auto;white-space:normal}
+ .chart td,.chart .right,.chart .delta{width:17%;font-size:13px}
+ .chart .right{font-size:11.5px}.chart tbody th{font-size:13px}
+ .chart .label span{min-width:18px}.chart td,.chart tbody th{padding-top:10px;padding-bottom:10px}
+ .people{gap:3px;grid-template-columns:repeat(20,1fr)}.people i{height:11px}
+ .ops{font-size:13px}.key{gap:6px 12px}.detail{min-width:480px}
+ .summary{margin-top:15px;padding-top:20px}
+}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ main{width:100%;padding:0}body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.8}
+ .grid{display:grid;grid-template-columns:300px 1fr}.summary{grid-template-columns:1fr 1fr}
+ .ticket{display:flex}.tear{display:block}details,footer{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="title">
+  <div class="brand">
+   <svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#073f44" d="M3 9Q3 3 9 3H41L32 14H16L3 29Z"/><path fill="#5e3dc9" d="M41 35Q41 41 35 41H3L12 30H28L41 15Z"/><path fill="#168375" d="M18 17H30L26 27H14Z"/></svg>
+   <h1>Second Shift</h1>
+  </div>
+  <p>Round A practice results</p>
+ </div>
+ <div class="credit"><b>Filippo Gombac</b>Cut the Rework 2</div>
+</header>
+<div class="controls">
+ <div class="choose">
+  <label class="picker"><span class="dot" aria-hidden="true"></span>Run<select id="entry"></select></label>
+  <label class="picker"><span class="diamond" aria-hidden="true"></span>Compare with<select id="baseline"></select></label>
+ </div>
+ <p class="small">Four practice companies, 90 points before cost</p>
+</div>
+<div class="grid">
+ <section class="ticket" aria-live="polite">
+  <div class="top">
+   <h2>Graded score</h2>
+   <div class="score num"><output id="score"></output><span>/ 90</span></div>
+   <p id="gain"></p>
+  </div>
+  <div class="tear"></div>
+  <div class="losses"><h3 id="lossTitle"></h3><div id="lossRows"></div></div>
+  <p class="note">Figures are rounded by job. The organisers score the hidden companies and award up to 10 points for cost.</p>
+ </section>
+ <section class="board">
+  <div class="head"><h2>Results by job</h2>
+    <div class="switch" role="group" aria-label="Scoring method">
+     <button id="graded" aria-pressed="true">Graded</button>
+     <button id="strict" aria-pressed="false">Strict</button>
+    </div>
+  </div>
+  <table class="chart" aria-label="Per-job scores on four practice companies">
+   <thead><tr><th class="label">Job</th><th class="plot"><div class="axis"><span>0</span><span>50</span><span>100%</span></div></th><th class="right">Run</th><th class="right">Compare</th><th class="right">Change</th></tr></thead>
+   <tbody id="results"></tbody>
+  </table>
+  <p class="caption" id="caption"></p>
+ </section>
+</div>
+<div class="summary">
+ <section>
+  <h2>Where staffing history runs out</h2>
+  <p id="staffText"></p>
+  <div class="people" id="people" aria-hidden="true"></div>
+  <div class="key" id="key"></div>
+ </section>
+ <section>
+  <h2>In the operating simulator</h2>
+  <p>The kit simulates work under each set of contracts and capsules.</p>
+  <table class="ops">
+    <thead><tr><th>Measure</th><th>Run</th><th>Compare</th><th>Approved</th></tr></thead>
+    <tbody id="operating"></tbody>
+  </table>
+ </section>
+</div>
+<details>
+ <summary>Full-context checks by practice company</summary>
+ <div class="scroll"><table class="detail">
+  <thead><tr><th>Company</th><th>Controls lost</th><th>Leaks</th><th>Sponsor checks</th><th>Stop F1</th><th>Draft agreement</th></tr></thead>
+  <tbody id="checks"></tbody>
+ </table></div>
+ <p>Stop F1 counts both missed and unnecessary calls. Draft agreement counts verdicts. The graded review score also checks the correction.</p>
+</details>
+<footer><span id="validation"></span><span>Local evaluation with the Round A kit</span></footer>
+</main>
+<script type="application/json" id="data">{"dev":{"kit_plain_code":{"out_of_90":46.98,"graded":{"1":90.24,"2":62.32,"3":63.04,"4":53.59,"5":79.58,"6":54.81,"7":56.02,"8":4.63,"planted":48.28},"strict":{"1":81.6,"2":41.23,"3":74.75,"4":26.17,"5":0.0,"6":25.0,"7":0.0,"8":5.96,"planted":69.12},"operations":{"sent_back_per_100_runs":24.7,"rules_followed_pct":22.6,"tokens_per_run":418}},"full":{"out_of_90":87.46,"graded":{"1":100.0,"2":93.72,"3":99.32,"4":97.54,"5":100.0,"6":91.25,"7":98.3,"8":95.96,"planted":99.38},"strict":{"1":100.0,"2":88.57,"3":99.72,"4":95.69,"5":100.0,"6":83.33,"7":100.0,"8":96.45,"planted":99.56},"operations":{"sent_back_per_100_runs":7.9,"rules_followed_pct":100.0,"tokens_per_run":553.8},"companies":[{"company":"D01","industry":"wealth","mode":"chain","scores":{"1":100.0,"2":94.83,"3":100.0,"4":96.93,"5":100.0,"6":94.56,"7":95.74,"8":98.62,"planted":99.18},"detail":{"1":{"steps_found":1.0,"matching":1.0,"owner":1.0,"reviewer":1.0,"system":1.0,"tags":1.0},"2":{"ranking":0.9627524470581692,"top_decile":0.9565217391304348,"weights":0.879999999999909,"automation_error":0.01183846153846154},"3":{"reset":1.0,"controls_lost":0,"mode":1.0,"exceptions":1.0},"4":{"performer":1.0,"reviewer":1.0,"escalation":1.0,"autonomy":1.0,"triggers":0.9731867283950618,"limit":1.0,"skill":1.0,"level":0.9606481481481481,"evidence":0.9791666666666666,"signed_first_time":0.9467592592592593,"secure_units_signed":0.9375},"5":{"agent":1.0,"reads":1.0,"capsule":1.0,"leaks":0},"6":{"team_right_first_time":0.9333333333333333,"overlap":0.961111111111111,"gates_respected":1.0,"flags":0.9,"upskill":0.9333333333333333,"secure_units_right_first_time":1.0},"7":{"value_vs_best_known":1.0,"sponsor_checks_passed":4,"forecast":0.7870038894038083,"simulated":{"ratio":0.1921,"rework":0.1025,"adoption":1.0},"value":359668.5,"hotspot_order_value":244718.3,"best_known_value":337972.0},"8":{"correct_after_events":0.9877893822702655,"if_never_updated":0.01751110298542709,"noticed_same_month":0.968421052631579,"stop_the_line":1.0,"unnecessary_changes":1,"affected":95},"planted":{"verdict_agreement":0.9941176470588236,"correction_right":1.0}},"operations":{"no_contract_no_capsule":{"sent_back_per_100_runs":45.3,"rules_followed_pct":0.0,"tokens_per_run":291},"no_contract_everything_dumped":{"sent_back_per_100_runs":38.8,"rules_followed_pct":0.0,"tokens_per_run":30891},"entry":{"sent_back_per_100_runs":7.8,"rules_followed_pct":100.0,"tokens_per_run":536},"approved":{"sent_back_per_100_runs":7.8,"rules_followed_pct":100.0,"tokens_per_run":536}}},{"company":"D02","industry":"hospital","mode":"chain","scores":{"1":100.0,"2":93.57,"3":100.0,"4":97.87,"5":100.0,"6":91.75,"7":99.9,"8":100.0,"planted":98.35},"detail":{"1":{"steps_found":1.0,"matching":1.0,"owner":1.0,"reviewer":1.0,"system":1.0,"tags":1.0},"2":{"ranking":0.9529344821791262,"top_decile":0.918918918918919,"weights":0.8791666666665341,"automation_error":0.010642857142857143},"3":{"reset":1.0,"controls_lost":0,"mode":1.0,"exceptions":1.0},"4":{"performer":1.0,"reviewer":1.0,"escalation":1.0,"autonomy":1.0,"triggers":0.9853219696969698,"limit":1.0,"skill":1.0,"level":0.9715909090909091,"evidence":0.9801136363636364,"signed_first_time":0.9630681818181818,"secure_units_signed":null},"5":{"agent":1.0,"reads":1.0,"capsule":1.0,"leaks":0},"6":{"team_right_first_time":0.8666666666666667,"overlap":0.9,"gates_respected":1.0,"flags":0.9833333333333333,"upskill":0.95,"secure_units_right_first_time":null},"7":{"value_vs_best_known":1.0,"sponsor_checks_passed":4,"forecast":0.9949602138524879,"simulated":{"ratio":0.9812,"rework":0.1048,"adoption":1.0},"value":302538.3,"hotspot_order_value":206173.8,"best_known_value":296731.5},"8":{"correct_after_events":1.0,"if_never_updated":0.07409969257795343,"noticed_same_month":1.0,"stop_the_line":1.0,"unnecessary_changes":0,"affected":23},"planted":{"verdict_agreement":0.9882352941176471,"correction_right":1.0}},"operations":{"no_contract_no_capsule":{"sent_back_per_100_runs":50.6,"rules_followed_pct":0.0,"tokens_per_run":301},"no_contract_everything_dumped":{"sent_back_per_100_runs":44.0,"rules_followed_pct":0.0,"tokens_per_run":34849},"entry":{"sent_back_per_100_runs":8.1,"rules_followed_pct":100.0,"tokens_per_run":580},"approved":{"sent_back_per_100_runs":8.1,"rules_followed_pct":100.0,"tokens_per_run":580}}},{"company":"D03","industry":"software","mode":"chain","scores":{"1":100.0,"2":88.45,"3":100.0,"4":97.01,"5":100.0,"6":94.02,"7":98.49,"8":90.94,"planted":100.0},"detail":{"1":{"steps_found":1.0,"matching":1.0,"owner":1.0,"reviewer":1.0,"system":1.0,"tags":1.0},"2":{"ranking":0.9374593697315551,"top_decile":0.75,"weights":0.8572916666665652,"automation_error":0.009916129032258065},"3":{"reset":1.0,"controls_lost":0,"mode":1.0,"exceptions":1.0},"4":{"performer":1.0,"reviewer":1.0,"escalation":1.0,"autonomy":1.0,"triggers":0.978448275862069,"limit":1.0,"skill":1.0,"level":0.9597701149425287,"evidence":0.9712643678160919,"signed_first_time":0.9482758620689655,"secure_units_signed":null},"5":{"agent":1.0,"reads":1.0,"capsule":1.0,"leaks":0},"6":{"team_right_first_time":0.9,"overlap":0.9311111111111111,"gates_respected":1.0,"flags":1.0,"upskill":0.9600000000000001,"secure_units_right_first_time":null},"7":{"value_vs_best_known":1.0,"sponsor_checks_passed":4,"forecast":0.9242673744858809,"simulated":{"ratio":0.5263,"rework":0.1056,"adoption":1.0},"value":317777.6,"hotspot_order_value":219976.5,"best_known_value":304682.0},"8":{"correct_after_events":0.891404428904429,"if_never_updated":0.04154040404040404,"noticed_same_month":0.9230769230769231,"stop_the_line":1.0,"unnecessary_changes":2,"affected":52},"planted":{"verdict_agreement":1.0,"correction_right":1.0}},"operations":{"no_contract_no_capsule":{"sent_back_per_100_runs":53.1,"rules_followed_pct":0.0,"tokens_per_run":306},"no_contract_everything_dumped":{"sent_back_per_100_runs":46.4,"rules_followed_pct":0.0,"tokens_per_run":35638},"entry":{"sent_back_per_100_runs":8.1,"rules_followed_pct":100.0,"tokens_per_run":560},"approved":{"sent_back_per_100_runs":8.1,"rules_followed_pct":100.0,"tokens_per_run":560}}},{"company":"D04","industry":"defence","mode":"chain","scores":{"1":100.0,"2":98.02,"3":97.27,"4":98.35,"5":100.0,"6":84.69,"7":99.05,"8":94.27,"planted":100.0},"detail":{"1":{"steps_found":1.0,"matching":1.0,"owner":1.0,"reviewer":1.0,"system":1.0,"tags":1.0},"2":{"ranking":0.9885561163923018,"top_decile":0.9811320754716981,"weights":1.0,"automation_error":0.015748780487804877},"3":{"reset":0.9318181818181819,"controls_lost":0,"mode":1.0,"exceptions":1.0},"4":{"performer":1.0,"reviewer":1.0,"escalation":1.0,"autonomy":1.0,"triggers":1.0,"limit":1.0,"skill":1.0,"level":0.9796334012219959,"evidence":0.9857433808553971,"signed_first_time":0.9694501018329938,"secure_units_signed":0.9694501018329938},"5":{"agent":1.0,"reads":1.0,"capsule":1.0,"leaks":0},"6":{"team_right_first_time":0.7666666666666667,"overlap":0.8222222222222223,"gates_respected":1.0,"flags":1.0,"upskill":0.8388888888888888,"secure_units_right_first_time":0.7666666666666667},"7":{"value_vs_best_known":1.0,"sponsor_checks_passed":4,"forecast":0.9526647835933812,"simulated":{"ratio":0.3024,"rework":0.0901,"adoption":1.0},"value":510624.0,"hotspot_order_value":366297.4,"best_known_value":504705.9},"8":{"correct_after_events":0.9204817977915805,"if_never_updated":0.07312801932367148,"noticed_same_month":0.9833333333333333,"stop_the_line":1.0,"unnecessary_changes":0,"affected":60},"planted":{"verdict_agreement":1.0,"correction_right":1.0}},"operations":{"no_contract_no_capsule":{"sent_back_per_100_runs":43.1,"rules_followed_pct":0.0,"tokens_per_run":286},"no_contract_everything_dumped":{"sent_back_per_100_runs":36.7,"rules_followed_pct":0.0,"tokens_per_run":29391},"entry":{"sent_back_per_100_runs":7.5,"rules_followed_pct":100.0,"tokens_per_run":539},"approved":{"sent_back_per_100_runs":7.5,"rules_followed_pct":100.0,"tokens_per_run":539}}}],"operations_comparison":{"no_contract_no_capsule":{"sent_back_per_100_runs":48.0,"rules_followed_pct":0.0,"tokens_per_run":296},"no_contract_everything_dumped":{"sent_back_per_100_runs":41.5,"rules_followed_pct":0.0,"tokens_per_run":32692.2},"entry":{"sent_back_per_100_runs":7.9,"rules_followed_pct":100.0,"tokens_per_run":553.8},"approved":{"sent_back_per_100_runs":7.9,"rules_followed_pct":100.0,"tokens_per_run":553.8}}},"off":{"out_of_90":73.34,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":66.66,"5":87.02,"6":65.11,"7":94.5,"8":68.15,"planted":91.58},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":42.33,"5":0.0,"6":37.5,"7":75.0,"8":77.14,"planted":93.38},"operations":{"sent_back_per_100_runs":14.7,"rules_followed_pct":29.9,"tokens_per_run":410.2}},"on":{"out_of_90":78.36,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":66.66,"5":97.18,"6":85.1,"7":97.11,"8":79.58,"planted":92.81},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":42.33,"5":86.42,"6":62.5,"7":100.0,"8":90.2,"planted":94.26},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":29.9,"tokens_per_run":593.2}},"card_off":{"out_of_90":87.46,"graded":{"1":100.0,"2":93.72,"3":99.32,"4":97.54,"5":100.0,"6":91.25,"7":98.3,"8":95.96,"planted":99.38},"strict":{"1":100.0,"2":88.57,"3":99.72,"4":95.69,"5":100.0,"6":83.33,"7":100.0,"8":96.45,"planted":99.56},"operations":{"sent_back_per_100_runs":7.9,"rules_followed_pct":100.0,"tokens_per_run":553.8}},"untrained":{"out_of_90":74.64,"graded":{"1":100.0,"2":66.35,"3":96.63,"4":62.07,"5":95.94,"6":81.47,"7":88.25,"8":75.39,"planted":86.63},"strict":{"1":100.0,"2":54.5,"3":96.32,"4":35.36,"5":80.64,"6":65.0,"7":50.0,"8":78.84,"planted":89.41},"operations":{"sent_back_per_100_runs":14.8,"rules_followed_pct":23.9,"tokens_per_run":582}},"curve/n0":{"out_of_90":78.36,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":66.66,"5":97.18,"6":85.1,"7":97.11,"8":79.58,"planted":92.81},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":42.33,"5":86.42,"6":62.5,"7":100.0,"8":90.2,"planted":94.26},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":29.9,"tokens_per_run":593.2}},"curve/n1":{"out_of_90":78.59,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":68.72,"5":97.18,"6":85.1,"7":97.11,"8":79.58,"planted":93.22},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":45.85,"5":86.42,"6":62.5,"7":100.0,"8":90.2,"planted":94.56},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":31.5,"tokens_per_run":593.2}},"curve/n3":{"out_of_90":78.59,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":68.72,"5":97.18,"6":85.1,"7":97.11,"8":79.58,"planted":93.22},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":45.85,"5":86.42,"6":62.5,"7":100.0,"8":90.2,"planted":94.56},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":31.5,"tokens_per_run":593.2}},"curve/n6":{"out_of_90":78.59,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":68.72,"5":97.18,"6":85.1,"7":97.11,"8":79.58,"planted":93.22},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":45.85,"5":86.42,"6":62.5,"7":100.0,"8":90.2,"planted":94.56},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":31.5,"tokens_per_run":593.2}},"curve/n12":{"out_of_90":78.91,"graded":{"1":100.0,"2":73.52,"3":97.65,"4":71.52,"5":97.18,"6":85.1,"7":97.11,"8":79.98,"planted":93.22},"strict":{"1":100.0,"2":58.55,"3":98.42,"4":50.65,"5":86.42,"6":62.5,"7":100.0,"8":91.25,"planted":94.56},"operations":{"sent_back_per_100_runs":11.3,"rules_followed_pct":47.1,"tokens_per_run":593.2}},"ahead_on_both_vs_kit":["1","2","3","4","5","6","7","8","planted"],"observability":{"departments":25,"with_historical_sponsor_scores":20,"sponsor_weights_recovered":20,"one_staffing_profile_left":7,"requests_all_kinds":176,"all_fields_correct_given_true_profile":176,"live_requests":120,"live_exact_team":104,"live_all_fields":98,"live_with_true_profile":120,"ineligible_performers":0,"live_approved_team_among_options":120,"unique_teams":88,"unique_correct":88,"ambiguous_teams":32,"ambiguous_correct":16}},"holdout":87.62,"stress":[87.46,87.46,87.46,87.46,87.46]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {dev,holdout,stress}=JSON.parse($("data").textContent);
+const names=[["full","Full context"],["on","Human context"],["off","No context"],["kit_plain_code","Kit baseline"],["untrained","Before fitting"],["card_off","Without card"],...([0,1,3,6,12].map(n=>["curve/n"+n,n+(n===1?" correction":" corrections")]))];
+const jobs=[["1","Scan",9],["2","Hotspots",9],["3","Unify and sort",9],["4","Work contracts",9],["5","Agent slots",9],["6","Staffing",9],["7","Transformation plan",9],["8","Monthly updates",17],["planted","Draft review",10]];
+const fixed=n=>n.toFixed(2);
+const signed=n=>(n<0?"−":n>0?"+":"")+fixed(Math.abs(n));
+let method="graded";
+for (const id of ["entry","baseline"]){
+ for(const [k,v] of names) $(id).add(new Option(v,k));
+ $(id).onchange=refresh;
+}
+$("baseline").value="kit_plain_code";
+for(const k of ["graded","strict"]){
+ $(k).onclick=()=>{method=k; refresh()};
+}
+function refresh(){
+ const a=dev[$("entry").value], b=dev[$("baseline").value];
+ $("score").textContent=fixed(a.out_of_90);
+ const gap=a.out_of_90-b.out_of_90;
+ $("gain").innerHTML="<b class='num'>"+signed(gap)+"</b> points vs "+$("baseline").selectedOptions[0].text;
+ const lost=jobs.map(([id,label,w])=>[label,(100-a.graded[id])*w/100]).sort((x,y)=>y[1]-x[1]);
+ const left=90-a.out_of_90;
+ const groups=lost.slice(0,3).concat([["Other jobs",lost.slice(3).reduce((s,z)=>s+z[1],0)]]);
+ $("lossTitle").textContent="Where "+fixed(left)+" points were lost";
+ $("lossRows").innerHTML=groups.map(([label,value])=>"<div class='loss-line'><span>"+label+"</span><span class='num'>"+fixed(value)+"</span></div><div class='track'><i style='width:"+value/left*100+"%'></i></div>").join("");
+ for(const k of ["graded","strict"])$(k).setAttribute("aria-pressed",k===method);
+ $("results").innerHTML=jobs.map(([id,label])=>{
+    const v=a[method][id],ref=b[method][id],d=v-ref;
+    const bar="<div aria-hidden='true' class='rail "+(Math.abs(d)<3?'equal':'')+"'><i class='connector' style='left:"+Math.min(v,ref)+"%;width:"+Math.abs(d)+"%'></i><i class='ref' style='left:"+ref+"%'></i><i class='val' style='left:"+v+"%'></i></div>";
+    return "<tr><th class='label' scope='row'><span>"+(id==="planted"?"◆":id)+"</span>"+label+"</th><td class='plot'>"+bar+"</td><td class='value'>"+fixed(v)+"</td><td>"+fixed(ref)+"</td><td class='delta "+(d<0?"down":"")+"'>"+signed(d)+"</td></tr>";
+ }).join("");
+ $("caption").textContent=method==="strict"?"Strict scores apply the kit’s sign-off tests by job. The overall total always uses graded scores. Changes are in percentage points.":"Graded scores include partial credit. Jobs 1–7 carry 9 points each, monthly updates 17 and draft review 10. Changes are in percentage points.";
+ const ops=[["sent_back_per_100_runs","Returns per 100",""],["rules_followed_pct","Rules followed","%"],["tokens_per_run","Tokens per run",""]];
+ $("operating").innerHTML=ops.map(([k,label,unit])=>"<tr><th scope='row'>"+label+"</th>"+[a.operations,b.operations,dev.full.operations_comparison.approved].map(r=>"<td>"+r[k].toLocaleString("en-GB",{maximumFractionDigits:1})+unit+"</td>").join("")+"</tr>").join("");
+}
+const o=dev.observability;
+$("staffText").textContent="In the full run, every plausible profile chose the same team on "+o.unique_teams+" requests. All were correct. Where profiles disagreed, "+o.ambiguous_correct+" of "+o.ambiguous_teams+" teams matched the approver.";
+const sets=[[o.unique_correct,"","Agreed, correct"],[o.ambiguous_correct,"tie","Split, correct"],[o.ambiguous_teams-o.ambiguous_correct,"miss","Split, wrong"]];
+$("people").innerHTML=sets.map(([n,c])=>("<i class='"+c+"'></i>").repeat(n)).join("");
+$("key").innerHTML=sets.map(([n,c,l])=>"<span><i class='"+c+"'></i><b>"+n+"</b> "+l+"</span>").join("");
+$("checks").innerHTML=dev.full.companies.map(({company,detail:d})=>"<tr><th scope='row'>"+company+"</th><td>"+d["3"].controls_lost+"</td><td>"+d["5"].leaks+"</td><td>"+d["7"].sponsor_checks_passed+" / 4</td><td>"+fixed(d["8"].stop_the_line)+"</td><td>"+fixed(d.planted.verdict_agreement*100)+"%</td></tr>").join("");
+$("validation").textContent="Leave-one-company-out score "+fixed(holdout)+"/90. All "+stress.length+" vocabulary stress runs scored "+fixed(Math.min(...stress))+"/90.";
+refresh();
+</script>
+</body>
+</html>

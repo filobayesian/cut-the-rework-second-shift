@@ -1,0 +1,2 @@
+{"src":"PR25-E1-04","performer":"D2-R1","reviewer":"D2-R5","escalation":"D2-R5","autonomy":0,"triggers":["amount_over_limit","clearance_required","deadline_risk","missing_evidence"],"limit":0,"skill":"scheduling","level":4,"evidence":"certified"}
+{"src":"PR26-E1-08","performer":"D3-R3","reviewer":"NONE","escalation":"D3-R5","autonomy":0,"triggers":["clearance_required","missing_evidence"],"limit":0,"skill":"communication","level":5,"evidence":"certified"}

@@ -1,0 +1,4 @@
+{"src":"PR14-E1-06","agent":"A05","reads":["operational"],"capsule":["CX018","CX061"]}
+{"src":"PR46-E1-05","agent":"A02","reads":["risk"],"capsule":["CX013","CX018","CX102"]}
+{"src":"PR46-E1-07","agent":"A02","reads":["financial"],"capsule":["CX013","CX018","CX032"]}
+{"src":"PR46-E1-10","agent":"A11","reads":["operational"],"capsule":["CX018","CX061","CX097"]}

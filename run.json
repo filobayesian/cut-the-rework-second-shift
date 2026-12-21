@@ -1,0 +1,43 @@
+{
+  "name": "Second Shift",
+  "author": "Filippo Gombac",
+  "challenge": "Cut the Rework 2 · Round A",
+  "base_model": "Second Shift, an open structured prediction model built from the kit vocabulary and public defaults",
+  "method": "both",
+  "number_of_models": 1,
+  "one_or_eight": "one",
+  "model_file": "model.json",
+  "license": "Apache-2.0",
+  "kit_commit": "c9a576d135c4ea48e82fe712933d6f821674a536",
+  "runtime": "Python 3.10+ standard library. One CPU process. No GPU or network required.",
+  "training": "Fit on the 14 companies in data/train. Practice is used for development and evaluation. No hidden hand labels.",
+  "components": [
+    "Company-local alias graph, schema inference and evidence resolution",
+    "Seven trained classification trees, sponsor weight profiles and company-level policy inference",
+    "Pairwise staffing ranker with five Maya components and four candidate preference profiles",
+    "Constrained monthly knapsack planning, forecast arithmetic and chronological updates",
+    "Draft decisions from the same internal predictions"
+  ],
+  "tools": [],
+  "tool_use": "No external tool calls at inference. The listed components are internal model and decoding code. No hosted model, retrieval service, optimiser service or scorer is consulted.",
+  "offline_tools": [
+    "Python standard library",
+    "Kit plain-code baseline, validator, stability check, two scorers and two simulators for evaluation",
+    "Codex assisted development and testing. Black and Pyflakes were used for source checks."
+  ],
+  "how_to_run": "python3 run.py --arm full --data KIT/data/round_a --out predictions",
+  "train": "python3 train.py --kit KIT --out model.json",
+  "generate_all": "python3 export.py --data KIT/data/round_a --out fresh-release",
+  "verify": "python3 audit.py --kit KIT --root . --replay",
+  "from_archives": "python3 rebuild.py --kit KIT --out fresh-build --check",
+  "arms": {
+    "full": "Human and approver context, company card and supplied upstream jobs.",
+    "on": "Human context and no approver folder.",
+    "off": "No context directory. Person-context events are masked.",
+    "untrained": "Full inputs, public vocabulary and initial policies. No fitted model file is loaded.",
+    "card_off": "Full inputs with the company card withheld.",
+    "curve": "Human context plus the first 0, 1, 3, 6 or 12 correction records. No other approver files, including sponsor history.",
+    "runs": "Five independent full-process runs with distinct Python hash seeds."
+  },
+  "questions_asked": 0
+}
