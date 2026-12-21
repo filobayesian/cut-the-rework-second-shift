@@ -12,6 +12,8 @@ Each checklist pairs an action with an instruction. Each log pairs an activity w
 
 I fitted seven decision trees and a staffing ranker on 14 training companies. At each new company, I replay past decisions under competing policies. When written policy and everyday practice name different reviewers, the approved contract reveals which source the approver trusts.
 
+On standalone Job 3, the sponsor’s approved automation shares broke ties between plausible policies. Both scorers gave 100% on the four practice companies and the 14 held-out training companies.
+
 The planner compares feasible schedules by delivered value. New records update the affected teams, contracts and agent assignments. A failed agent triggers a check of prior exposure. When a merger would leave someone approving their own work, I use an independent reviewer, including in the [two D03 cases](BREAK_IT.md) where the key accepts self-review.
 
 ## What the approvals bought

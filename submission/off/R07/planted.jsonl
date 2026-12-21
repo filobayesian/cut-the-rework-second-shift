@@ -159,8 +159,8 @@
 {"did":"DR159","verdict":"send_back","corrected":"augment"}
 {"did":"DR160","verdict":"send_back","corrected":"D6-R5"}
 {"did":"DR161","verdict":"send_back","corrected":"NEW"}
-{"did":"DR162","verdict":"approve","corrected":null}
-{"did":"DR163","verdict":"send_back","corrected":"D1-R5"}
+{"did":"DR162","verdict":"send_back","corrected":"automate"}
+{"did":"DR163","verdict":"send_back","corrected":"D1-R3"}
 {"did":"DR164","verdict":"approve","corrected":null}
 {"did":"DR165","verdict":"approve","corrected":null}
 {"did":"DR166","verdict":"approve","corrected":null}

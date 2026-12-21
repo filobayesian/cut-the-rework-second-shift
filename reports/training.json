@@ -16,7 +16,7 @@
     "T14"
   ],
   "device": "cpu",
-  "elapsed_seconds": 1.832296,
+  "elapsed_seconds": 1.846701,
   "training_gpu_hours": 0,
   "model_sha256": "ff2db687d4ab0a44ee565807aaa58b3c64c62a30cb6abb2c2d0483f85bc3fbf6"
 }

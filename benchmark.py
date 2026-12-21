@@ -120,36 +120,42 @@ def make_standalone(source, target, job):
         dump(given / "job7.json", plan)
 
 
-def standalone(source, root, model):
+def standalone_case(p, root, model, job):
     from ctr2 import score, score_b, validate
 
+    co = root / "proxy" / str(job) / p.name
+    out = root / "answers" / str(job) / p.name
+    make_standalone(p, co, job)
+    Prediction(co, model).write(out)
+    problems = validate.check(str(co), str(out))
+    if problems:
+        raise ValueError(problems)
+    ref = str(p / "truth")
+    graded = score.score_company(str(co), str(out), ref)
+    signed = score_b.strict_company(str(co), str(out), ref)
+    return dict(
+        company=p.name,
+        graded=graded["scores"][str(job)],
+        strict=signed[str(job)],
+        planted=graded["scores"]["planted"],
+    )
+
+
+def standalone_summary(records):
+    return {
+        k: round(statistics.mean(row[k] for row in records), 2)
+        for k in ("graded", "strict", "planted")
+    }
+
+
+def standalone(source, root, model):
     results = {}
     for job in range(2, 9):
-        records = []
-        for p in sorted(x for x in source.iterdir() if x.is_dir()):
-            co = root / "proxy" / str(job) / p.name
-            out = root / "answers" / str(job) / p.name
-            make_standalone(p, co, job)
-            pred = Prediction(co, model)
-            pred.write(out)
-            problems = validate.check(str(co), str(out))
-            if problems:
-                raise ValueError(problems)
-            ref = str(p / "truth")
-            graded = score.score_company(str(co), str(out), ref)
-            signed = score_b.strict_company(str(co), str(out), ref)
-            records.append(
-                dict(
-                    company=p.name,
-                    graded=graded["scores"][str(job)],
-                    strict=signed[str(job)],
-                    planted=graded["scores"]["planted"],
-                )
-            )
-        results[str(job)] = {
-            k: round(statistics.mean(row[k] for row in records), 2)
-            for k in ("graded", "strict", "planted")
-        }
+        records = [
+            standalone_case(p, root, model, job)
+            for p in sorted(x for x in source.iterdir() if x.is_dir())
+        ]
+        results[str(job)] = standalone_summary(records)
         print("Single job", job, results[str(job)], flush=True)
     return results
 
@@ -158,11 +164,15 @@ def cross_validate(kit, root):
     """Refit *all* parameters on the other 13 companies for each prediction."""
     data = kit / "data/train"
     paths = sorted(p for p in data.iterdir() if p.is_dir())
+    reset_checks = []
     for test in paths:
         params = train(kit, [p for p in paths if p != test])
         Prediction(test, params).write(root / test.name)
+        reset_checks.append(standalone_case(test, root.parent / "holdout-alone", params, 3))
         print("Holdout", test.name, flush=True)
-    return summary(data, root, True)
+    result = summary(data, root, True)
+    result["standalone_job3"] = dict(standalone_summary(reset_checks), companies=reset_checks)
+    return result
 
 
 def observability(paths, model):

@@ -90,7 +90,7 @@
 {"did":"DR090","verdict":"send_back","corrected":"automate"}
 {"did":"DR091","verdict":"send_back","corrected":"D4-R5"}
 {"did":"DR092","verdict":"send_back","corrected":"A11"}
-{"did":"DR093","verdict":"approve","corrected":null}
+{"did":"DR093","verdict":"send_back","corrected":"augment"}
 {"did":"DR094","verdict":"approve","corrected":null}
 {"did":"DR095","verdict":"approve","corrected":null}
 {"did":"DR096","verdict":"send_back","corrected":"augment"}
@@ -110,7 +110,7 @@
 {"did":"DR110","verdict":"send_back","corrected":"NEW"}
 {"did":"DR111","verdict":"send_back","corrected":"humanize"}
 {"did":"DR112","verdict":"approve","corrected":null}
-{"did":"DR113","verdict":"send_back","corrected":"humanize"}
+{"did":"DR113","verdict":"approve","corrected":null}
 {"did":"DR114","verdict":"approve","corrected":null}
 {"did":"DR115","verdict":"send_back","corrected":"A02"}
 {"did":"DR116","verdict":"send_back","corrected":"automate"}
@@ -155,10 +155,10 @@
 {"did":"DR155","verdict":"approve","corrected":null}
 {"did":"DR156","verdict":"approve","corrected":null}
 {"did":"DR157","verdict":"approve","corrected":null}
-{"did":"DR158","verdict":"send_back","corrected":"humanize"}
+{"did":"DR158","verdict":"send_back","corrected":"augment"}
 {"did":"DR159","verdict":"approve","corrected":null}
 {"did":"DR160","verdict":"send_back","corrected":"A10"}
-{"did":"DR161","verdict":"send_back","corrected":"humanize"}
+{"did":"DR161","verdict":"send_back","corrected":"augment"}
 {"did":"DR162","verdict":"approve","corrected":null}
 {"did":"DR163","verdict":"send_back","corrected":"NEW"}
 {"did":"DR164","verdict":"approve","corrected":null}

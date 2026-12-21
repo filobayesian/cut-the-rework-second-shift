@@ -1618,5 +1618,96 @@
       "rules_followed_pct": 100.0,
       "tokens_per_run": 566.1
     }
+  },
+  "standalone_job3": {
+    "graded": 100.0,
+    "strict": 100.0,
+    "planted": 100.0,
+    "companies": [
+      {
+        "company": "T01",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T02",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T03",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T04",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T05",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T06",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T07",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T08",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T09",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T10",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T11",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T12",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T13",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      },
+      {
+        "company": "T14",
+        "graded": 100.0,
+        "strict": 100.0,
+        "planted": 100.0
+      }
+    ]
   }
 }

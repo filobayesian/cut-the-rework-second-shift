@@ -1055,9 +1055,9 @@
 {"src":"PR32-E1-06","keep":true,"mode":"automate","exception":false}
 {"src":"PR32-E2-06","keep":true,"mode":"automate","exception":false}
 {"src":"PR32-E3-04","keep":true,"mode":"automate","exception":false}
-{"src":"PR32-E2-09","keep":true,"mode":"augment","exception":false}
-{"src":"PR32-E3-08","keep":true,"mode":"augment","exception":false}
-{"src":"PR32-E4-05","keep":true,"mode":"augment","exception":true}
+{"src":"PR32-E2-09","keep":false,"mode":"augment","exception":false}
+{"src":"PR32-E3-08","keep":false,"mode":"augment","exception":false}
+{"src":"PR32-E4-05","keep":false,"mode":"augment","exception":true}
 {"src":"PR33-E1-01","keep":true,"mode":"augment","exception":false}
 {"src":"PR33-E2-01","keep":true,"mode":"augment","exception":false}
 {"src":"PR33-E3-02","keep":true,"mode":"augment","exception":false}

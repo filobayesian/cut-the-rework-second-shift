@@ -9,11 +9,11 @@
   "model_file": "model.json",
   "license": "Apache-2.0",
   "kit_commit": "c9a576d135c4ea48e82fe712933d6f821674a536",
-  "runtime": "Python 3.10+ standard library. One CPU process. No GPU or network required.",
+  "runtime": "Python 3.10+ standard library. The CLI uses up to six CPU workers for independent companies. Every company runs in one process. Pass --workers 1 for serial execution. No GPU or network required.",
   "training": "Fit on the 14 companies in data/train. Practice is used for development and evaluation. No hidden hand labels.",
   "components": [
     "Company-local alias graph, schema inference and evidence resolution",
-    "Seven trained classification trees, sponsor weight profiles and company-level policy inference",
+    "Seven trained classification trees, sponsor weight profiles and company-level policy inference, including approved automation shares on standalone Job 3",
     "Pairwise staffing ranker with five Maya components and four candidate preference profiles",
     "Constrained monthly knapsack planning, forecast arithmetic and chronological updates",
     "Draft decisions from the same internal predictions"

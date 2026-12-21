@@ -5,19 +5,31 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
+from run import worker_count
 from shift.data import Company, rows
 from shift.events import apply_roles, event_type
 from shift.hotspots import consensus
 from shift.lexicon import layout, spread
 from shift.plan import pack
-from shift.process import Capsule, Catalogue
+from shift.process import Capsule, Catalogue, Processes
 from shift.scan import approval_cutoff, rate_range
 from shift.staff import Personnel, date
 from shift.trees import fit, predict
 
 
 class InputTests(unittest.TestCase):
+    def test_worker_count_respects_all_three_limits(self):
+        with patch("run.os.process_cpu_count", return_value=8, create=True), patch(
+            "run.os.sched_getaffinity", return_value=set(range(4)), create=True
+        ):
+            self.assertEqual(worker_count(18), 4)
+            self.assertEqual(worker_count(18, 2), 2)
+            self.assertEqual(worker_count(1), 1)
+            with self.assertRaises(ValueError):
+                worker_count(18, 0)
+
     def test_prefix_stops_before_malformed_future(self):
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "history"
@@ -155,6 +167,48 @@ class ModelTests(unittest.TestCase):
             cap.select("financial", dict(skill="calc", reviewer="R", escalation="H")),
             ["a", "b", "c"],
         )
+
+
+class ForecastTests(unittest.TestCase):
+    """A signed workload share constrains only otherwise unresolved policy."""
+
+    def infer(self, shares, missing=("lean", "strict"), hidden=False):
+        def step(action, minutes, logged=True):
+            return SimpleNamespace(action=action, minutes=minutes, volume=10, records=logged)
+
+        def classify(x, pref):
+            keep = not (x.action == "notify" and pref["lean"])
+            human = x.action == "decide" or (x.action == "approve" and pref["strict"])
+            return dict(keep=keep, mode="humanize" if human else "automate")
+
+        procs = {
+            "a": [step("notify", 1), step("decide", 2, not hidden)],
+            "b": [step("approve", 3), step("decide", 1)],
+            "c": [step("notify", 1)],
+        }
+        processor = SimpleNamespace(
+            scan=SimpleNamespace(procs=procs),
+            co=SimpleNamespace(given_meta={"automatable": shares}),
+            classify=classify,
+        )
+        pref = dict(lean=False, strict=True)
+        Processes._check_shares(processor, pref, missing)
+        return pref
+
+    def test_signed_zero_and_workload_weighting(self):
+        self.assertEqual(self.infer({"a": 0.0, "b": 0.75}), dict(lean=True, strict=False))
+        self.assertEqual(self.infer({"a": 0.3333, "b": 0.75}), dict(lean=False, strict=False))
+
+    def test_unknown_workload_and_underidentified_preferences(self):
+        self.assertEqual(self.infer({"a": 0.0}, hidden=True), dict(lean=False, strict=True))
+        self.assertEqual(self.infer({"a": 0.0}), dict(lean=True, strict=True))
+
+    def test_conflicting_shares_leave_priors_intact(self):
+        for shares in ({"a": 0.0, "c": 1.0}, {"c": 1.0, "a": 0.0}):
+            self.assertEqual(self.infer(shares), dict(lean=False, strict=True))
+
+    def test_direct_evidence_takes_priority(self):
+        self.assertFalse(self.infer({"a": 0.0}, missing=("strict",))["lean"])
 
 
 class PeopleTests(unittest.TestCase):

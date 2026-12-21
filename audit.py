@@ -295,6 +295,14 @@ def audit(kit, root, model, replay):
     params = load(model)
     by_arm = {}
     require(set(cost["company_seconds"]) == set(FOLDERS), "Incomplete timings")
+    require(cost["companies"] == len(companies), "Different timing and submission sizes")
+    require(1 <= cost["cpu_workers"] <= len(companies), "Worker count")
+    require(cost["serial_matches_full"] is True, "Serial predictions diverged")
+    for wall, average in (
+        (cost["batch_seconds"]["full"], cost["seconds_per_company"]),
+        (cost["serial_batch_seconds"], cost["serial_seconds_per_company"]),
+    ):
+        require(wall > 0 and round(wall / len(companies), 6) == average, "Invalid wall time")
     for folder in FOLDERS:
         arm = "full" if folder in RUNS else folder
         totals = Counter()

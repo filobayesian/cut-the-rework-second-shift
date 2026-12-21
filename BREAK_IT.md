@@ -2,13 +2,13 @@
 
 Filippo Gombac · [Kit c9a576d](https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a) · Training and practice only
 
-## Short message for #help
+## Checks discussed in #help
 
-> I found an order-dependent Job 4 score on D01. In `job4.jsonl`, use the same approved contract for `PR09-E1-02`, `PR09-E2-01` and `PR09-E3-01`. Change only E1's autonomy from 1 to 0. The two votes for 1 should win under FORMATS. Put E1 first and `ctr2.score.job4` rejects the step. Reverse those same three rows and it signs. Graded scores change from 99.87 to 100 and strict from 99.77 to 100. Both orders pass the validator. Could you apply the majority rule consistently?
->
-> I also found that the same T07 `job2.jsonl` gets 41.87 on Python 3.11 and 36.72 on 3.12. All 1,573 values are 0.11876 and should tie. The grader gives them different ranks depending on the number of sources for each step. The four-version test below includes the file hash.
->
-> Separately, D03 `events/m1.jsonl` line 1 merges the Operations Team Lead into the Head of Operations. For `PR38-E1-07` and `PR41-E1-10` the approved update has `D3-R5` both performing and reviewing. The brief forbids that. `eq8` accepts both self-reviews and rejects using Deputy Head `D3-R4`. What should the fallback be at the top grade?
+I posted the Python version difference and the merger example in #help. Mukesh reported the Job 4 ordering issue first. I reproduced it on both scorers.
+
+- **Job 2.** The same T07 `job2.jsonl` gets 41.87 on Python 3.11 and 36.72 on 3.12. All 1,573 values are 0.11876 and should tie. The graded scorer gives them different ranks depending on the number of sources for each step. The four-version test below includes the file hash.
+- **Job 8.** D03 `events/m1.jsonl` line 1 merges the Operations Team Lead into the Head of Operations. For `PR38-E1-07` and `PR41-E1-10` the approved update has `D3-R5` both performing and reviewing. The brief forbids that. `eq8` accepts both self-reviews and rejects using Deputy Head `D3-R4`. What should the fallback be at the top grade?
+- **Job 4.** In D01 `job4.jsonl`, use the same approved contract for `PR09-E1-02`, `PR09-E2-01` and `PR09-E3-01`. Change only E1's autonomy from 1 to 0. The two votes for 1 should win under FORMATS. Put E1 first and `ctr2.score.job4` rejects the step. Reverse those same three rows and it signs. Graded scores change from 99.87 to 100 and strict from 99.77 to 100. Both orders pass the validator.
 
 ## Reproduce
 

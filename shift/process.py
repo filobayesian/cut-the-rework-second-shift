@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from itertools import product
 
 from .trees import predict
 
@@ -221,6 +222,7 @@ class Processes:
         if self.co.arm == "untrained":
             return pref
         labels = {j: self.co.decisions(j) for j in (3, 4, 5)}
+        settled = set()
         for j, items in labels.items():
             items.update((r["src"], r) for r in self.co.given.get(j, []))
         modes = {
@@ -266,7 +268,48 @@ class Processes:
             for name, margin in votes.items():
                 if margin:
                     pref[name] = high[name] if margin > 0 else low[name]
+                    settled.add(name)
+        if self.co.given_meta and 3 not in self.co.given:
+            missing = [k for k in ("lean", "strict") if k not in settled]
+            if missing:
+                self._check_shares(pref, missing)
         return pref
+
+    def _check_shares(self, pref, missing):
+        """Use a supplied Job 2 forecast to resolve ambiguous Job 3 policy.
+
+        A complete log fixes the workload of a process. Keep only policies
+        that reproduce the approved automation fraction to its published
+        precision. Leave disputed fields at their priors on conflicting data.
+        """
+        candidates = [
+            {**pref, **dict(zip(missing, values))}
+            for values in product((False, True), repeat=len(missing))
+        ]
+        for pid, share in self.co.given_meta.get("automatable", {}).items():
+            steps = self.scan.procs.get(pid, ())
+            if not steps or any(not x.records for x in steps):
+                continue
+            workload = [(x, x.minutes * x.volume) for x in steps]
+            total = sum(v for _, v in workload)
+            if total <= 0:
+                continue
+
+            def compatible(policy):
+                auto = 0
+                for step, effort in workload:
+                    row = self.classify(step, policy)
+                    if row["keep"] and row["mode"] == "automate":
+                        auto += effort
+                return round(auto / total, 4) == share
+
+            candidates = [p for p in candidates if compatible(p)]
+            if not candidates:
+                return
+        for flag in missing:
+            choices = {p[flag] for p in candidates}
+            if len(choices) == 1:
+                pref[flag] = choices.pop()
 
     def decode(self, hotspots=None):
         jobs = {3: {}, 4: {}, 5: {}}

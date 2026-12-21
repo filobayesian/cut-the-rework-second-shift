@@ -47,6 +47,20 @@ class BoundaryTests(unittest.TestCase):
         self.copy(["company_card.md"])
         self.assertEqual(len(self.digest("card_off")), 64)
 
+    def test_parallel_companies_match_serial_bytes(self):
+        from run import predict
+
+        data = self.work / "batch"
+        for company in ("D01", "D02"):
+            shutil.copytree(
+                self.src.parent / company, data / company, ignore=shutil.ignore_patterns("truth")
+            )
+        serial, parallel = self.work / "serial", self.work / "parallel"
+        predict(data, serial, self.model, "full", workers=1)
+        timings = predict(data, parallel, self.model, "full", workers=2)
+        self.assertEqual(set(timings), {"D01", "D02"})
+        self.assertEqual(fingerprint(serial), fingerprint(parallel))
+
     def test_off_does_not_need_context(self):
         self.copy(["context"])
         pred = Prediction(self.company, self.model, "off")
@@ -134,6 +148,22 @@ class BoundaryTests(unittest.TestCase):
         for row in pred.co.given[6]:
             self.assertEqual(pred.jobs[6][row["rid"]], {k: v for k, v in row.items() if k != "rid"})
         self.assertTrue(all(k == "planted.jsonl" or k.startswith("job8/") for k, _ in pred.files()))
+
+    def test_standalone_reset_uses_only_upstream_files(self):
+        from benchmark import make_standalone
+        from ctr2 import score, score_b
+
+        src = self.kit / "data/dev/D04"
+        make_standalone(src, self.company, 3)
+        self.assertFalse((self.company / "truth").exists())
+        self.assertFalse((self.company / "given/job3.jsonl").exists())
+        out = self.work / "output"
+        pred = Prediction(self.company, self.model)
+        pred.write(out)
+        self.assertEqual(set(dict(pred.files())), {"job3.jsonl", "planted.jsonl"})
+        args = str(self.company), str(out), str(src / "truth")
+        self.assertEqual(score.score_company(*args)["scores"]["3"], 100)
+        self.assertEqual(score_b.strict_company(*args)["3"], 100)
 
     def test_explicit_self_review_never_emitted(self):
         pred = Prediction(self.kit / "data/dev/D03", self.model)

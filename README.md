@@ -57,7 +57,14 @@ python3 audit.py --kit "$KIT" --root . --replay
 ROUND_A_KIT="$KIT" python3 -m unittest discover -s tests -v
 ```
 
-The [run declaration](run.json) lists the model components and the [cost record](cost.json) includes individual timings. The measured headline batch took **1.827 seconds** for 18 companies, **0.101 seconds per company** including process startup and writes. The [final CPU fit](reports/training.json) took 1.83 seconds. Training GPU hours and language-model tokens in and out were zero. Simulator tokens measure the downstream agents’ workload. These local measurements do not establish the official L4 cost score.
+The [run declaration](run.json) lists the model components and the [cost record](cost.json) includes individual timings. The CLI runs independent companies on up to six CPU workers. Each company’s decisions and monthly updates run in order. Pass `--workers 1` to `run.py` or `export.py` for serial execution.
+
+| Headline run on the same Mac | Wall time for 18 companies | Wall time divided by 18 |
+| --- | ---: | ---: |
+| Six workers | 0.507 s | 28.1 ms |
+| One worker | 1.731 s | 96.2 ms |
+
+Both timings include startup and writes. The six-worker result measures throughput across the batch. The exporter checks that a separate serial run produces identical files. The [final CPU fit](reports/training.json) took 1.85 seconds. Training GPU hours and language-model tokens in and out were zero. Simulator tokens measure the downstream agents’ workload. The organisers determine the official L4 cost score.
 
 ## What was measured
 
@@ -94,7 +101,7 @@ Only seven of 25 departments had a uniquely identified staffing profile. The sur
 ### Further checks
 
 - [Leave one company out](reports/holdout.json) averaged **87.62/90**. Each fold fits parameters on the other 13 companies. I developed the model structure using the training set and iterated on practice, so this is a robustness check on familiar generators.
-- [Standalone jobs](reports/standalone.json) use a local proxy for the job-alone format. Each practice company receives the approved earlier files in a temporary directory, with no answer folder. Job 8 rose from 95.96 to 98.50 graded.
+- [Standalone jobs](reports/standalone.json) use a local proxy for the job-alone format. Each practice company receives the approved earlier files in a temporary directory, with no answer folder. Standalone Job 3 scored **100% on both scorers** on all four practice companies and in [all 14 held-out training folds](reports/holdout.json). On practice, Job 8 rose from 95.96 to 98.50 graded.
 - [Vocabulary stress](reports/stress.json) retained one verb, noun and instruction example per class, renamed the nine system-specific fields and shuffled their order. All five seeds scored 87.46/90. Real wording changes may be harder.
 - [Release audit](reports/audit.json) covers 18 companies across 15 folders, including five fresh repeats. The official validator accepted **270/270**. The audit covered **3,660 files**, replaying 180 distinct predictions and comparing repeats by path and content. All five repeats matched the headline byte for byte. The audit also checks staffing gates, contract roles, allowed context, chronology and forecasts against the kit simulator on inferred inputs. This verifies consistency and format. The hidden answer keys are unavailable.
 - **Portability.** The 18 headline predictions matched byte for byte on CPython 3.10, 3.11, 3.12 and 3.13. All 3,660 files matched between 3.11 and 3.13. The reports retain the official job scores and round additional per-company diagnostics to five decimal places. The [T07 example](BREAK_IT.md) shows why even the official grader can differ across interpreters.
@@ -102,7 +109,7 @@ Only seven of 25 departments had a uniquely identified staffing profile. The sur
 ## How the model works
 
 1. **Read the work.** [The alias graph](shift/lexicon.py) links checklist names to instruction nouns, then verbs to logged actions for the same object, process and entity. [The scan](shift/scan.py) reconciles conflicting owners, orders, hand-offs, controls and notes. Inverting count truncation gives an interval for each error rate.
-2. **Learn policies.** [Training](train.py) uses the 14 public training companies to fit instruction templates, dependency directions, sponsor profiles, policy priors, seven small classification trees and the staffing ranker. At prediction time [sponsor ranking](shift/hotspots.py) fits historical scores, estimates priorities under uncertainty and tests whether shortlisted steps stay hot across plausible sponsors. [Contract and agent selection](shift/process.py) compares policies on approvals that would change under each interpretation. The deadline tree compares each wait with the upper quartile of waits for steps requiring sign-off. Adding ordinary tasks leaves that threshold unchanged.
+2. **Learn policies.** [Training](train.py) uses the 14 public training companies to fit instruction templates, dependency directions, sponsor profiles, policy priors, seven small classification trees and the staffing ranker. At prediction time [sponsor ranking](shift/hotspots.py) fits historical scores, estimates priorities under uncertainty and tests whether shortlisted steps stay hot across plausible sponsors. [Contract and agent selection](shift/process.py) compares policies on approvals that would change under each interpretation. On standalone Job 3, the approved Job 2 forecast can resolve a tie. For each fully logged process, the model checks which policies reproduce its automation share, weighted by minutes and volume. It changes a preference only when all compatible policies agree and history has left it open. The deadline tree compares each wait with the upper quartile of waits for steps requiring sign-off. Adding ordinary tasks leaves that threshold unchanged.
 3. **Choose people.** [Staffing](shift/staff.py) checks mixed-format dates, availability, refusals, clearances and waivers. Pairwise training comparisons set the weights on five Maya features. Each additional performer changes team fit. Past decisions constrain the approver type. The ordering of development actions breaks otherwise equal fits. Ties during a change favour an eligible incumbent.
 4. **Schedule and update.** [Planning](shift/plan.py) compares six monthly knapsack schedules under the inferred dependencies and regulatory limit. [Event handling](shift/events.py) processes each month in order and emits changed rows and stops. A failed agent prompts a check of prior exposure, including work moved to a new system. The [prediction path](shift/predict.py) judges drafts without feeding proposals back into the chain.
 
