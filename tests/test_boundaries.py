@@ -73,6 +73,26 @@ class BoundaryTests(unittest.TestCase):
             self.assertFalse(c.sponsor)
             self.assertFalse(c.approved)
 
+    def test_policy_votes_do_not_depend_on_unrelated_fields(self):
+        from shift.process import POLICY, Processes
+
+        self.copy()
+        p = Prediction(self.company, self.model)
+        expected = p.process.pref.copy()
+        # With one field at a time, the matching policy must be identical.
+        # Supply observed modes because a contract depends on Job 3.
+        c = p.co
+        c.corrections = []
+        approvals = c.approved
+        for name, (job, field) in POLICY.items():
+            with self.subTest(field=field):
+                c.approved = {
+                    job: [dict(src=r["src"], **{field: r[field]}) for r in approvals[job]]
+                }
+                if job == 4:
+                    c.approved[3] = approvals[3]
+                self.assertEqual(Processes(p.scan).pref[name], expected[name])
+
     def test_pretraining_really_ignores_fitted_weights(self):
         self.copy()
         p = Prediction(self.company, None, "untrained")

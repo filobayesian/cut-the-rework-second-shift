@@ -31,7 +31,7 @@ FEATURES = {
 
 def features(x, pref, mode=None):
     return dict(
-        **{k: pref[k] for k in POLICY if k != "rights"},
+        pref,
         regulated=x.regulated,
         control=x.control,
         rekey=x.rekey,
@@ -228,32 +228,44 @@ class Processes:
             for s, r in labels[3].items()
             if s in self.scan.mapping and "mode" in r
         }
-        for name, (j, field) in POLICY.items():
-            variants = ("H", "P") if name == "rights" else (False, True)
-            votes = Counter()
-            seen = set()
-            for src, row in labels[j].items():
+        # Within each job each learned field reads only its own policy flag.
+        # Compare the two extremes once per step and vote on each field
+        # separately. Job 4 uses the observed mode or the Job 3 estimate.
+        for j, items in labels.items():
+            if not items:
+                continue
+            fields = {f: name for name, (job, f) in POLICY.items() if job == j}
+            low = dict(pref, **{k: "H" if k == "rights" else False for k in fields.values()})
+            high = dict(pref, **{k: "P" if k == "rights" else True for k in fields.values()})
+            votes, observed = Counter(), defaultdict(dict)
+            for src, row in items.items():
                 x = self.scan.mapping.get(src)
-                if x is None or x.key in seen or field not in row:
-                    continue
-                seen.add(x.key)
-                y = row[field]
-                if name == "deadline":
-                    y = "deadline_risk" in y
-                for val in variants:
-                    trial = {**pref, name: val}
-                    if j == 3:
-                        value = predict(self.model[field], features(x, trial))
-                    elif j == 4:
-                        mode = modes.get(x.key) or self.classify(x, pref)["mode"]
-                        value = self.contract(x, mode, trial)[field]
-                        if name == "deadline":
-                            value = "deadline_risk" in value
+                if x:
+                    record = observed[x.key]
+                    for f in fields:
+                        if f in row:
+                            record.setdefault(f, row[f])
+            for key, row in observed.items():
+                x = self.scan.steps[key]
+                if j == 3:
+                    a, b = self.classify(x, low), self.classify(x, high)
+                elif j == 4:
+                    mode = modes.get(key) or self.classify(x, pref)["mode"]
+                    a, b = self.contract(x, mode, low), self.contract(x, mode, high)
+                else:
+                    a, b = {"agent": self.agent(x, low)}, {"agent": self.agent(x, high)}
+                for f, target in row.items():
+                    if f == "triggers":
+                        target = "deadline_risk" in target
+                        left = "deadline_risk" in a[f]
+                        right = "deadline_risk" in b[f]
                     else:
-                        value = self.agent(x, trial)
-                    votes[val] += value == y
-            if votes[variants[0]] != votes[variants[1]]:
-                pref[name] = max(variants, key=lambda v: votes[v])
+                        left, right = a[f], b[f]
+                    if left != right:
+                        votes[fields[f]] += (right == target) - (left == target)
+            for name, margin in votes.items():
+                if margin:
+                    pref[name] = high[name] if margin > 0 else low[name]
         return pref
 
     def decode(self, hotspots=None):

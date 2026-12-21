@@ -1,7 +1,10 @@
 """Read-only reproductions on public training and dev fixtures. Never imported by the model."""
 
 import argparse
+import hashlib
 import json
+import platform
+import statistics
 import sys
 import tempfile
 from pathlib import Path
@@ -9,6 +12,50 @@ from pathlib import Path
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_ties(kit):
+    """Reproduce the cross-version Job 2 difference on identical input bytes."""
+    sys.path.insert(0, str(kit))
+    from baselines import plain_code
+    from ctr2 import score, score_b, validate
+
+    company = kit / "data/train/T07"
+    mp = read(company / "truth/map.json")
+    reference = read(company / "truth/job2.json")
+    value = 0.11876
+    rows = [
+        {"src": s, "score": value}
+        for s, c in mp["src"].items()
+        if c and mp["cid"][c]["kind"] == "live"
+    ]
+    meta = {
+        "weights": reference["weights"],
+        "automatable": {
+            p: a for p, a in reference["automatable"].items() if mp["pkind"][p] == "live"
+        },
+    }
+    sizes = sorted({len(group) for group in score.by_cid(rows, mp).values()})
+    with tempfile.TemporaryDirectory() as work:
+        plain_code.run(str(company), work)
+        path = Path(work)
+        (path / "job8").mkdir(exist_ok=True)
+        data = "".join(json.dumps(r) + "\n" for r in rows).encode("utf-8")
+        (path / "job2.jsonl").write_bytes(data)
+        (path / "job2_meta.json").write_text(json.dumps(meta))
+        record = score.score_company(str(company), work)
+        return {
+            "python": platform.python_version(),
+            "company": "T07",
+            "rows": len(rows),
+            "job2_sha256": hashlib.sha256(data).hexdigest(),
+            "validation_errors": validate.check(str(company), work),
+            "mean_by_source_count": {n: score.mean([value] * n) for n in sizes},
+            "statistics_mean": {n: statistics.mean([value] * n) for n in sizes},
+            "graded": record["scores"]["2"],
+            "strict": score_b.strict_company(str(company), work)["2"],
+            "components": record["detail"]["2"],
+        }
 
 
 def check(kit):
@@ -95,4 +142,6 @@ def check(kit):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--kit", required=True, type=Path)
-    print(json.dumps(check(ap.parse_args().kit), indent=2))
+    ap.add_argument("--ties", action="store_true", help="Run the version-dependent T07 test")
+    args = ap.parse_args()
+    print(json.dumps(check_ties(args.kit) if args.ties else check(args.kit), indent=2))

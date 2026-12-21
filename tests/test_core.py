@@ -12,7 +12,7 @@ from shift.hotspots import consensus
 from shift.lexicon import layout, spread
 from shift.plan import pack
 from shift.process import Capsule, Catalogue
-from shift.scan import rate_range
+from shift.scan import approval_cutoff, rate_range
 from shift.staff import Personnel, date
 from shift.trees import fit, predict
 
@@ -24,6 +24,14 @@ class InputTests(unittest.TestCase):
             self.assertEqual(rows(path, 0), [])
             path.write_text('{"seq":1}\n{"seq":2}\nnot JSON\n')
             self.assertEqual(rows(path, 2), [{"seq": 1}, {"seq": 2}])
+
+    def test_export_blank_lines_crlf_and_empty_batch(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "rows.jsonl"
+            path.write_bytes(b'{"seq":1}\r\n \r\n{"seq":2}\r\n')
+            self.assertEqual(rows(path), [{"seq": 1}, {"seq": 2}])
+            path.write_text("")
+            self.assertEqual(rows(path), [])
 
     def test_approval_and_rejection_are_different(self):
         c = SimpleNamespace(
@@ -69,6 +77,13 @@ class InputTests(unittest.TestCase):
 
 
 class ModelTests(unittest.TestCase):
+    def test_approval_cutoff_ignores_ordinary_work(self):
+        approvals = [SimpleNamespace(wait=w, approval=True) for w in (4, 12, 30, 60)]
+        ordinary = [SimpleNamespace(wait=0, approval=False)] * 100
+        self.assertEqual(approval_cutoff(approvals), 60)
+        self.assertEqual(approval_cutoff(approvals + ordinary), 60)
+        self.assertEqual(approval_cutoff(ordinary), 24)
+
     def test_tree_learns_control_override(self):
         data = [
             (dict(control=c, rekey=r), c or not r) for c in (False, True) for r in (False, True)

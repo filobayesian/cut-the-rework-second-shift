@@ -7,7 +7,12 @@ from collections import defaultdict
 
 
 def dot(x, y):
-    return sum(a * b for a, b in zip(x, y))
+    # Pin the order of floating-point additions across Python versions.
+    # An ulp at a rounding boundary can change the fifth published decimal.
+    total = 0.0
+    for a, b in zip(x, y):
+        total += a * b
+    return total
 
 
 def rank_grid(values):

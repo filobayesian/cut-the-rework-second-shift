@@ -5,7 +5,7 @@ from collections import Counter
 
 def predict(tree, features):
     while isinstance(tree, list):
-        tree = tree[1 + int(bool(features[tree[0]]))]
+        tree = tree[2 if features[tree[0]] else 1]
     return tree
 
 

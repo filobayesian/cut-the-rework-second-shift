@@ -1,10 +1,12 @@
-# Round A · five checks for the organisers
+# Round A · six checks for the organisers
 
 Filippo Gombac · [Kit c9a576d](https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a) · Training and practice only
 
 ## Short message for #help
 
 > I found an order-dependent Job 4 score on D01. In `job4.jsonl`, use the same approved contract for `PR09-E1-02`, `PR09-E2-01` and `PR09-E3-01`. Change only E1's autonomy from 1 to 0. The two votes for 1 should win under FORMATS. Put E1 first and `ctr2.score.job4` rejects the step. Reverse those same three rows and it signs. Graded scores change from 99.87 to 100 and strict from 99.77 to 100. Both orders pass the validator. Could you apply the majority rule consistently?
+>
+> I also found that the same T07 `job2.jsonl` gets 41.87 on Python 3.11 and 36.72 on 3.12. All 1,573 values are 0.11876 and should tie. The grader gives them different ranks depending on the number of sources for each step. The four-version test below includes the file hash.
 >
 > Separately, D03 `events/m1.jsonl` line 1 merges the Operations Team Lead into the Head of Operations. For `PR38-E1-07` and `PR41-E1-10` the approved update has `D3-R5` both performing and reviewing. The brief forbids that. `eq8` accepts both self-reviews and rejects using Deputy Head `D3-R4`. What should the fallback be at the top grade?
 
@@ -26,6 +28,25 @@ The first check isolates one approved step in the public answer key so its first
 Both scorers group the rows by step and read the first row for Job 4. Count votes on the contract fields after removing the source ID and normalising trigger order. A regression test should permute these three rows and require the same result each time.
 
 The D03 check compares the exact month-one update and a copy with only the reviewer changed.
+
+## Job 2 · the same file gets two scores
+
+On training company T07, put `0.11876` on each live source row in `job2.jsonl`. Use the approved sponsor weights and automation shares to hold those two components fixed. All 1,573 scores are identical. The ranking correlation should be zero and the same step IDs should break the top-decile tie on every interpreter.
+
+Run this command with each Python version to compare the [four observed results](reports/ties.json).
+
+```sh
+python3 reproduce.py --kit /path/to/cut-the-rework-kit/round-a --ties
+```
+
+| CPython | Mean of six copies | Ranking | Top tenth correct | Graded Job 2 | Strict |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3.10.20 and 3.11.9 | 0.11875999999999999 | 0.08543 | 4/29 | 41.87 | 0 |
+| 3.12.7 and 3.13.0 | 0.11876000000000002 | 0 | 2/29 | 36.72 | 0 |
+
+The validator accepted all four folders. Every run had the same `job2.jsonl` SHA-256 digest, `1f85db13c0f57a9e9e3cbc8f58655615e561e171b45025277dec445cb8ec6879`.
+
+The graded scorer computes a step mean with `sum(values) / len(values)`. For example, `PR32-C02` has six sources and `PR39-C11` has four. The four-source mean stays at 0.11876, so the two steps switch order. This also affected the unrounded correlation in my T07 holdout test, though its reported Job 2 score stayed at 96.00. Using `statistics.mean` for the nonempty groups, as the strict scorer does, preserved every tie in the fixture on all four interpreters.
 
 ## Three more results worth checking
 

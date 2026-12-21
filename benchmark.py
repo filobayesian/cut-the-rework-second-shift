@@ -21,6 +21,15 @@ from shift.predict import Prediction
 from train import train
 
 
+def diagnostic_values(value):
+    """Stabilise submetrics where scorer summation differs across Python versions."""
+    if isinstance(value, dict):
+        return {k: diagnostic_values(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [diagnostic_values(v) for v in value]
+    return round(value, 5) if isinstance(value, float) else value
+
+
 def summary(data, outputs, details=False):
     from ctr2 import score, score_b
 
@@ -33,7 +42,10 @@ def summary(data, outputs, details=False):
         operations=graded["operations"]["entry"],
     )
     if details:
-        result["companies"] = graded["companies"]
+        # Leave official scores alone. Only normalise extra diagnostic fields.
+        result["companies"] = [
+            dict(row, detail=diagnostic_values(row["detail"])) for row in graded["companies"]
+        ]
         result["operations_comparison"] = graded["operations"]
     return result
 

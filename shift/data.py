@@ -19,7 +19,14 @@ def rows(path, n=None):
     with open(path, encoding="utf-8") as f:
         # One decoder pass per file. Slice *before* parsing so a curve
         # run never consumes a decision beyond its authorised prefix.
-        return json.loads("[" + ",".join(line for line in islice(f, n) if line.strip()) + "]")
+        if n is not None:
+            return json.loads("[" + ",".join(line for line in islice(f, n) if line.strip()) + "]")
+        data = f.read().strip()
+        try:
+            return json.loads("[" + data.replace("\n", ",") + "]")
+        except json.JSONDecodeError:
+            # Empty lines are legal in exports from some systems.
+            return json.loads("[" + ",".join(s for s in data.split("\n") if s.strip()) + "]")
 
 
 def dump(path, obj):

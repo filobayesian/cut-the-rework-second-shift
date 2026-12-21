@@ -19,6 +19,12 @@ def mode(values):
     return min(counts, key=lambda x: (-counts[x], x))
 
 
+def approval_cutoff(steps):
+    """Upper quartile of the waits for work requiring a sign-off."""
+    waits = sorted(x.wait for x in steps if x.approval)
+    return waits[3 * len(waits) // 4] if waits else 24
+
+
 def template(text, lex, obj):
     text = text.lower()
     return lex.obj_re.sub(lambda m: "<item>" if lex.o[m[0]] == obj else m[0], text)
@@ -26,10 +32,13 @@ def template(text, lex, obj):
 
 def instructions(co, lex, params):
     """Propagate the meaning of instructions across equivalent steps."""
-    templates, groups = {}, defaultdict(list)
+    templates, groups, cache = {}, defaultdict(list), {}
     for r in co.checks:
         a, o = lex.names[r["name"].lower()]
-        t = template(r["instruction"], lex, o)
+        key = (r["instruction"], o)
+        if key not in cache:
+            cache[key] = template(r["instruction"], lex, o)
+        t = cache[key]
         templates[r["src"]] = t
         if any(z[4] for z in lex.logs.get((r["pid"], r["entity"], a, o), ())):
             groups[r["pid"], a, o].append(t)
@@ -179,8 +188,9 @@ class Scan:
                     x.minutes = statistics.median(y.minutes for y in known) if known else 1
         self._duplicates()
         self.median = self.threshold()
-        waits = sorted(x.wait for x in self.steps.values())
-        self.wait_cutoff = waits[int(0.95 * len(waits))] if waits else 24
+        # Only steps that pass through sign-off contribute to the wait
+        # distribution. The share of ordinary steps varies across firms.
+        self.wait_cutoff = approval_cutoff(self.steps.values())
         for x in self.steps.values():
             x.long_wait = x.wait > 0 and x.wait >= self.wait_cutoff
 

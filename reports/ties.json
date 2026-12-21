@@ -1,0 +1,118 @@
+[
+  {
+    "python": "3.10.20",
+    "company": "T07",
+    "rows": 1573,
+    "job2_sha256": "1f85db13c0f57a9e9e3cbc8f58655615e561e171b45025277dec445cb8ec6879",
+    "validation_errors": [],
+    "mean_by_source_count": {
+      "2": 0.11876,
+      "3": 0.11876000000000002,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11875999999999999
+    },
+    "statistics_mean": {
+      "2": 0.11876,
+      "3": 0.11876,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876
+    },
+    "graded": 41.87,
+    "strict": 0.0,
+    "components": {
+      "ranking": 0.08542879232767864,
+      "top_decile": 0.13793103448275862,
+      "weights": 1.0,
+      "automation_error": 0.0
+    }
+  },
+  {
+    "python": "3.11.9",
+    "company": "T07",
+    "rows": 1573,
+    "job2_sha256": "1f85db13c0f57a9e9e3cbc8f58655615e561e171b45025277dec445cb8ec6879",
+    "validation_errors": [],
+    "mean_by_source_count": {
+      "2": 0.11876,
+      "3": 0.11876000000000002,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11875999999999999
+    },
+    "statistics_mean": {
+      "2": 0.11876,
+      "3": 0.11876,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876
+    },
+    "graded": 41.87,
+    "strict": 0.0,
+    "components": {
+      "ranking": 0.08542879232767864,
+      "top_decile": 0.13793103448275862,
+      "weights": 1.0,
+      "automation_error": 0.0
+    }
+  },
+  {
+    "python": "3.12.7",
+    "company": "T07",
+    "rows": 1573,
+    "job2_sha256": "1f85db13c0f57a9e9e3cbc8f58655615e561e171b45025277dec445cb8ec6879",
+    "validation_errors": [],
+    "mean_by_source_count": {
+      "2": 0.11876,
+      "3": 0.11876000000000002,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876000000000002
+    },
+    "statistics_mean": {
+      "2": 0.11876,
+      "3": 0.11876,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876
+    },
+    "graded": 36.72,
+    "strict": 0.0,
+    "components": {
+      "ranking": 0.0,
+      "top_decile": 0.06896551724137931,
+      "weights": 1.0,
+      "automation_error": 0.0
+    }
+  },
+  {
+    "python": "3.13.0",
+    "company": "T07",
+    "rows": 1573,
+    "job2_sha256": "1f85db13c0f57a9e9e3cbc8f58655615e561e171b45025277dec445cb8ec6879",
+    "validation_errors": [],
+    "mean_by_source_count": {
+      "2": 0.11876,
+      "3": 0.11876000000000002,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876000000000002
+    },
+    "statistics_mean": {
+      "2": 0.11876,
+      "3": 0.11876,
+      "4": 0.11876,
+      "5": 0.11876,
+      "6": 0.11876
+    },
+    "graded": 36.72,
+    "strict": 0.0,
+    "components": {
+      "ranking": 0.0,
+      "top_decile": 0.06896551724137931,
+      "weights": 1.0,
+      "automation_error": 0.0
+    }
+  }
+]

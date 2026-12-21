@@ -187,10 +187,13 @@ class Lexicon:
 
         # Infer the noun vocabulary from alternate renderings in each instruction.
         o_re = phrase_regex(objs)
-        edges = []
+        edges, mentioned = [], {}
         for r in co.checks:
             a, o = self.raw[r["name"].lower()]
-            for other in o_re.findall(r["instruction"].lower()):
+            instruction = r["instruction"]
+            if instruction not in mentioned:
+                mentioned[instruction] = o_re.findall(instruction.lower())
+            for other in mentioned[instruction]:
                 edges.append((o, other, 1))
         self.objects = spread(vocab["obj"], objs, edges)
         # Match across sources. Discount high-frequency objects and ambiguous links.

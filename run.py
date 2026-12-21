@@ -18,11 +18,17 @@ def predict(data, out, model, arm):
         t = time.perf_counter()
         pred = Prediction(path, model, arm)
         pred.write(out if single else out / path.name)
+        del pred
         times[path.name] = round(time.perf_counter() - t, 6)
     return times
 
 
 if __name__ == "__main__":
+    import gc
+
+    # Whole company records are short-lived and released together. Avoid
+    # tracing each partially built company hundreds of times in the CLI.
+    gc.set_threshold(100_000)
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
