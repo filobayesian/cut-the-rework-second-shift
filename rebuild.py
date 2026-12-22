@@ -47,6 +47,7 @@ def render_report(directory, page="scorecard"):
         if page == "walkthrough"
         else dict(
             dev=load(directory / "dev.json"),
+            original=load(ROOT / "reports/rescore.json")["original"],
             holdout=load(directory / "holdout.json")["out_of_90"],
             stress=[r["out_of_90"] for r in load(directory / "stress.json")["results"]],
         )
@@ -88,6 +89,10 @@ def rebuild(kit, out, check=False):
             reports / "reproduction.json",
             json.loads(run("reproduce.py", "--kit", source, capture=True)),
         )
+        dump(
+            reports / "follow_up.json",
+            json.loads(run("reproduce.py", "--kit", source, "--follow-up", capture=True)),
+        )
         run("walkthrough.py", "--kit", source, "--model", model, "--reports", reports)
         run("export.py", "--data", source / "data/round_a", "--out", out, "--model", model)
         run(
@@ -114,6 +119,7 @@ def rebuild(kit, out, check=False):
             "standalone",
             "stress",
             "reproduction",
+            "follow_up",
             "audit",
             "walkthrough",
         ):
@@ -123,7 +129,7 @@ def rebuild(kit, out, check=False):
         if fingerprint(out / "submission") != fingerprint(ROOT / "submission"):
             raise ValueError("Rebuilt submission differs from release")
         print(
-            "Matched the model, both offline pages, seven deterministic reports and every submitted file."
+            "Matched the model, both offline pages, eight deterministic reports and every submitted file."
         )
     print("Rebuilt", out)
 
@@ -131,7 +137,7 @@ def rebuild(kit, out, check=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
-        "--kit", type=Path, required=True, help="Directory with the eight original ZIP files"
+        "--kit", type=Path, required=True, help="Directory with the eight pinned ZIP files"
     )
     ap.add_argument("--out", type=Path, required=True, help="Fresh local output directory")
     ap.add_argument(

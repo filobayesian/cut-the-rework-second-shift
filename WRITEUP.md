@@ -18,16 +18,16 @@ The same evidence travels between jobs. On a paper step, the log can be missing 
 
 ## What changed the score
 
-| Four practice companies | Points / 90 |
+| Four practice companies · corrected kit | Points / 90 |
 | --- | ---: |
-| Kit baseline | 46.98 |
-| Fitted model without context | 73.36 |
-| With employee context | 78.50 |
-| With employee context and 12 corrections | 79.04 |
-| With full history | **87.56** |
+| Kit baseline | 47.04 |
+| Fitted model without context | 73.57 |
+| With employee context | 78.70 |
+| With employee context and 12 corrections | 79.25 |
+| With full history | **87.76** |
 
 Full history adds several sources together. Even then, the policies disagreed about 32 of 120 live teams. I got 16 of those right and **all 88** where they agreed. No selected performer failed a gate.
 
-Second Look independently checked the drafts, matching **678 of 680** decisions and every required correction. Both false returns were priority comparisons. The operating simulator reported 100% compliance and 7.9 returns per 100 runs. After a merger, I kept a deputy as reviewer even where [the reference allowed self-review](BREAK_IT.md).
+Second Look independently checked the drafts, matching **678 of 680** decisions and every required correction. Both false returns were priority comparisons. The operating simulator reported 100% compliance and 7.9 returns per 100 runs. After a merger I chose a deputy to prevent self-review. The organisers [excluded the two faulty reference steps](BREAK_IT.md). The [same predictions](reports/rescore.json) gained 0.20 points on the corrected kit.
 
 The model runs offline on CPU and uses zero language-model tokens. The organisers determine the hidden scores and ten cost points. [Reproduce the results](README.md)

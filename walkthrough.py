@@ -182,10 +182,28 @@ def study(kit, model, reports):
     p = kit / "data/dev/D01"
     full = Prediction(p, model)
     paired = load(reports / "reproduction.json")["D01_paired_checks"]
+    follow_up = load(reports / "follow_up.json")["job8"]
+    if (
+        follow_up["step"] != paired["step"]
+        or follow_up["added_row"]["src"] != paired["source"]
+        or follow_up["private_item"] != paired["private_id"]
+        or follow_up["added_row"]["agent"] != paired["agent_before"]
+        or follow_up["next_month"]["agent"] != paired["agent_after"]
+    ):
+        raise ValueError("The two privacy tests must use the same assignment")
     leak = {}
     for name, job in (("control", 8), ("private_at_setup", 5), ("private_in_month_five", 8)):
         row = paired[name]
         leak[name] = {k: row[k][str(job)] for k in ("graded", "strict")}
+    for key in ("graded", "strict"):
+        if (
+            follow_up["month_five_leak_instead"][key] != leak["private_in_month_five"][key]
+            or follow_up["month_four_clean_copy"][key] != leak["control"][key]
+        ):
+            raise ValueError("The privacy comparisons do not share the same controls")
+    leak["private_in_month_four"] = {
+        key: follow_up["month_four_leak"][key] for key in ("graded", "strict")
+    }
     metrics = load(reports / "dev.json")
     return dict(
         company=full.co.meta["name"],

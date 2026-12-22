@@ -12,7 +12,7 @@ python3 review.py --company "$KIT/data/dev/D01" --drafts my-drafts.jsonl \
     --out predictions/my-review --explain
 ```
 
-With a custom file, use unique draft IDs and the [kit schema](https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/blob/c9a576d135c4ea48e82fe712933d6f821674a536/round-a/FORMATS.md). The default draft file is skipped. Use a separate output directory. Only `planted.jsonl` belongs in the competition submission. The optional `evidence.jsonl` records the supporting checks and `comparisons.json` contains the Job 2 margins. All three are local files.
+With a custom file, use unique draft IDs and the [kit schema](https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/blob/b668d37d23a49331a94f2222d758c65b9df4c8cd/round-a/FORMATS.md). The default draft file is skipped. Use a separate output directory. Only `planted.jsonl` belongs in the competition submission. The optional `evidence.jsonl` records the supporting checks and `comparisons.json` contains the Job 2 margins. All three are local files.
 
 ## How to read an explanation
 

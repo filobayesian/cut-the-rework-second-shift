@@ -58,6 +58,109 @@ def check_ties(kit):
         }
 
 
+def live_sources(mapping):
+    """Select one public source for each live step."""
+    source = {}
+    for src, step in mapping["src"].items():
+        if step and mapping["cid"][step]["kind"] == "live":
+            source.setdefault(step, src)
+    return source
+
+
+def change_writer(folder):
+    def write(name, rows):
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+    return write
+
+
+def write_changes(write, months, source, exceptions):
+    """Translate approved monthly snapshots into just the changes."""
+    previous = {}
+    for month, rec in sorted(months.items(), key=lambda item: int(item[0])):
+        prefix = f"job8/m{month}/"
+        for j, state in rec["rows"].items():
+            rows = []
+            for key, row in state.items():
+                if previous.get((j, key)) == row:
+                    continue
+                previous[j, key] = row
+                ref = {"rid": key} if j == "6" else {"src": source[key]}
+                if j == "3":
+                    ref["exception"] = ref["src"] in exceptions
+                rows.append({**ref, **row})
+            write(prefix + f"job{j}.jsonl", rows)
+        write(prefix + "stop.jsonl", [dict(src=source[s["cid"]], to=s["to"]) for s in rec["stop"]])
+
+
+def review_after_merger(company):
+    """Test the actual Job 8 entry points. The kit skips conflicts outside eq8."""
+    from baselines import plain_code
+    from ctr2 import score, score_b, validate
+
+    truth = company / "truth"
+    months = read(truth / "job8.json")["months"]
+    source = live_sources(read(truth / "map.json"))
+    conflicts = ("PR38-C07", "PR41-C09")
+    marked = "PR35-C03"
+    deputy = "D3-R4"
+    approved = months["1"]["rows"]["4"]
+    for key in conflicts:
+        if (
+            approved[key]["performer"] != approved[key]["reviewer"]
+            or approved[key]["performer"] == deputy
+        ):
+            raise ValueError("Expected a self-review in the public reference")
+    if (
+        approved[marked]["reviewer"] == approved[marked]["performer"]
+        or approved[marked]["reviewer"] == deputy
+    ):
+        raise ValueError("The comparison needs a different, valid reviewer")
+
+    with tempfile.TemporaryDirectory() as work:
+        plain_code.run(str(company), work)
+        folder = Path(work)
+
+        write = change_writer(folder)
+
+        write_changes(write, months, source, read(truth / "job3.json")["exceptions"])
+        path = "job8/m1/job4.jsonl"
+        before = score.rd(str(folder / path))
+
+        def compare(keys):
+            selected = {source[key] for key in keys}
+            changed = [dict(r, reviewer=deputy) if r["src"] in selected else r for r in before]
+            if sum(a != b for a, b in zip(before, changed)) != len(keys):
+                raise ValueError("Expected independent month-one reviewer changes")
+            write(path, changed)
+            return {
+                "changed_steps": list(keys),
+                "validation_errors": validate.check(str(company), work),
+                "graded": score.score_company(str(company), work)["scores"]["8"],
+                "strict": round(score_b.strict_company(str(company), work)["8"], 5),
+            }
+
+        return {
+            "conflicts": [
+                dict(
+                    step=key,
+                    source=source[key],
+                    performer=approved[key]["performer"],
+                    reviewer=approved[key]["reviewer"],
+                )
+                for key in conflicts
+            ],
+            "deputy": deputy,
+            "reference": compare(()),
+            "deputy_for_first": compare(conflicts[:1]),
+            "deputy_for_second": compare(conflicts[1:]),
+            "deputy_for_both": compare(conflicts),
+            "change_marked_reviewer": compare((marked,)),
+        }
+
+
 def paired_checks(kit, *, follow_up=False):
     """Run isolated mutations of the same public D01 control."""
     from baselines import plain_code
@@ -66,10 +169,7 @@ def paired_checks(kit, *, follow_up=False):
     company = kit / "data/dev/D01"
     t = company / "truth"
     mapping = read(t / "map.json")
-    source = {}
-    for src, step in mapping["src"].items():
-        if step and mapping["cid"][step]["kind"] == "live":
-            source.setdefault(step, src)
+    source = live_sources(mapping)
     scan = [
         dict(
             src=s,
@@ -89,10 +189,7 @@ def paired_checks(kit, *, follow_up=False):
         plain_code.run(str(company), work)
         folder = Path(work)
 
-        def write(name, rows):
-            path = folder / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        write = change_writer(folder)
 
         def measure():
             report = score.score_company(str(company), work)
@@ -107,23 +204,7 @@ def paired_checks(kit, *, follow_up=False):
         write("job1.jsonl", scan)
         initial = [dict(src=source[c], **r) for c, r in agents["rows"].items() if c in source]
         write("job5.jsonl", initial)
-        previous = {}
-        for month, rec in sorted(months.items(), key=lambda item: int(item[0])):
-            prefix = f"job8/m{month}/"
-            for j, state in rec["rows"].items():
-                rows = []
-                for key, row in state.items():
-                    if previous.get((j, key)) == row:
-                        continue
-                    previous[j, key] = row
-                    ref = {"rid": key} if j == "6" else {"src": source[key]}
-                    if j == "3":
-                        ref["exception"] = ref["src"] in read(t / "job3.json")["exceptions"]
-                    rows.append({**ref, **row})
-                write(prefix + f"job{j}.jsonl", rows)
-            write(
-                prefix + "stop.jsonl", [dict(src=source[s["cid"]], to=s["to"]) for s in rec["stop"]]
-            )
+        write_changes(write, months, source, read(t / "job3.json")["exceptions"])
         control = measure()
 
         def leak(rows):
@@ -229,17 +310,6 @@ def check(kit):
     from ctr2 import score, score_b, simulate, validate
 
     d3 = kit / "data/dev/D03/truth"
-    after = read(d3 / "job8.json")["months"]["1"]["rows"]["4"]
-    conflicts = {}
-    for key in ("PR38-C07", "PR41-C09"):
-        row = after[key]
-        independent = {**row, "reviewer": "D3-R4"}
-        conflicts[key] = {
-            "performer": row["performer"],
-            "reviewer": row["reviewer"],
-            "accepted_as_is": score.eq8("4", row, row),
-            "accepted_with_deputy": score.eq8("4", independent, row),
-        }
     d1 = kit / "data/dev/D01/truth"
     mp = read(d1 / "map.json")
     key = "PR09-C01"
@@ -294,7 +364,7 @@ def check(kit):
         "D01_identical_votes_job4": majority,
         "D01_public_scores_job4": entrypoints,
         "D01_job4_three_rows": rows,
-        "D03_new_reviewers": conflicts,
+        "D03_merger": review_after_merger(d3.parent),
         "D01_stop_after_reassignment": sorted(stops),
         "D03_early_start": {**early, **simulate.outcome(early, plan["K"])},
         "T02_reference_plan": {

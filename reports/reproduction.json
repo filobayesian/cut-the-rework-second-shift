@@ -38,12 +38,12 @@
       "graded": {
         "1": 100.0,
         "5": 100.0,
-        "8": 100.0
+        "8": 99.65
       },
       "strict": {
         "1": 100.0,
         "5": 100.0,
-        "8": 100.0
+        "8": 98.94737
       },
       "initial_leaks": 0
     },
@@ -58,12 +58,12 @@
     "wrong_process": {
       "validation_errors": [],
       "graded": {
-        "1": 100.0,
+        "1": 99.96,
         "5": 100.0,
         "8": 100.0
       },
       "strict": {
-        "1": 100.0,
+        "1": 99.80008,
         "5": 100.0,
         "8": 100.0
       },
@@ -71,7 +71,7 @@
     }
   },
   "D01_identical_votes_job4": {
-    "minority_first": 0.0,
+    "minority_first": 1.0,
     "minority_last": 1.0
   },
   "D01_public_scores_job4": {
@@ -87,8 +87,8 @@
         1
       ],
       "validation_errors": [],
-      "graded": 99.87,
-      "strict": 99.76852
+      "graded": 100.0,
+      "strict": 100.0
     },
     "minority_last": {
       "sources": [
@@ -150,18 +150,60 @@
       "evidence": "any"
     }
   ],
-  "D03_new_reviewers": {
-    "PR38-C07": {
-      "performer": "D3-R5",
-      "reviewer": "D3-R5",
-      "accepted_as_is": true,
-      "accepted_with_deputy": false
+  "D03_merger": {
+    "conflicts": [
+      {
+        "step": "PR38-C07",
+        "source": "PR38-E1-07",
+        "performer": "D3-R5",
+        "reviewer": "D3-R5"
+      },
+      {
+        "step": "PR41-C09",
+        "source": "PR41-E1-10",
+        "performer": "D3-R5",
+        "reviewer": "D3-R5"
+      }
+    ],
+    "deputy": "D3-R4",
+    "reference": {
+      "changed_steps": [],
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
     },
-    "PR41-C09": {
-      "performer": "D3-R5",
-      "reviewer": "D3-R5",
-      "accepted_as_is": true,
-      "accepted_with_deputy": false
+    "deputy_for_first": {
+      "changed_steps": [
+        "PR38-C07"
+      ],
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "deputy_for_second": {
+      "changed_steps": [
+        "PR41-C09"
+      ],
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "deputy_for_both": {
+      "changed_steps": [
+        "PR38-C07",
+        "PR41-C09"
+      ],
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "change_marked_reviewer": {
+      "changed_steps": [
+        "PR35-C03"
+      ],
+      "validation_errors": [],
+      "graded": 97.03,
+      "strict": 98.0
     }
   },
   "D01_stop_after_reassignment": [

@@ -8,7 +8,8 @@
   "one_or_eight": "one",
   "model_file": "model.json",
   "license": "Apache-2.0",
-  "kit_commit": "c9a576d135c4ea48e82fe712933d6f821674a536",
+  "kit_commit": "b668d37d23a49331a94f2222d758c65b9df4c8cd",
+  "scoring_revision": "The original run used c9a576d135c4ea48e82fe712933d6f821674a536. The corrected scorers were applied to identical predictions. Model, training inputs, forecasts and cost record are unchanged.",
   "runtime": "Python 3.10+ standard library. The CLI uses up to six CPU workers for independent companies. Every company runs in one process. Pass --workers 1 for serial execution. No GPU or network required.",
   "training": "Fit on the 14 companies in data/train. Practice is used for development and evaluation. No hidden hand labels.",
   "components": [

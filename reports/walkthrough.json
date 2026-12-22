@@ -338,6 +338,10 @@
         "strict": 99.72145
       },
       "private_in_month_five": {
+        "graded": 99.65,
+        "strict": 98.94737
+      },
+      "private_in_month_four": {
         "graded": 100.0,
         "strict": 100.0
       }
@@ -352,5 +356,5 @@
     "fully_correct": 678,
     "correct_returns": 332
   },
-  "score": 87.56
+  "score": 87.76
 }

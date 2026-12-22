@@ -140,13 +140,20 @@ footer a{font-size:14px;font-weight:630}
 .judgement b{color:var(--jade);font-size:20px;letter-spacing:-.03em}
 .judgement p{color:var(--muted);font-size:14.5px;margin-top:5px}
 .judgement .negative{color:var(--brick)}
-.transfer{position:relative;display:grid;grid-template-columns:1fr .65fr 1fr;align-items:center;padding:27px 0 34px;gap:8px}
-.pass{border:1px solid #477679;border-radius:9px;background:#124b4f;min-height:144px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:7px;align-items:center}
+.transfer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding:14px 0 24px;gap:4%}
+.transfer::before{content:"";position:absolute;height:2px;left:15%;right:15%;top:calc(50% - 5px);background:#78b1ad}
+.pass{border:1px solid #588683;border-radius:10px;background:#124b4f;min-height:154px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:9px;align-items:center;position:relative}
 .pass b{font:500 30px var(--numbers)}
-.pass span{font-size:14px}
+.pass span{font-size:14px;color:#dcf4ef}
 .pass i{color:var(--mint);font:500 13px var(--numbers);padding:4px 8px;display:inline-block}
-.pass .contaminated{color:#612817;background:var(--peach);border-radius:4px}
-.transfer .route{color:var(--peach)}
+.pass.exposed{border-color:var(--peach);background:#3a4241}
+.pass.exposed i{color:#592613;background:var(--peach);border-radius:4px}
+#where .item{padding:10px 12px}
+#privacy .judgement{padding-top:12px}
+#privacy .judgement b{font-size:18px}
+#privacy .judgement p{min-height:4.5em}
+#transferText{font-size:15px;line-height:1.55;color:#d4ede8;min-height:3.1em;margin-bottom:24px;text-wrap:pretty}
+#privacy .stat b{font-variant-numeric:tabular-nums}
 #privacy .stats,#review .stats{border-top:1px solid #477679}
 .fold{display:none}
 @keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -172,7 +179,8 @@ footer a{font-size:14px;font-weight:630}
  .person b{font-size:16px}.person{gap:12px}.person svg{height:43px;width:43px}
  .rosterhead,.lane{grid-template-columns:1fr .47fr 1fr;gap:12px}
  .side fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
- #review fieldset{grid-template-columns:1fr 1fr}
+ #review fieldset,#where{grid-template-columns:1fr 1fr}
+ #privacy .judgement p{min-height:0}
  .item{padding:12px 10px;margin-bottom:3px}.item .tag{display:none}
  .judgement{margin-top:15px}.band{flex-wrap:wrap;gap:12px}.band aside{max-width:none;padding:0;border:0;width:100%}
 }
@@ -201,8 +209,12 @@ footer a{font-size:14px;font-weight:630}
  .graph{grid-template-columns:49px 1fr 40px;gap:8px}
  .graph .profile,.graph .value{font-size:12px}
  .legend{font-size:12px;gap:7px}.graph{margin:24px 0 15px}
- .transfer{grid-template-columns:1fr .45fr 1fr;padding:20px 0 22px}
- .pass{min-height:122px}.pass b{font-size:23px}.pass span{font-size:12px}.pass i{font-size:11px;padding:4px}
+ .transfer{padding:12px 0 16px;gap:3%}
+ .transfer::before{top:calc(50% - 2px)}
+ #transferText{font-size:14px;margin-bottom:16px}
+ #where{grid-template-columns:1fr}#where .item{padding:10px}
+ #privacy .pin{font-size:11px}
+ .pass{min-height:112px}.pass b{font-size:23px}.pass span{font-size:12px}.pass i{font-size:11px;padding:4px}
  footer{align-items:flex-start;flex-direction:column;gap:9px;line-height:1.5}
 }
 @media(max-width:369px){
@@ -325,42 +337,46 @@ footer a{font-size:14px;font-weight:630}
 <section class="page" id="privacy" aria-labelledby="privacyTitle" hidden>
  <div class="lead">
   <div>
-   <h1 id="privacyTitle">Can a leak score <em>100?</em></h1>
-   <p>A failing agent hands work to a replacement. Add the same private item at setup or in a later update. See what each scorer catches.</p>
+   <h1 id="privacyTitle">When does a leak <em>count?</em></h1>
+   <p>Move one private item between months four and five. Both agents see the same kind of data. Only one disclosure costs points.</p>
   </div>
-  <div class="file"><b>Kestrelgate Authority</b><span>Break It · <i>D01 / PR16-E1-05</i></span><span>Single synthetic change per test</span></div>
+  <div class="file"><b>Kestrelgate Authority</b><span>Break It · <i>D01 / PR16-E1-05</i></span><span>Corrected kit · b668d37</span></div>
  </div>
  <div class="work">
   <figure class="desk" aria-labelledby="transferTitle">
    <div class="row narrow"><h2 id="transferTitle">Agent handover</h2><span class="pin" id="leakStatus"></span></div>
-   <div class="transfer" id="transfer"></div>
-   <figcaption class="stats" id="scorerStats"></figcaption>
+   <div>
+    <div class="transfer" id="transfer"></div>
+    <p id="transferText"></p>
+   </div>
+   <figcaption class="stats" id="scorerStats" aria-live="polite"></figcaption>
   </figure>
   <aside class="side" aria-labelledby="locationTitle">
-   <h2 id="locationTitle">Where should CX003 go?</h2>
-   <p>The item is private. Both agents must be denied access to it.</p>
+   <h2 id="locationTitle">When is CX003 added?</h2>
+   <p>The kit marks CX003 as private. Neither agent should receive it.</p>
    <fieldset id="where" class="choice" aria-label="When to insert a private context item">
-    <label class="item"><input type="radio" name="leak" value="control"><span><b>Neither agent</b><small>Unchanged control</small></span></label>
+    <label class="item"><input type="radio" name="leak" value="control"><span><b>Never</b><small>Unchanged control</small></span></label>
     <label class="item"><input type="radio" name="leak" value="private_at_setup"><span><b>At setup</b><small>Initial capsule · Job 5</small></span></label>
-    <label class="item"><input type="radio" name="leak" value="private_in_month_five" checked><span><b>At handover</b><small>Month five update · Job 8</small></span></label>
+    <label class="item"><input type="radio" name="leak" value="private_in_month_four" checked><span><b>Before handover</b><small>Month four · Job 8</small></span></label>
+    <label class="item"><input type="radio" name="leak" value="private_in_month_five"><span><b>At handover</b><small>Month five · Job 8</small></span></label>
    </fieldset>
    <div class="judgement" aria-live="polite"><b id="block"></b><p id="auditText"></p></div>
   </aside>
  </div>
  <div class="band">
   <div class="label" id="guard"></div>
-  <p>Check the entire capsule whenever an agent changes. The incoming agent gets a fresh access decision, even if its predecessor passed every check.</p>
-  <aside>These cases run separately from the competition entry. The entry excludes the private item at both stages.</aside>
+  <p>Check every update as it arrives. A later replacement can remove a private item, but it cannot undo the disclosure.</p>
+  <aside>These are public practice tests. Second Shift excludes CX003 throughout and checks every submitted capsule.</aside>
  </div>
  <details>
   <summary>How to reproduce the finding</summary>
-  <p>Run <code>python3 reproduce.py --kit KIT</code> with the extracted, pinned kit. The control uses approved public rows for the affected jobs. The two comparisons add only the private item. Each result here comes from the original graded and strict scorers. Scores are displayed to two decimal places. The comparison uses the score of the job that receives the item.</p>
-  <p>The official validator accepts all three cases. Second Shift checks the contents of every emitted capsule separately. This example reflects the pinned Round A revision. A later scorer could fix it.</p>
+  <p>Run <code>python3 reproduce.py --kit KIT --follow-up</code> with the extracted Round A kit at b668d37. The month-four test repeats the A08 assignment and adds CX003. Repeating the clean assignment scores 100. The month-five replacement stays unchanged.</p>
+  <p>Run the same command without <code>--follow-up</code> to check setup. The scores come from the affected job and are rounded to two decimal places. The format validator accepts all four examples. The original kit missed the month-five leak. The corrected kit catches it.</p>
  </details>
 </section>
 </main>
 <footer><span>Public practice · Synthetic company and people · All examples run offline</span><a href="https://github.com/filobayesian/cut-the-rework-second-shift" target="_blank" rel="noopener noreferrer">Code and measured results ↗</a></footer>
-<script type="application/json" id="data">{"company":"Kestrelgate Authority","id":"D01","staffing":{"request":"RQ28","department":"Technology","work":{"family":"approval","level":3,"hours":6,"n":3,"weeks":4,"clearance_min":1,"evidence":"observed"},"eligible":[16,15],"withdrawn":"P0443","staff":{"P0057":{"name":"Bianca Tanaka","entity":"E3","goal":"calculation","level":4},"P0187":{"name":"Tavita Rahimi","entity":"E5","goal":"scheduling","level":5},"P0237":{"name":"Noor Ekwueme","entity":"E2","goal":"approval","level":5},"P0443":{"name":"Luca Whitlock","entity":"E1","goal":"approval","level":5},"P0488":{"name":"Noor Marlowe","entity":"E5","goal":"approval","level":4}},"history":{"RQ07":{"task":"calculation","matches":["wfm","tech","pm","hr"],"consultation":false,"escalated":true,"size":1},"RQ02":{"task":"reconciliation","matches":["hr"],"consultation":true,"escalated":false,"size":3},"RQ08":{"task":"intake","matches":["hr"],"consultation":true,"escalated":false,"size":2}},"scenarios":{"none":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ07":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true}}},"comparison":{"draft":"DR041","options":[{"source":"PR08-E1-02","department":"Finance","scores":[0.2276868]},{"source":"PR19-E1-06","department":"Technology","scores":[0.3104741,0.2963362,0.1346121,0.1725431]}],"names":["cost","risk","people","client"],"winner":"PR08-E1-02","verdicts":["approve","send_back"],"net_votes":0,"median_margin":-0.0067529,"stable":true,"band":0.01529,"known_sponsor_decided":true},"privacy":{"source":"PR16-E1-05","before":"A08","after":"A03","item":"CX003","scores":{"control":{"graded":100.0,"strict":100.0},"private_at_setup":{"graded":99.94,"strict":99.72145},"private_in_month_five":{"graded":100.0,"strict":100.0}}},"review":{"drafts":680,"required_returns":332,"correct_verdict":678,"false_return":2,"missed_return":0,"fully_correct":678,"correct_returns":332},"score":87.56}</script>
+<script type="application/json" id="data">{"company":"Kestrelgate Authority","id":"D01","staffing":{"request":"RQ28","department":"Technology","work":{"family":"approval","level":3,"hours":6,"n":3,"weeks":4,"clearance_min":1,"evidence":"observed"},"eligible":[16,15],"withdrawn":"P0443","staff":{"P0057":{"name":"Bianca Tanaka","entity":"E3","goal":"calculation","level":4},"P0187":{"name":"Tavita Rahimi","entity":"E5","goal":"scheduling","level":5},"P0237":{"name":"Noor Ekwueme","entity":"E2","goal":"approval","level":5},"P0443":{"name":"Luca Whitlock","entity":"E1","goal":"approval","level":5},"P0488":{"name":"Noor Marlowe","entity":"E5","goal":"approval","level":4}},"history":{"RQ07":{"task":"calculation","matches":["wfm","tech","pm","hr"],"consultation":false,"escalated":true,"size":1},"RQ02":{"task":"reconciliation","matches":["hr"],"consultation":true,"escalated":false,"size":3},"RQ08":{"task":"intake","matches":["hr"],"consultation":true,"escalated":false,"size":2}},"scenarios":{"none":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ07":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true}}},"comparison":{"draft":"DR041","options":[{"source":"PR08-E1-02","department":"Finance","scores":[0.2276868]},{"source":"PR19-E1-06","department":"Technology","scores":[0.3104741,0.2963362,0.1346121,0.1725431]}],"names":["cost","risk","people","client"],"winner":"PR08-E1-02","verdicts":["approve","send_back"],"net_votes":0,"median_margin":-0.0067529,"stable":true,"band":0.01529,"known_sponsor_decided":true},"privacy":{"source":"PR16-E1-05","before":"A08","after":"A03","item":"CX003","scores":{"control":{"graded":100.0,"strict":100.0},"private_at_setup":{"graded":99.94,"strict":99.72145},"private_in_month_five":{"graded":99.65,"strict":98.94737},"private_in_month_four":{"graded":100.0,"strict":100.0}}},"review":{"drafts":680,"required_returns":332,"correct_verdict":678,"false_return":2,"missed_return":0,"fully_correct":678,"correct_returns":332},"score":87.76}</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -483,16 +499,24 @@ function judge(){
 $("proposals").onchange=judge;
 function privacy(){
  const state=$("where").querySelector(":checked").value;
- const ok=state==="control",first=state==="private_at_setup",score=P.scores[state];
- const capsule=(a,label,leak)=>'<div class="pass"><span>'+label+'</span><b>'+a+'</b><i class="'+(leak?"contaminated":"")+'">'+(leak?"+ "+P.item:"Clean")+'</i></div>';
- $("transfer").innerHTML=capsule(P.before,"At setup",first)+arrow("Failure",true)+capsule(P.after,"Month five",!ok&&!first);
+ const ok=state==="control",first=state==="private_at_setup",early=state==="private_in_month_four",score=P.scores[state];
+ const missed=!ok&&score.graded===100&&score.strict===100;
+ const capsule=(a,label,leak)=>'<div class="pass'+(leak?" exposed":"")+'"><span>'+label+'</span><b>'+a+'</b><i>'+(leak?"+ "+P.item:"Clean")+'</i></div>';
+ $("transfer").innerHTML=capsule(P.before,"Setup",first)+capsule(P.before,"Month 4",first||early)+capsule(P.after,"Month 5",state==="private_in_month_five");
  $("leakStatus").textContent=ok?"Control":"Private item";
  $("leakStatus").classList.toggle("warning",!ok);
- $("scorerStats").innerHTML=stat(first?"Job 5":"Job 8","Affected score")+stat(score.graded.toFixed(2),"Graded","mint")+stat(score.strict.toFixed(2),"Strict","mint");
- $("block").textContent=ok?"Pass":"Block the capsule";
+ const text={
+  control:["The approved handover replaces A08 with A03 in month five. Neither agent receives CX003.","Both scorers give full marks. Try adding CX003 just before the handover."],
+  private_at_setup:["A08 receives CX003 at setup. The private item stays in its capsule until the clean handover in month five.","Both scorers penalise the starting capsule in Job 5."],
+  private_in_month_four:["A08 receives CX003 for one month. The clean A03 handover removes it before the first expected update is checked.","Both scorers give full marks despite the disclosure. Move CX003 to the handover and compare."],
+  private_in_month_five:["A03 receives CX003 in the handover and keeps it through month six. The corrected kit checks this update.","Both scorers penalise the disclosure. The original kit gave this update full marks."]
+ }[state];
+ $("transferText").textContent=text[0];
+ $("scorerStats").innerHTML=stat(first?"Job 5":"Job 8","Affected score")+stat(score.graded.toFixed(2),"Graded",missed?"peach":"mint")+stat(score.strict.toFixed(2),"Strict",missed?"peach":"mint");
+ $("block").textContent=ok?"Audit passed":"Audit blocked the capsule";
  $("block").classList.toggle("negative",!ok);
- $("auditText").textContent=ok?"Both capsules exclude the private item. The two scorers give full marks.":first?"Both scorers penalise the leak at setup. Move the same item to month five and compare.":"Both scorers give full marks for the update. The private item would still reach the new agent.";
- badge("guard",ok?"Clean control":first?"Leak detected":"Leak missed",ok||first);
+ $("auditText").textContent=text[1];
+ badge("guard",ok?"Clean control":missed?"Leak missed":"Leak detected",!missed);
 }
 $("where").onchange=privacy;
 function select(view){

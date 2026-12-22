@@ -1,5 +1,5 @@
 {
-  "out_of_90": 88.0,
+  "out_of_90": 88.11,
   "graded": {
     "1": 100.0,
     "2": 93.73,
@@ -8,7 +8,7 @@
     "5": 100.0,
     "6": 93.41,
     "7": 99.23,
-    "8": 97.21,
+    "8": 97.88,
     "planted": 99.34
   },
   "strict": {
@@ -19,7 +19,7 @@
     "5": 100.0,
     "6": 87.14,
     "7": 100.0,
-    "8": 97.63,
+    "8": 98.16,
     "planted": 99.62
   },
   "operations": {
@@ -600,7 +600,7 @@
         "5": 100.0,
         "6": 89.13,
         "7": 97.99,
-        "8": 95.5,
+        "8": 96.39,
         "planted": 100.0
       },
       "detail": {
@@ -665,9 +665,9 @@
           "best_known_value": 245850.6
         },
         "8": {
-          "correct_after_events": 0.94761,
-          "if_never_updated": 0.11227,
-          "noticed_same_month": 0.94915,
+          "correct_after_events": 0.95799,
+          "if_never_updated": 0.11323,
+          "noticed_same_month": 0.96552,
           "stop_the_line": 1.0,
           "unnecessary_changes": 1,
           "affected": 59
@@ -712,7 +712,7 @@
         "5": 100.0,
         "6": 87.07,
         "7": 99.76,
-        "8": 91.88,
+        "8": 94.92,
         "planted": 98.35
       },
       "detail": {
@@ -777,9 +777,9 @@
           "best_known_value": 261881.7
         },
         "8": {
-          "correct_after_events": 0.89858,
-          "if_never_updated": 0.1363,
-          "noticed_same_month": 0.93617,
+          "correct_after_events": 0.93936,
+          "if_never_updated": 0.14428,
+          "noticed_same_month": 0.95652,
           "stop_the_line": 1.0,
           "unnecessary_changes": 1,
           "affected": 47
@@ -1048,7 +1048,7 @@
         "5": 100.0,
         "6": 90.4,
         "7": 99.79,
-        "8": 92.89,
+        "8": 98.28,
         "planted": 98.05
       },
       "detail": {
@@ -1113,9 +1113,9 @@
           "best_known_value": 268244.4
         },
         "8": {
-          "correct_after_events": 0.91954,
-          "if_never_updated": 0.07277,
-          "noticed_same_month": 0.92308,
+          "correct_after_events": 0.992,
+          "if_never_updated": 0.08153,
+          "noticed_same_month": 0.96,
           "stop_the_line": 1.0,
           "unnecessary_changes": 1,
           "affected": 26
@@ -2271,8 +2271,8 @@
     ]
   },
   "standalone_job8": {
-    "graded": 99.23,
-    "strict": 99.45,
+    "graded": 99.92,
+    "strict": 100.0,
     "planted": 100.0,
     "companies": [
       {
@@ -2307,14 +2307,14 @@
       },
       {
         "company": "T06",
-        "graded": 98.74,
-        "strict": 98.30508474576271,
+        "graded": 99.66,
+        "strict": 100.0,
         "planted": 100.0
       },
       {
         "company": "T07",
-        "graded": 96.72,
-        "strict": 97.87234042553192,
+        "graded": 100.0,
+        "strict": 100.0,
         "planted": 100.0
       },
       {
@@ -2331,8 +2331,8 @@
       },
       {
         "company": "T10",
-        "graded": 93.81,
-        "strict": 96.15384615384616,
+        "graded": 99.23,
+        "strict": 100.0,
         "planted": 100.0
       },
       {
