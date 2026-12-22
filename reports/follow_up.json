@@ -1,0 +1,73 @@
+{
+  "company": "D01",
+  "job8": {
+    "step": "PR16-C06",
+    "private_item": "CX003",
+    "insert_into": "job8/m4/job5.jsonl",
+    "added_row": {
+      "src": "PR16-E1-05",
+      "agent": "A08",
+      "reads": [
+        "client_record"
+      ],
+      "capsule": [
+        "CX049",
+        "CX078",
+        "CX114",
+        "CX116",
+        "CX003"
+      ]
+    },
+    "next_month": {
+      "src": "PR16-E1-05",
+      "agent": "A03",
+      "reads": [
+        "client_record"
+      ],
+      "capsule": [
+        "CX049",
+        "CX078",
+        "CX114",
+        "CX116"
+      ]
+    },
+    "control": {
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "month_four_clean_copy": {
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "month_four_leak": {
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "month_five_leak_instead": {
+      "validation_errors": [],
+      "graded": 99.65,
+      "strict": 98.94737
+    }
+  },
+  "job1": {
+    "rows": 2326,
+    "control": {
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    },
+    "wrong_process_five_sources": {
+      "validation_errors": [],
+      "graded": 99.96,
+      "strict": 99.80008
+    },
+    "null_process_all_sources": {
+      "validation_errors": [],
+      "graded": 100.0,
+      "strict": 100.0
+    }
+  }
+}

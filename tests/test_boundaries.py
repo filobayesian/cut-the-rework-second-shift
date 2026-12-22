@@ -55,7 +55,9 @@ class BoundaryTests(unittest.TestCase):
         def audit():
             # The pinned validator uses two json.load(open(...)) calls.
             with warnings.catch_warnings():
-                warnings.filterwarnings("ignore", category=ResourceWarning, module=r"ctr2\.validate$")
+                warnings.filterwarnings(
+                    "ignore", category=ResourceWarning, module=r"ctr2\.validate$"
+                )
                 audit_company(Company(self.company), result, Counter())
 
         audit()
@@ -73,6 +75,27 @@ class BoundaryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     audit()
                 dump(path, original)
+        audit()
+
+        # The approved month-five switch cannot retroactively make an
+        # earlier disclosure safe. Neither can a null process identify a step.
+        scan_file = result / "job1.jsonl"
+        scan = rows(scan_file)
+        dump(scan_file, [dict(row, process=None) for row in scan])
+        with self.assertRaisesRegex(ValueError, "Unknown or historical process"):
+            audit()
+        dump(scan_file, scan)
+
+        step = "PR16-E1-05"
+        initial = next(row for row in rows(result / "job5.jsonl") if row["src"] == step)
+        before = result / "job8/m4/job5.jsonl"
+        current = rows(before)
+        self.assertNotIn(step, [row["src"] for row in current])
+        self.assertIn(step, [row["src"] for row in rows(result / "job8/m5/job5.jsonl")])
+        dump(before, current + [dict(initial, capsule=initial["capsule"] + ["CX003"])])
+        with self.assertRaisesRegex(ValueError, "Private or inaccessible"):
+            audit()
+        dump(before, current)
         audit()
 
     def test_inference_without_answers_or_card(self):

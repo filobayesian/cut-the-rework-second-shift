@@ -58,8 +58,8 @@ def check_ties(kit):
         }
 
 
-def paired_checks(kit):
-    """Two one-field changes on public D01. Test the validator and both scorers."""
+def paired_checks(kit, *, follow_up=False):
+    """Run isolated mutations of the same public D01 control."""
     from baselines import plain_code
     from ctr2 import score, score_b, validate
 
@@ -150,6 +150,64 @@ def paired_checks(kit):
         edited = [dict(r, process=wrong) if mapping["src"][r["src"]] == step else r for r in scan]
         write("job1.jsonl", edited)
         misplaced = measure()
+        if follow_up:
+            # Preserve the process field itself. Only its value changes.
+            blank = [dict(r, process=None) for r in scan]
+            write("job1.jsonl", blank)
+            nulls = measure()
+            write("job1.jsonl", scan)
+
+            # The step is assigned to A08 through month four. Month five
+            # replaces it with A03 and a clean capsule. Keep that row intact.
+            path = "job8/m4/job5.jsonl"
+            month_four = score.rd(str(folder / path), [])
+            original = next(row for row in initial if row["src"] == source[step])
+            replacement = next(row for row in before if row["src"] == source[step])
+            if any(step in months[str(m)]["rows"]["5"] for m in range(1, 5)):
+                raise ValueError("The chosen source already has a scheduled earlier change")
+            if private in original["capsule"] or private in replacement["capsule"]:
+                raise ValueError("Both original capsules must be clean")
+            if original["agent"] == replacement["agent"]:
+                raise ValueError("Expected an agent handover")
+            write(path, month_four + [original])
+            repeated = measure()
+            injected = leak([original])[0]
+            write(path, month_four + [injected])
+            transient = measure()
+            if score.rd(str(folder / update)) != before:
+                raise ValueError("The month-five replacement changed")
+            write(path, month_four)
+            if measure() != control:
+                raise ValueError("Restored input did not reproduce the control")
+
+            def result(measured, job):
+                return {
+                    "validation_errors": measured["validation_errors"],
+                    "graded": measured["graded"][job],
+                    "strict": measured["strict"][job],
+                }
+
+            return {
+                "company": company.name,
+                "job8": {
+                    "step": step,
+                    "private_item": private,
+                    "insert_into": path,
+                    "added_row": injected,
+                    "next_month": replacement,
+                    "control": result(control, "8"),
+                    "month_four_clean_copy": result(repeated, "8"),
+                    "month_four_leak": result(transient, "8"),
+                    "month_five_leak_instead": result(monthly, "8"),
+                },
+                "job1": {
+                    "rows": len(blank),
+                    "control": result(control, "1"),
+                    "wrong_process_five_sources": result(misplaced, "1"),
+                    "null_process_all_sources": result(nulls, "1"),
+                },
+            }
+
         return dict(
             step=step,
             source=source[step],
@@ -250,6 +308,15 @@ def check(kit):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--kit", required=True, type=Path)
-    ap.add_argument("--ties", action="store_true", help="Run the version-dependent T07 test")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--ties", action="store_true", help="Run the T07 constant-score test")
+    mode.add_argument(
+        "--follow-up", action="store_true", help="Test a transient leak and null processes on D01"
+    )
     args = ap.parse_args()
-    print(json.dumps(check_ties(args.kit) if args.ties else check(args.kit), indent=2))
+    if args.follow_up:
+        sys.path.insert(0, str(args.kit))
+        result = paired_checks(args.kit, follow_up=True)
+    else:
+        result = check_ties(args.kit) if args.ties else check(args.kit)
+    print(json.dumps(result, indent=2))
