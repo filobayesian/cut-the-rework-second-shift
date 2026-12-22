@@ -43,6 +43,38 @@ class BoundaryTests(unittest.TestCase):
         Prediction(self.company, self.model, arm).write(path)
         return fingerprint(path)
 
+    def test_audit_rechecks_monthly_privacy_and_process_identity(self):
+        import warnings
+        from collections import Counter
+        from audit import audit_company
+
+        self.copy()
+        result = self.work / "prediction"
+        Prediction(self.company, self.model).write(result)
+
+        def audit():
+            # The pinned validator uses two json.load(open(...)) calls.
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", category=ResourceWarning, module=r"ctr2\.validate$")
+                audit_company(Company(self.company), result, Counter())
+
+        audit()
+        for name, changes, message in (
+            ("job8/m5/job5.jsonl", {"capsule": ["CX003"]}, "Private or inaccessible"),
+            ("job8/m5/job5.jsonl", {"reads": ["hr_private"]}, "Invalid read"),
+            ("job1.jsonl", {"process": "PR10"}, "another process"),
+        ):
+            with self.subTest(field=changes):
+                path = result / name
+                original = rows(path)
+                changed = [dict(r, **changes) if r["src"] == "PR16-E1-05" else r for r in original]
+                self.assertNotEqual(original, changed)
+                dump(path, changed)
+                with self.assertRaisesRegex(ValueError, message):
+                    audit()
+                dump(path, original)
+        audit()
+
     def test_inference_without_answers_or_card(self):
         self.copy(["company_card.md"])
         self.assertEqual(len(self.digest("card_off")), 64)

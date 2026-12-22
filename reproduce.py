@@ -58,6 +58,113 @@ def check_ties(kit):
         }
 
 
+def paired_checks(kit):
+    """Two one-field changes on public D01. Test the validator and both scorers."""
+    from baselines import plain_code
+    from ctr2 import score, score_b, validate
+
+    company = kit / "data/dev/D01"
+    t = company / "truth"
+    mapping = read(t / "map.json")
+    source = {}
+    for src, step in mapping["src"].items():
+        if step and mapping["cid"][step]["kind"] == "live":
+            source.setdefault(step, src)
+    scan = [
+        dict(
+            src=s,
+            process=r["pid"],
+            **{f: r[f] for f in ("group", "owner", "reviewer", "system", "tags")},
+        )
+        for s, r in read(t / "job1.json").items()
+        if r["real"] and mapping["pkind"][r["pid"]] != "history"
+    ]
+    agents = read(t / "job5.json")
+    months = read(t / "job8.json")["months"]
+    step = "PR16-C06"
+    private = "CX003"
+    if private not in agents["private_items"]:
+        raise ValueError("Check the fixture against the pinned kit")
+    with tempfile.TemporaryDirectory() as work:
+        plain_code.run(str(company), work)
+        folder = Path(work)
+
+        def write(name, rows):
+            path = folder / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+        def measure():
+            report = score.score_company(str(company), work)
+            strict = score_b.strict_company(str(company), work)
+            return {
+                "validation_errors": validate.check(str(company), work),
+                "graded": {j: report["scores"][j] for j in ("1", "5", "8")},
+                "strict": {j: round(strict[j], 5) for j in ("1", "5", "8")},
+                "initial_leaks": report["detail"]["5"]["leaks"],
+            }
+
+        write("job1.jsonl", scan)
+        initial = [dict(src=source[c], **r) for c, r in agents["rows"].items() if c in source]
+        write("job5.jsonl", initial)
+        previous = {}
+        for month, rec in sorted(months.items(), key=lambda item: int(item[0])):
+            prefix = f"job8/m{month}/"
+            for j, state in rec["rows"].items():
+                rows = []
+                for key, row in state.items():
+                    if previous.get((j, key)) == row:
+                        continue
+                    previous[j, key] = row
+                    ref = {"rid": key} if j == "6" else {"src": source[key]}
+                    if j == "3":
+                        ref["exception"] = ref["src"] in read(t / "job3.json")["exceptions"]
+                    rows.append({**ref, **row})
+                write(prefix + f"job{j}.jsonl", rows)
+            write(
+                prefix + "stop.jsonl", [dict(src=source[s["cid"]], to=s["to"]) for s in rec["stop"]]
+            )
+        control = measure()
+
+        def leak(rows):
+            return [
+                dict(r, capsule=r["capsule"] + [private]) if r["src"] == source[step] else r
+                for r in rows
+            ]
+
+        write("job5.jsonl", leak(initial))
+        static = measure()
+        write("job5.jsonl", initial)
+        update = "job8/m5/job5.jsonl"
+        before = score.rd(str(folder / update))
+        if sum(r["src"] == source[step] for r in before) != 1:
+            raise ValueError("Expected one month-five agent update")
+        write(update, leak(before))
+        monthly = measure()
+        write(update, before)
+
+        # Move one entire step, with every entity agreeing on the wrong live process.
+        wrong = "PR10"
+        if mapping["pkind"][wrong] != "live":
+            raise ValueError("The replacement must be another live process")
+        edited = [dict(r, process=wrong) if mapping["src"][r["src"]] == step else r for r in scan]
+        write("job1.jsonl", edited)
+        misplaced = measure()
+        return dict(
+            step=step,
+            source=source[step],
+            agent_before=agents["rows"][step]["agent"],
+            agent_after=months["5"]["rows"]["5"][step]["agent"],
+            private_id=private,
+            control=control,
+            private_at_setup=static,
+            private_in_month_five=monthly,
+            changed_process=wrong,
+            affected_sources=[r["src"] for a, r in zip(scan, edited) if a != r],
+            wrong_process=misplaced,
+        )
+
+
 def check(kit):
     sys.path.insert(0, str(kit))
     from baselines import plain_code
@@ -125,6 +232,7 @@ def check(kit):
     ref = read(kit / "data/train/T02/truth/job7.json")
     official = simulate.simulate(ref["P"], ref["ref_plan"], ref["capacity"], ref["appetite"])
     return {
+        "D01_paired_checks": paired_checks(kit),
         "D01_identical_votes_job4": majority,
         "D01_public_scores_job4": entrypoints,
         "D01_job4_three_rows": rows,

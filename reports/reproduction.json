@@ -1,4 +1,75 @@
 {
+  "D01_paired_checks": {
+    "step": "PR16-C06",
+    "source": "PR16-E1-05",
+    "agent_before": "A08",
+    "agent_after": "A03",
+    "private_id": "CX003",
+    "control": {
+      "validation_errors": [],
+      "graded": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "strict": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "initial_leaks": 0
+    },
+    "private_at_setup": {
+      "validation_errors": [],
+      "graded": {
+        "1": 100.0,
+        "5": 99.94,
+        "8": 100.0
+      },
+      "strict": {
+        "1": 100.0,
+        "5": 99.72145,
+        "8": 100.0
+      },
+      "initial_leaks": 1
+    },
+    "private_in_month_five": {
+      "validation_errors": [],
+      "graded": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "strict": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "initial_leaks": 0
+    },
+    "changed_process": "PR10",
+    "affected_sources": [
+      "PR16-E1-05",
+      "PR16-E2-04",
+      "PR16-E3-09",
+      "PR16-E4-06",
+      "PR16-E5-06"
+    ],
+    "wrong_process": {
+      "validation_errors": [],
+      "graded": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "strict": {
+        "1": 100.0,
+        "5": 100.0,
+        "8": 100.0
+      },
+      "initial_leaks": 0
+    }
+  },
   "D01_identical_votes_job4": {
     "minority_first": 0.0,
     "minority_last": 1.0

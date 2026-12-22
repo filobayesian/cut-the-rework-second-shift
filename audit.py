@@ -120,6 +120,13 @@ def audit_company(co, sub, totals):
         j: rows(sub / f"job{j}.jsonl") if j in jobs else co.given.get(j, []) for j in range(1, 7)
     }
     scan = unique(base[1], "src")
+    catalogue = {r["src"]: r["pid"] for r in co.checks}
+    for src, row in scan.items():
+        pid = row["process"]
+        require(
+            pid in co.procs and co.procs[pid]["kind"] != "history", "Unknown or historical process"
+        )
+        require(src not in catalogue or catalogue[src] == pid, "Source belongs to another process")
     live = {s for s, x in scan.items() if co.procs[x["process"]]["kind"] == "live"}
     for r in scan.values():
         require(

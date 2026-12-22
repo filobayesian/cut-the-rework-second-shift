@@ -1,6 +1,24 @@
-# Round A · six checks for the organisers
+# Round A · eight checks for the organisers
 
 Filippo Gombac · [Kit c9a576d](https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a) · Training and practice only
+
+## An agent change hides a private item
+
+On practice company **D01**, month five replaces agent `A08` with `A03` on `PR16-E1-05`. Add one item, `CX003`, to the approved `capsule` in `job8/m5/job5.jsonl`. The item is on the kit’s own private list. The agent, required reads, stops and all other fields stay the same. The change persists through month six.
+
+| Where the item is added | Validator errors | Initial leaks | Graded for that job | Strict for that job |
+| --- | ---: | ---: | ---: | ---: |
+| Nowhere, approved updates | 0 | 0 | 100 | 100 |
+| At setup in Job 5 | 0 | 1 | 99.94 | 99.72145 |
+| In the month-five update in Job 8 | 0 | 0 | 100 | 100 |
+
+I expected the monthly leak to be flagged and the update to fail sign-off. Both scorers use `eq8`, which compares only the agent ID for a live slot. The operations simulator checks the starting snapshot. A fix could check the required reads, capsule contents and private list for each changed slot before scoring the resulting monthly state. Our [release audit](audit.py) checks every update.
+
+## A step moves to a different process
+
+In a fresh D01 copy, change only `process` in `job1.jsonl` from `PR16` to `PR10` on all five sources of that same step. Keep the group label and every other field. The validator accepts it. Both Job 1 scores stay at 100. I expected a mismatch against the process in the source checklists. Both scorers build groups with the answer key’s process, ignoring the submitted process. Check each declared process before grouping.
+
+[Paired results and all five source IDs](reports/reproduction.json) come from `paired_checks` in [the reproduction script](reproduce.py). It builds a temporary baseline, replaces the scan, agent assignments and monthly updates with public approved rows, then tests one change at a time. No modified fixture enters the submission.
 
 ## Checks discussed in #help
 
@@ -18,7 +36,7 @@ Run from the entry folder with the extracted kit. This script uses public fixtur
 python3 reproduce.py --kit /path/to/cut-the-rework-kit/round-a
 ```
 
-The first check isolates one approved step in the public answer key so its first-pass indicator is exactly 0 or 1. Its three source IDs belong to the same canonical step. The contract, except for the first row's autonomy, is identical for all three. The script also builds a complete D01 submission in a temporary directory, using the supplied baseline for the other jobs and an empty Job 8 folder. It holds every other live contract at its approved value. The [JSON report](reports/reproduction.json) contains the three rows and both sets of results.
+The Job 4 check isolates one approved step in the public answer key so its first-pass indicator is exactly 0 or 1. Its three source IDs belong to the same canonical step. The contract, except for the first row's autonomy, is identical for all three. The script also builds a complete D01 submission in a temporary directory, using the supplied baseline for the other jobs and an empty Job 8 folder. It holds every other live contract at its approved value. The [JSON report](reports/reproduction.json) contains the three rows and both sets of results.
 
 | D01 autonomy values in file order | Validator errors | Graded Job 4 | Strict Job 4 |
 | --- | ---: | ---: | ---: |

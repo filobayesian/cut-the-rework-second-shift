@@ -117,7 +117,7 @@ Only seven of 25 departments had a uniquely identified staffing profile. The sur
 
 The model assumes repeated vocabulary anchors and a stable catalogue of preferences. For unfamiliar dependency wording it uses the usual parent-before-child catalogue order learned from training. Work reported only in notes can lack volume, timing and evidence. The model uses a conservative evidence requirement, keeps possible deadline triggers and uses a supplied upstream forecast to narrow workload estimates where possible.
 
-The entry retains the simulator’s arithmetic even when projected savings exceed all support hours. One headline forecast consequently has a negative staffing ratio. In practice that would indicate surplus capacity. The entry always keeps reviewer and performer separate, including the D03 conflict documented in [the six checks for organisers](BREAK_IT.md). It asks no approver questions.
+The entry retains the simulator’s arithmetic even when projected savings exceed all support hours. One headline forecast consequently has a negative staffing ratio. In practice that would indicate surplus capacity. The entry always keeps reviewer and performer separate, including the D03 conflict documented in [the eight checks for organisers](BREAK_IT.md). It asks no approver questions.
 
 ## Provenance
 
