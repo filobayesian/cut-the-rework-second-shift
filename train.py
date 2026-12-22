@@ -12,6 +12,8 @@ from shift.data import Company, dump, load
 from shift.lexicon import Lexicon
 from shift.process import POLICY, FEATURES, Catalogue, features
 from shift.scan import Scan, template, relation
+from shift.hotspots import Hotspots
+from shift.review import calibration_error
 from shift.trees import fit
 from shift.staff import Personnel, train_ranker
 
@@ -74,6 +76,7 @@ def initialise(paths, vocab):
                 and j4[cid]["evidence"] != "any"
             ):
                 instructions[key]["judge"] += 1
+    note_counts = Counter(notes)
     return dict(
         vocab=vocab,
         instructions={k: v.most_common(1)[0][0] for k, v in sorted(instructions.items())},
@@ -81,6 +84,7 @@ def initialise(paths, vocab):
         errors=[min(rates), max(rates)],
         amendments=[0, 40],
         note_volume=round(statistics.mean(notes)),
+        note_counts=[note_counts[v] for v in sorted(volumes)],
         note_minutes=24,
         cutoff=0.15,
         prior={k: round(statistics.mean(v), 6) for k, v in priors.items()},
@@ -92,11 +96,15 @@ def initialise(paths, vocab):
 
 def fit_processes(paths, params):
     samples = defaultdict(list)
+    bands, workloads = [], []
     for path in paths:
         co = Company(path)
         scan = Scan(co, params)
         cat = Catalogue(co, params["cutoff"])
+        reference = load(path / "truth/job2.json")
         mp = load(path / "truth/map.json")
+        bands.append(calibration_error(Hotspots(scan), reference, mp))
+        workloads.extend(x.volume * x.minutes for x in scan.steps.values() if x.records)
         pr = classes(path)
         j3 = load(path / "truth/job3.json")["rows"]
         j4 = load(path / "truth/job4.json")
@@ -128,6 +136,8 @@ def fit_processes(paths, params):
                 restricted = cat.choose(x.family, x.system, False)
                 if restricted != all_agents:
                     samples["studio"].append((f, j5[cid]["agent"] == all_agents))
+    params["median_workload"] = statistics.median(workloads)
+    params["review_band"] = round(statistics.median(bands), 7)
     params["trees"] = {name: fit(samples[name], cols.split()) for name, cols in FEATURES.items()}
 
 

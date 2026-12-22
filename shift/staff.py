@@ -25,11 +25,17 @@ def date(s):
     return dt.date(int(s[:4]), int(s[4:6]), int(s[6:])) if len(s) == 8 else dt.date.fromisoformat(s)
 
 
+@lru_cache(maxsize=2048)
+def end_date(start, weeks):
+    return date(start) + dt.timedelta(weeks=weeks)
+
+
 class Personnel:
     def __init__(self, co):
         self.co = co
         self.people = co.people
         self.by_dept = defaultdict(list)
+        self.by_skill = defaultdict(list)
         self.names = {}
         self.capacity = {}
         self.refusal, self.leaving, self.waived = set(), {}, set()
@@ -66,6 +72,8 @@ class Personnel:
         self.people[i] = person
         self.names[person["name"].lower()] = i
         self.by_dept[person["dept"]].append(i)
+        for family in person["skills"]:
+            self.by_skill[person["dept"], family].append(i)
         self.capacity[i] = person["free_hours"]
 
     def find_name(self, text):
@@ -86,7 +94,7 @@ class Personnel:
             return "skill"
         if EVIDENCE[sk["evidence"]] < EVIDENCE[q["evidence"]]:
             return "evidence"
-        end = date(q["start"]) + dt.timedelta(weeks=q["weeks"])
+        end = end_date(q["start"], q["weeks"])
         if q["evidence"] == "certified" and (i, q["rid"]) not in self.waived:
             expiry = p["certificates"].get(f)
             if not expiry or date(expiry) < end:
@@ -108,7 +116,9 @@ class Personnel:
 
     def candidates(self, q):
         performers, reviewers = [], []
-        for i in self.pool(q):
+        # People without this skill cannot fill either seat.
+        pool = (i for d in q["pool"] for i in self.by_skill[d, q["family"]])
+        for i in pool:
             gate = self.gate(q, i)
             if not gate:
                 performers.append(i)
@@ -256,13 +266,15 @@ class Staff:
         weights = self.weights
 
         def choose(pool, team, role):
+            cache = vectors.setdefault(tuple(team), {})
+            feature = PROFILES[role]
+
             def score(i):
-                key = (i, tuple(team))
-                if key not in vectors:
+                if i not in cache:
                     f = s.vector(q, i, team)
-                    vectors[key] = (sum(w * v for w, v in zip(weights, f)), f)
-                base, f = vectors[key]
-                return round(base + weights[-1] * f[PROFILES[role]], 7), i
+                    cache[i] = (sum(w * v for w, v in zip(weights, f)), f)
+                base, f = cache[i]
+                return round(base + weights[-1] * f[feature], 7), i
 
             return max(pool, key=score, default=None)
 
@@ -297,14 +309,16 @@ class Staff:
         """Marginalise indistinguishable profiles. Return a coherent single plan."""
         profiles = self.profiles[q["dept"]]
         options = self.predict(q, profiles)
-        if len(options) == 1:
-            return next(iter(options.values()))
+        first = next(iter(options.values()))
+        if len(options) == 1 or all(t == first for t in options.values()):
+            return first
+        keys = [approval_key(t) for t in options.values()]
+        previous = approval_key(incumbent) if incumbent else None
 
         def utility(plan):
             pf, rv, esc, consult = approval_key(plan)
             scores = 0.0
-            for t in options.values():
-                tf, tr, te, tc = approval_key(t)
+            for tf, tr, te, tc in keys:
                 common = len(set(pf) & set(tf))
                 overlap = common / max(1, len(set(pf) | set(tf)))
                 scores += (
@@ -317,10 +331,49 @@ class Staff:
                 )
             # Avoid unnecessary changes when two eligible teams have
             # equal support. This tie-break can never bypass a hard gate.
-            retain = incumbent is not None and (pf, rv) == approval_key(incumbent)[:2]
-            return scores, retain
+            retain = previous is not None and (pf, rv) == previous[:2]
+            # For a true tie, prefer work aligned with people's stated
+            # development goals. Unknown goals are neutral. Removing the
+            # constant and rescaling 0.4, 0.7, 1.0 gives 0, 1, 2.
+            members = pf + ((rv,) if rv else ())
+            alignment = 0
+            for person in members:
+                goal = self.co.human.get(person, {}).get("development_goal")
+                if not goal:
+                    continue
+                if goal == q["family"]:
+                    alignment += 2
+                elif goal == q["preferred_skill"]:
+                    alignment += 1
+            return scores, retain, alignment
 
-        return max(options.values(), key=utility)
+        best = max(options.values(), key=utility)
+        if not previous or not previous[1] or best["reviewer"] == previous[1]:
+            return best
+        # A growing team can accidentally put its only reviewer in a
+        # performer seat. Keep the existing reviewer when a current policy
+        # still fills the request with that reviewer and all incumbents.
+        # If a replacement reviewer was found, apply continuity only to
+        # unchanged performers. All options have passed the current gates.
+        same_team = best["performers"] == incumbent["performers"]
+        if best["reviewer"] and not same_team:
+            return best
+        viable = [
+            t
+            for t in options.values()
+            if t["reviewer"] == previous[1]
+            and set(previous[0]).issubset(t["performers"])
+            and (same_team or len(t["performers"]) == q["n"])
+        ]
+        if viable:
+            return max(viable, key=lambda t: (approval_key(t) == previous, utility(t)))
+        return best
 
     def decode(self):
-        return {rid: self.known.get(rid) or self.solve(q) for rid, q in self.co.requests.items()}
+        # The independent reviewer scores its own proposals. Only live
+        # requests are used by the schedule and monthly updates.
+        return {
+            rid: self.known.get(rid) or self.solve(q)
+            for rid, q in self.co.requests.items()
+            if q["kind"] == "live" or rid in self.known
+        }

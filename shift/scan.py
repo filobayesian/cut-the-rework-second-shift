@@ -115,6 +115,7 @@ class Step:
     exceptions: set = field(default_factory=set)
     variants: set = field(default_factory=set)
     repeated: bool = False
+    volume_counts: dict = field(default_factory=dict)
 
     @property
     def key(self):

@@ -1,14 +1,39 @@
 Second Shift
 Copyright 2026 Filippo Gombac
 
-This entry incorporates the public vocabulary in vocabulary.json from
-baselines/train_vocab.json in Cut the Rework 2, Round A.
-Copyright 2026 WORK-SELF Ltd. Licensed under Apache License 2.0.
-https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a
+The original Second Shift code is released under the Apache License 2.0.
 
-The instruction keywords and initial policy defaults in shift/initial.py
-are adapted from the kit's baselines/plain_code.py. The model uses the
-public task definitions, skill and gate conventions, and forecast equations.
-The fitted vocabulary is also contained in model.json. The remaining
-prediction, fitting, testing and packaging code is specific to this entry.
-The original kit, scorers, company inputs and answer keys are not bundled.
+This entry includes the vocabulary from baselines/train_vocab.json in
+vocabulary.json and in the fitted model. The instruction keywords and
+initial policy defaults in shift/initial.py are adapted from the kit's
+baselines/plain_code.py. The model uses the public task definitions,
+skill and gate conventions, and forecast equations.
+
+Source: Cut the Rework 2, Round A
+https://github.com/wolfmagdelinic-creator/cut-the-rework-kit/tree/c9a576d135c4ea48e82fe712933d6f821674a536/round-a
+The Round A LICENSE specifies MIT for the code in baselines/ and ctr2/.
+It designates the synthetic data for use in the competition rounds and
+for research. The practice walkthrough and test cases illustrate these
+uses. No company input archives, scorer code or answer files are bundled.
+
+MIT License
+
+Copyright 2026 WORK-SELF Ltd.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

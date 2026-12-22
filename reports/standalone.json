@@ -1,8 +1,8 @@
 {
   "2": {
-    "graded": 93.72,
+    "graded": 93.91,
     "strict": 88.57,
-    "planted": 99.38
+    "planted": 99.59
   },
   "3": {
     "graded": 100.0,
@@ -10,8 +10,8 @@
     "planted": 100.0
   },
   "4": {
-    "graded": 98.08,
-    "strict": 96.5,
+    "graded": 98.69,
+    "strict": 97.71,
     "planted": 100.0
   },
   "5": {
@@ -20,14 +20,21 @@
     "planted": 100.0
   },
   "6": {
-    "graded": 91.25,
+    "graded": 91.46,
     "strict": 83.33,
     "planted": 100.0
   },
   "7": {
-    "graded": 98.95,
+    "graded": 99.84,
     "strict": 100.0,
-    "planted": 100.0
+    "planted": 100.0,
+    "paper_steps": {
+      "unlogged_steps": 68,
+      "true_volume_retained": 68,
+      "one_volume_left": 25,
+      "true_error_retained": 68,
+      "one_error_left": 66
+    }
   },
   "8": {
     "graded": 98.5,

@@ -18,7 +18,7 @@
 {"src":"PR23-E1-02","performer":"D1-R4","reviewer":"NONE","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required"],"limit":0,"skill":"data_entry","level":3,"evidence":"any"}
 {"src":"PR24-E1-08","performer":"D1-R4","reviewer":"NONE","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required"],"limit":0,"skill":"communication","level":2,"evidence":"any"}
 {"src":"PR31-E1-03","performer":"D1-R1","reviewer":"D1-R4","escalation":"D1-R5","autonomy":0,"triggers":["amount_over_limit","clearance_required"],"limit":72,"skill":"scheduling","level":3,"evidence":"any"}
-{"src":"PR31-E1-05","performer":"D1-R1","reviewer":"D1-R4","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required"],"limit":0,"skill":"intake","level":3,"evidence":"observed"}
+{"src":"PR31-E1-05","performer":"D1-R1","reviewer":"D1-R4","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required"],"limit":0,"skill":"intake","level":4,"evidence":"observed"}
 {"src":"PR32-E1-01","performer":"D1-R4","reviewer":"NONE","escalation":"D1-R5","autonomy":0,"triggers":["clearance_required","missing_evidence"],"limit":0,"skill":"communication","level":4,"evidence":"certified"}
 {"src":"PR32-E1-02","performer":"D1-R4","reviewer":"D1-R5","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required","deadline_risk"],"limit":24,"skill":"exception_handling","level":3,"evidence":"observed"}
 {"src":"PR32-E1-06","performer":"D1-R2","reviewer":"D1-R4","escalation":"D1-R5","autonomy":1,"triggers":["clearance_required"],"limit":0,"skill":"intake","level":2,"evidence":"any"}

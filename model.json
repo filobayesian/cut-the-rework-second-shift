@@ -304,6 +304,13 @@
     40
   ],
   "note_volume": 605,
+  "note_counts": [
+    114,
+    136,
+    122,
+    88,
+    108
+  ],
   "note_minutes": 24,
   "cutoff": 0.15,
   "prior": {
@@ -366,6 +373,8 @@
       0.05
     ]
   },
+  "median_workload": 5700,
+  "review_band": 0.01529,
   "trees": {
     "keep": [
       "repeated",

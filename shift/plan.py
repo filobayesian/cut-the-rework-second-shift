@@ -7,13 +7,16 @@ import re
 import statistics
 from collections import Counter, defaultdict
 
+from .workload import forecast_volumes
+
 
 def can_pilot(task, median):
     return not task["deps"] and not task["regulated"] and task["effort"] <= median
 
 
-def tasks(scan, jobs, per_unit=4):
+def tasks(scan, jobs, per_unit=4, estimates=None):
     co = scan.co
+    estimates = estimates or {}
     delayed = Counter(
         co.requests[k]["dept"]
         for k, r in jobs[6].items()
@@ -26,7 +29,9 @@ def tasks(scan, jobs, per_unit=4):
         kept = [x for x in proc if jobs[3][x.key]["keep"]]
         val = sum(
             x.minutes
-            * x.volume
+            # Preserve the joint workload estimate when a signed score
+            # has constrained the step. Volume is still used for rework.
+            * (x.volume if x.volume_counts else estimates.get(x.key, x.volume))
             / 60
             * {"automate": 1, "augment": 0.3, "humanize": 0}[jobs[3][x.key]["mode"]]
             for x in kept
@@ -38,7 +43,7 @@ def tasks(scan, jobs, per_unit=4):
             regulated=sum(x.regulated for x in kept) >= 0.2 * max(1, len(kept)),
             earliest=1 + min(2, (delayed[dept] + 1) // 2),
             deps=sorted(scan.deps.get(pid, set())),
-            volume=sum(x.volume for x in kept),
+            volume=sum(estimates.get(x.key, x.volume) for x in kept),
         )
     return result
 
@@ -75,8 +80,9 @@ class Planner:
         self.rework = co.meta["current_rework_rate"]
         hours = re.search(r"fte is (\d+) hours", co.card, re.I)
         self.hours = int(hours[1]) if hours else 140
-        self.P = tasks(scan, jobs)
-        self.total_volume = sum(x.volume for x in scan.steps.values())
+        estimates = forecast_volumes(scan) if 7 in co.meta["score_jobs"] else {}
+        self.P = tasks(scan, jobs, estimates=estimates)
+        self.total_volume = sum(estimates.get(x.key, x.volume) for x in scan.steps.values())
         self.median = statistics.median(x["effort"] for x in self.P.values())
         self.eligible = {p: can_pilot(x, self.median) for p, x in self.P.items()}
 

@@ -36,16 +36,20 @@ def unpack(kit, target):
     print("Verified and unpacked", len(files), "archives.", flush=True)
 
 
-def render_report(directory):
-    """Fill the scorecard with public aggregate metrics. No server is needed."""
-    html = (ROOT / "reports/scorecard.html").read_text(encoding="utf-8")
+def render_report(directory, page="scorecard"):
+    """Insert a fresh public measurement or replay into an offline page."""
+    html = (ROOT / "reports" / f"{page}.html").read_text(encoding="utf-8")
     start = '<script type="application/json" id="data">'
     head, tail = html.split(start, 1)
     _, body = tail.split("</script>", 1)
-    results = dict(
-        dev=load(directory / "dev.json"),
-        holdout=load(directory / "holdout.json")["out_of_90"],
-        stress=[r["out_of_90"] for r in load(directory / "stress.json")["results"]],
+    results = (
+        load(directory / "walkthrough.json")
+        if page == "walkthrough"
+        else dict(
+            dev=load(directory / "dev.json"),
+            holdout=load(directory / "holdout.json")["out_of_90"],
+            stress=[r["out_of_90"] for r in load(directory / "stress.json")["results"]],
+        )
     )
     payload = json.dumps(results, separators=(",", ":")).replace("<", r"\u003c")
     return head + start + payload + "</script>" + body
@@ -84,6 +88,7 @@ def rebuild(kit, out, check=False):
             reports / "reproduction.json",
             json.loads(run("reproduce.py", "--kit", source, capture=True)),
         )
+        run("walkthrough.py", "--kit", source, "--model", model, "--reports", reports)
         run("export.py", "--data", source / "data/round_a", "--out", out, "--model", model)
         run(
             "audit.py",
@@ -97,19 +102,29 @@ def rebuild(kit, out, check=False):
             "--report",
             reports / "audit.json",
         )
-    (reports / "scorecard.html").write_text(render_report(reports), encoding="utf-8")
+    for page in ("scorecard", "walkthrough"):
+        output = reports / f"{page}.html"
+        output.write_text(render_report(reports, page), encoding="utf-8")
+        if check and output.read_bytes() != (ROOT / "reports" / output.name).read_bytes():
+            raise ValueError(f"{page} does not reflect the reports")
     if check:
-        if (reports / "scorecard.html").read_bytes() != (
-            ROOT / "reports/scorecard.html"
-        ).read_bytes():
-            raise ValueError("The scorecard does not reflect the reports")
-        for report in ("dev", "holdout", "standalone", "stress", "reproduction", "audit"):
+        for report in (
+            "dev",
+            "holdout",
+            "standalone",
+            "stress",
+            "reproduction",
+            "audit",
+            "walkthrough",
+        ):
             file = Path("reports") / (report + ".json")
             if load(out / file) != load(ROOT / file):
                 raise ValueError(f"Different report {report}")
         if fingerprint(out / "submission") != fingerprint(ROOT / "submission"):
             raise ValueError("Rebuilt submission differs from release")
-        print("Matched the model, six deterministic reports and every submitted file.")
+        print(
+            "Matched the model, both offline pages, seven deterministic reports and every submitted file."
+        )
     print("Rebuilt", out)
 
 

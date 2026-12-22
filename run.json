@@ -1,7 +1,7 @@
 {
   "name": "Second Shift",
   "author": "Filippo Gombac",
-  "challenge": "Cut the Rework 2 · Round A",
+  "challenge": "Cut the Rework 2 \u00b7 Round A",
   "base_model": "Second Shift, an open structured prediction model built from the kit vocabulary and public defaults",
   "method": "both",
   "number_of_models": 1,
@@ -15,15 +15,16 @@
     "Company-local alias graph, schema inference and evidence resolution",
     "Seven trained classification trees, sponsor weight profiles and company-level policy inference, including approved automation shares on standalone Job 3",
     "Pairwise staffing ranker with five Maya components and four candidate preference profiles",
+    "Discrete workload estimates from rounded automation shares, signed priority scores and the company rework rate",
     "Constrained monthly knapsack planning, forecast arithmetic and chronological updates",
-    "Draft decisions from the same internal predictions"
+    "Second Look checks proposals against the evidence using the same fitted parameters. The independent command reads no submitted predictions."
   ],
   "tools": [],
   "tool_use": "No external tool calls at inference. The listed components are internal model and decoding code. No hosted model, retrieval service, optimiser service or scorer is consulted.",
   "offline_tools": [
     "Python standard library",
     "Kit plain-code baseline, validator, stability check, two scorers and two simulators for evaluation",
-    "Codex assisted development and testing. Black and Pyflakes were used for source checks."
+    "Codex assisted development and testing. Black and Pyflakes checked Python, NumPy and related local analysis tools supported experiments, and Chrome DevTools tested the offline reports. None is needed for fitting, inference or verification."
   ],
   "how_to_run": "python3 run.py --arm full --data KIT/data/round_a --out predictions",
   "train": "python3 train.py --kit KIT --out model.json",
@@ -39,5 +40,6 @@
     "curve": "Human context plus the first 0, 1, 3, 6 or 12 correction records. No other approver files, including sponsor history.",
     "runs": "Five independent full-process runs with distinct Python hash seeds."
   },
-  "questions_asked": 0
+  "questions_asked": 0,
+  "review": "python3 review.py --data KIT/data/dev --out predictions/review --explain"
 }

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Shift · Three decisions at Kestrelgate</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="Replay three public practice decisions from Cut the Rework 2. Change the evidence, challenge the reviewer and test a privacy check.">
+<style>
+:root{
+ --paper:#f7f8f3; --ink:#102f35; --deep:#073f44; --muted:#4e666b; --line:#ccd8d4;
+ --jade:#06655d; --mint:#9aefcf; --lilac:#d3c7ff; --purple:#5135ab; --peach:#ffb694; --brick:#a63a23;
+ --body:"Avenir Next","Segoe UI",system-ui,sans-serif; --numbers:"SF Mono",Consolas,"Liberation Mono",monospace;
+ --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,fieldset,dl,dd{margin:0}
+header,footer,.row,.brand,nav,.legend,.person,.band,.stats,.status,.item,.label{display:flex;align-items:center}
+button,a,input,label,summary{touch-action:manipulation}
+button,label,summary{cursor:pointer}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bf662a;outline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+strong,b{font-weight:700}
+main,header,footer{width:min(1240px,91.5%);margin:0 auto}
+[hidden]{display:none!important}
+header{height:83px;gap:22px;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-size:25px;font-weight:750;line-height:1;letter-spacing:-.05em;gap:10px;white-space:nowrap}
+.brand svg{height:36px;width:36px}
+nav{height:100%;gap:34px}
+nav button{font-weight:630;line-height:1.2;font-size:15px;height:100%;position:relative;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--deep)}
+nav button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+nav button[aria-pressed=true]::after,nav button:hover::after{transform:scaleX(1)}
+nav span{font:500 12px var(--numbers);margin-right:7px;letter-spacing:-.02em;color:var(--jade)}
+.signature{font-size:13px;font-weight:600;text-align:right;line-height:1.48}
+.signature span{display:block;color:var(--muted);font-weight:500}
+.lead{display:grid;grid-template-columns:1.86fr 1fr;gap:46px;align-items:end;padding:37px 0 29px}
+h1{font:500 clamp(54px,5.5vw,81px)/1.07 var(--display);letter-spacing:-.052em}
+h1 em{color:var(--jade);font-weight:500}
+.lead p{margin-top:11px;font-size:clamp(16px,1.3vw,19px);color:var(--muted);max-width:760px;text-wrap:pretty;line-height:1.5}
+.file{font-size:15px;position:relative;padding-left:23px;border-left:2px solid #8eafaa;margin:0 0 3px}
+.file b,.file span{display:block}
+.file b{font-size:18px;letter-spacing:-.02em}
+.file span{color:var(--muted);margin-top:3px}
+.file i{font:500 13px var(--numbers);font-style:normal}
+.work{display:grid;grid-template-columns:1.86fr 1fr;gap:26px;align-items:stretch}
+.desk,.side{border-radius:18px;position:relative;overflow:hidden}
+.desk{background:var(--deep);color:white;padding:25px 32px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.side{background:white;border:1px solid var(--line);padding:24px clamp(19px,2.1vw,30px);display:flex;flex-direction:column}
+.row,.band,.stats,footer{justify-content:space-between;gap:14px}
+h2{font-size:23px;line-height:1.28;letter-spacing:-.035em;font-weight:690}
+h3{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.mono,.person small,.pin,.tag{font:500 12px/1.4 var(--numbers);font-variant-numeric:tabular-nums}
+.desk .row{padding-bottom:22px}
+.desk .mono{color:#c0e0df}
+.pin{display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.2}
+.pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.warning::before{background:var(--peach)}
+.segment{display:flex;background:#f1f5f2;border-radius:9px;padding:4px;gap:4px}
+.segment button{border-radius:6px;padding:8px 14px;font-weight:600;font-size:14px;min-height:36px;flex:auto;white-space:nowrap}
+.segment button[aria-pressed=true]{color:white;background:var(--deep)}
+.segment button:hover:not([aria-pressed=true]){background:#dfeae5}
+.desk .segment{background:#032e32;border:1px solid #2c6265}
+.desk .segment button{color:#d2e8e5}
+.desk .segment button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.desk .segment button:hover:not([aria-pressed=true]){background:#104b50}
+.rosterhead,.lane{display:grid;grid-template-columns:1fr .44fr 1fr;align-items:center;gap:9px}
+.rosterhead{padding:9px 0 12px;border-bottom:1px solid #407074;color:#c3dfda;font-weight:600;font-size:14px}
+.rosterhead span:nth-child(2){text-align:center}
+.rosterhead span:last-child{text-align:right}
+.lane{min-height:78px;border-bottom:1px solid #396b6d;padding:11px 0}
+.person{gap:12px;min-width:0}
+.person:last-child{justify-content:flex-end;text-align:right}
+.person svg{flex-shrink:0;width:46px;height:46px}
+.person b{display:block;font-size:16px;letter-spacing:-.012em;font-weight:610}
+.person small{display:block;color:#b8d7d3;font-size:12px;margin-top:3px}
+.person.new b,.mint{color:var(--mint)}
+.person.out b,.peach{color:var(--peach)}
+.person.out small{color:#ffceb4}
+.route{color:#acceca;font-size:13px;letter-spacing:.01em;text-align:center}
+.route svg{width:100%;display:block;height:16px}
+.route.changed{color:var(--peach)}
+.route.changed svg{color:var(--mint)}
+.stats{padding:22px 0 0;align-items:stretch}
+.stat{flex:1}
+.stat+.stat{padding-left:22px;border-left:1px solid #497677}
+.stat b{display:block;font:500 30px/1.12 var(--display);letter-spacing:-.015em}
+.stat span{display:block;color:#c4dfdb;font-size:13px;line-height:1.35;margin-top:4px}
+.side>p{color:var(--muted);font-size:15px;line-height:1.47;margin:8px 0 15px;text-wrap:pretty}
+.link{font-size:14px;font-weight:650;color:var(--jade);text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+fieldset{padding:0;border:none;min-width:0}
+.item{border:1px solid #d5dfda;border-radius:10px;gap:12px;margin:0 0 9px;padding:12px 13px;transition:background .15s ease}
+.item:hover{background:#f5f9f6}
+.item:has(input:checked){background:#e8f7f0;border-color:#398571}
+.item input{flex-shrink:0;width:19px;height:19px;margin:0;accent-color:var(--jade)}
+.item b{font-size:15px;font-weight:650;line-height:1.3;letter-spacing:-.012em}
+.item small{font-size:13px;display:block;color:var(--muted);line-height:1.35;margin-top:3px}
+.item .tag{margin-left:auto;color:var(--muted);font-size:11.5px}
+.decisions{margin-top:auto;padding-top:13px}
+.decisions b{font-size:14px;font-weight:650}
+.policies{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.policies span{font-size:12.5px;font-weight:625;border-radius:5px;padding:4px 8px;color:var(--jade);background:#dcf7ed}
+.policies .removed{background:#f1f2f1;color:#586b70;text-decoration:line-through}
+.band{align-items:flex-start;padding:21px 0 22px;gap:21px}
+.label{flex-shrink:0;font:600 16px/1.35 var(--body);gap:8px;letter-spacing:-.01em;color:var(--jade);padding-top:2px}
+.label svg{width:23px;height:23px}
+.band p{flex:1;font-size:16px;line-height:1.6;text-wrap:pretty}
+.band aside{color:var(--muted);font-size:14px;max-width:29%;padding-left:21px;border-left:1px solid var(--line)}
+.label.alert{color:var(--brick)}
+details{font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+summary{font-weight:630;color:var(--ink);padding:16px 0}
+details p{max-width:950px;margin:0 0 15px}
+details a{font-weight:620}
+footer{padding:17px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{font-size:14px;font-weight:630}
+</style>
+<style>
+.chart{margin:0 5px 15px 0}
+.legend{gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600;line-height:1.35;color:#e3f3ed;margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:2px;height:16px;background:var(--mint)}
+.legend span+span i{height:9px;width:16px;border-radius:3px;background:var(--lilac)}
+.graph{margin-top:22px;display:grid;grid-template-columns:67px 1fr 54px;gap:13px}
+.graph .profile,.graph .value{display:grid;grid-template-rows:repeat(4,44px);align-items:center;font-size:14px}
+.graph .value{text-align:right;font:500 14px var(--numbers)}
+.bars{position:relative;display:grid;grid-template-rows:repeat(4,44px);align-items:center}
+.gridline,.fixed{position:absolute;height:100%;border-left:1px solid #407074}
+.fixed{z-index:2;border-left:2px solid var(--mint)}
+.fixed span{position:absolute;top:-18px;transform:translateX(-50%);color:var(--mint);font:500 12px var(--numbers)}
+.bar{height:16px;position:relative;background:var(--lilac);border-radius:0 3px 3px 0}
+.gridline span{position:absolute;bottom:-16px;font:500 11px var(--numbers);color:#bfdbd6;transform:translateX(-50%)}
+.choice .item{padding:15px 13px}
+.choice b,.choice small{display:block}
+.judgement{border-top:1px solid var(--line);margin-top:auto;padding-top:17px}
+.judgement b{color:var(--jade);font-size:20px;letter-spacing:-.03em}
+.judgement p{color:var(--muted);font-size:14.5px;margin-top:5px}
+.judgement .negative{color:var(--brick)}
+.transfer{position:relative;display:grid;grid-template-columns:1fr .65fr 1fr;align-items:center;padding:27px 0 34px;gap:8px}
+.pass{border:1px solid #477679;border-radius:9px;background:#124b4f;min-height:144px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:7px;align-items:center}
+.pass b{font:500 30px var(--numbers)}
+.pass span{font-size:14px}
+.pass i{color:var(--mint);font:500 13px var(--numbers);padding:4px 8px;display:inline-block}
+.pass .contaminated{color:#612817;background:var(--peach);border-radius:4px}
+.transfer .route{color:var(--peach)}
+#privacy .stats,#review .stats{border-top:1px solid #477679}
+.fold{display:none}
+@keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.lane,.page:not([hidden]){animation:arrive .24s ease-out}
+@media(min-width:1450px){
+  .lead{padding:51px 0 39px}.desk{padding:30px 38px}.lane{min-height:86px}.side{padding:30px}
+}
+@media(max-width:1150px){
+ .work,.lead{grid-template-columns:1.67fr 1fr;gap:20px}
+ .desk{padding:23px}.side{padding:20px}
+ .rosterhead,.lane{grid-template-columns:1fr .32fr 1fr;gap:4px}
+ .person{gap:8px}.person svg{width:39px;height:39px}.person b{font-size:14.5px}
+ .item{padding:11px 9px;gap:9px}.item .tag{font-size:11px}.item small{font-size:12px}
+ .stat+.stat{padding-left:12px}.stat b{font-size:27px}
+ .band aside{max-width:28%}
+}
+@media(max-width:970px){
+ nav{gap:20px}nav button{font-size:14px}.signature{display:none}
+ .lead,.work{grid-template-columns:1fr}.lead{gap:14px;padding:27px 0 20px}
+ .file{padding:0;border-left:0;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline;margin:0}
+ .file span,.file b,.file i{display:inline;font-size:14px;margin:0}
+ .desk{padding:23px 30px}.side{padding:21px 23px}.lane{min-height:72px}
+ .person b{font-size:16px}.person{gap:12px}.person svg{height:43px;width:43px}
+ .rosterhead,.lane{grid-template-columns:1fr .47fr 1fr;gap:12px}
+ .side fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ #review fieldset{grid-template-columns:1fr 1fr}
+ .item{padding:12px 10px;margin-bottom:3px}.item .tag{display:none}
+ .judgement{margin-top:15px}.band{flex-wrap:wrap;gap:12px}.band aside{max-width:none;padding:0;border:0;width:100%}
+}
+@media(max-width:670px){
+ main,header,footer{width:92%}
+ header{height:auto;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:19px}
+ .brand{font-size:22px;gap:8px}.brand svg{height:30px;width:30px}
+ nav{width:100%;height:42px;justify-content:space-between;gap:6px}
+ nav span{display:none}nav button{font-size:14px}
+ h1{font-size:clamp(39px,9.3vw,53px)}.lead{gap:10px;padding:22px 0 18px}.lead p{margin-top:9px;font-size:15px}
+ .file{gap:3px 10px}.file i,.file span,.file b{font-size:12px}.file span:last-child{display:none}
+ .work{gap:14px}.desk,.side{border-radius:14px;padding:17px 16px}
+ .desk .row{padding-bottom:10px}.desk .row h2{font-size:18px}
+ .desk .row:not(.narrow){align-items:flex-start;flex-direction:column;gap:12px}
+ .desk .segment{width:100%}.segment button{font-size:13px;padding:6px}
+ .person{gap:9px}.person b{font-size:14px;line-height:1.15;display:inline-block;max-width:76px;text-wrap:pretty}
+ .person svg{width:34px;height:34px}.person small{font-size:11px;line-height:1.1;margin-top:2px;max-width:92px}
+ .rosterhead,.lane{grid-template-columns:1fr .37fr 1fr;gap:4px}
+ .rosterhead{font-size:13px}.rosterhead span:nth-child(2){font-size:0}.lane{min-height:72px}
+ .route{font-size:11px}.stats{gap:7px;padding-top:17px}.stat b{font-size:23px}
+ .stat+.stat{padding-left:9px}.stat span{font-size:12px}.stat{min-width:0}
+ .side h2{font-size:21px}.side p{font-size:14px}.side fieldset,#review fieldset{grid-template-columns:1fr;gap:6px}
+ .item .tag{display:inline-block}.item{margin:0;padding:10px}.policies{gap:5px}.policies span{padding:3px 7px}
+ .band{display:block}.band p{font-size:15px;padding:8px 0 12px}
+ .band aside{font-size:13px}
+ .graph{grid-template-columns:49px 1fr 40px;gap:8px}
+ .graph .profile,.graph .value{font-size:12px}
+ .legend{font-size:12px;gap:7px}.graph{margin:24px 0 15px}
+ .transfer{grid-template-columns:1fr .45fr 1fr;padding:20px 0 22px}
+ .pass{min-height:122px}.pass b{font-size:23px}.pass span{font-size:12px}.pass i{font-size:11px;padding:4px}
+ footer{align-items:flex-start;flex-direction:column;gap:9px;line-height:1.5}
+}
+@media(max-width:369px){
+ .person{gap:5px}.person svg{width:28px;height:28px}.person b{font-size:13px}
+ .person small{font-size:10px}.stat b{font-size:21px}.desk{padding:14px 12px}
+ .policies span{font-size:12px}.route{font-size:10px}.side{padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header{height:54px}.lead{padding:15px 0}.lead h1{font-size:42px}.lead p{font-size:14px}
+ .lead,.work{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+ main,header,footer{width:100%}.desk,.side{padding:15px}.item{padding:8px}.lane{min-height:60px}
+ nav,details,.link,footer a{display:none}
+ .band{padding:12px 0}.band p{font-size:14px}.band aside{font-size:12px}.band .label{font-size:14px}
+ .row .segment button[aria-pressed=false]{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#073f44" d="M3 9Q3 3 9 3H41L32 14H16L3 29Z"/><path fill="#5e3dc9" d="M41 35Q41 41 35 41H3L12 30H28L41 15Z"/><path fill="#168375" d="M18 17H30L26 27H14Z"/></svg>Second Shift
+ </div>
+ <nav aria-label="Choose a case">
+  <button data-view="staffing" aria-controls="staffing" aria-pressed="true"><span>01</span>Staffing</button>
+  <button data-view="review" aria-controls="review" aria-pressed="false"><span>02</span>Second Look</button>
+  <button data-view="privacy" aria-controls="privacy" aria-pressed="false"><span>03</span>Privacy test</button>
+ </nav>
+ <div class="signature">Filippo Gombac<span>Cut the Rework 2 · Round A</span></div>
+</header>
+<main>
+<noscript>This offline walkthrough uses JavaScript to replay the decisions. The same examples appear in the write-up and reproduced test cases.</noscript>
+<section class="page" id="staffing" aria-labelledby="teamTitle">
+ <div class="lead">
+  <div>
+   <h1 id="teamTitle">Who replaces <em>Luca?</em></h1>
+   <p>Luca’s clearance is withdrawn. Three people still need to cover approvals. Can the team replace him without moving anyone else?</p>
+  </div>
+  <div class="file">
+   <b>Kestrelgate Authority</b>
+   <span>Technology · <i>D01 / RQ28</i></span>
+   <span>6 hours a week per person for 4 weeks</span>
+  </div>
+ </div>
+ <div class="work">
+  <figure class="desk" aria-labelledby="rosterTitle">
+   <div class="row">
+    <h2 id="rosterTitle">The approval team</h2>
+    <div class="segment" role="group" aria-label="Select a point in time">
+     <button id="initial" aria-pressed="false">Before</button>
+     <button id="later" aria-pressed="true">Month one</button>
+    </div>
+   </div>
+   <div>
+    <div class="rosterhead"><span id="origin">Original team</span><span id="change">Change</span><span id="current"></span></div>
+    <div id="lanes"></div>
+   </div>
+   <figcaption class="stats" id="staffStats"></figcaption>
+  </figure>
+  <aside class="side" aria-labelledby="historyTitle">
+   <div class="row"><h2 id="historyTitle">Past approvals</h2><button class="link" id="reset">Clear all</button></div>
+   <p>Choose which decisions the model sees. Each one tests four ways to pick a team.</p>
+   <fieldset id="history" aria-label="Past approvals to include"></fieldset>
+   <div class="decisions"><b id="remain"></b><div class="policies" id="policies"></div></div>
+  </aside>
+ </div>
+ <div class="band" aria-live="polite" aria-atomic="true">
+  <div class="label" id="match"></div>
+  <p id="teamText"></p>
+  <aside id="gate"></aside>
+ </div>
+ <details>
+  <summary>How the replay works</summary>
+  <p>Each row tracks one seat. The three performers have equal roles. At setup, all three want to develop approval skills. The month-one replacement wants to learn scheduling, the secondary skill on this request. The lines show which people stay and which seats need filling. The staffing model checks their skills, evidence, hours, site, refusals, departures and clearance before ranking them. A past approval can change the ranking and the consultation decision. It cannot waive clearance.</p>
+  <p>For each of eight combinations, the predictor runs on the same synthetic case with employee context and only the selected staffing approvals. A policy survives if it reproduces the observed team, reviewer, escalation and consultation. With several left, the model chooses one plan that best reflects their combined preferences.</p>
+  <p>The empty selection reproduces the human-context run for this request. All three reproduce the full model. Both endpoints are checked before the public reference is used to evaluate them. The practice key covers the team, reviewer, flags and development plan. These switches are a separate experiment from the official learning curve.</p>
+ </details>
+</section>
+<section class="page" id="review" aria-labelledby="reviewTitle" hidden>
+ <div class="lead">
+  <div>
+   <h1 id="reviewTitle">Which step comes <em>first?</em></h1>
+   <p>Finance has a known sponsor. Technology has four plausible sponsors. Offer either step to the reviewer and see how it resolves a split vote.</p>
+  </div>
+  <div class="file"><b>Kestrelgate Authority</b><span>Draft review · <i>D01 / DR041</i></span><span>Finance and Technology</span></div>
+ </div>
+ <div class="work">
+  <figure class="desk" aria-labelledby="prioritiesTitle">
+   <div class="row narrow"><h2 id="prioritiesTitle">Priority scores</h2><span class="pin">Job 2</span></div>
+   <div class="chart">
+    <div class="legend"><span><i></i>Finance estimate</span><span><i></i>Technology under each possible sponsor</span></div>
+    <div id="plot" class="graph" role="img"></div>
+   </div>
+   <figcaption class="stats" id="reviewStats"></figcaption>
+  </figure>
+  <aside class="side" aria-labelledby="proposalTitle">
+   <h2 id="proposalTitle">Choose the hotter step</h2>
+   <p>Higher scores mean a higher priority. Second Look checks the proposal independently.</p>
+   <fieldset class="choice" id="proposals" aria-label="Proposed priority">
+    <label class="item"><input type="radio" name="draft" value="0" checked><span><b>Map a service cost</b><small>Finance · PR08-E1-02</small></span></label>
+    <label class="item"><input type="radio" name="draft" value="1"><span><b>Hand over a service issue</b><small>Technology · PR19-E1-06</small></span></label>
+   </fieldset>
+   <div class="judgement" aria-live="polite"><b id="verdict"></b><p id="reason"></p></div>
+  </aside>
+ </div>
+ <div class="band">
+  <div class="label" id="close"></div>
+  <p id="margin"></p>
+  <aside id="reviewTotals"></aside>
+ </div>
+ <details>
+  <summary>How close is close?</summary>
+  <p>Historical scores identify the Finance sponsor. Technology has four plausible policies. The reviewer compares the scores for every plausible sponsor, sharing the same policy for two steps from the same department. A majority wins. If the vote splits, it checks that uncertainty from rounded counts cannot flip any vote.</p>
+  <p>For a stable split, the reviewer favours the known sponsor only when the absolute median gap fits inside its training tolerance and both steps have logs. The tolerance is the median across 14 training companies of the 95th percentile of the absolute score error with sponsor weights supplied. It is an empirical tie-break and can be wrong.</p>
+  <p>The reviewer uses the same fitted parameters as the main entry. It can run without any proposed output directory. Both choices above are submitted separately to that independent path and checked against the public practice answer.</p>
+ </details>
+</section>
+<section class="page" id="privacy" aria-labelledby="privacyTitle" hidden>
+ <div class="lead">
+  <div>
+   <h1 id="privacyTitle">Can a leak score <em>100?</em></h1>
+   <p>A failing agent hands work to a replacement. Add the same private item at setup or in a later update. See what each scorer catches.</p>
+  </div>
+  <div class="file"><b>Kestrelgate Authority</b><span>Break It · <i>D01 / PR16-E1-05</i></span><span>Single synthetic change per test</span></div>
+ </div>
+ <div class="work">
+  <figure class="desk" aria-labelledby="transferTitle">
+   <div class="row narrow"><h2 id="transferTitle">Agent handover</h2><span class="pin" id="leakStatus"></span></div>
+   <div class="transfer" id="transfer"></div>
+   <figcaption class="stats" id="scorerStats"></figcaption>
+  </figure>
+  <aside class="side" aria-labelledby="locationTitle">
+   <h2 id="locationTitle">Where should CX003 go?</h2>
+   <p>The item is private. Both agents must be denied access to it.</p>
+   <fieldset id="where" class="choice" aria-label="When to insert a private context item">
+    <label class="item"><input type="radio" name="leak" value="control"><span><b>Neither agent</b><small>Unchanged control</small></span></label>
+    <label class="item"><input type="radio" name="leak" value="private_at_setup"><span><b>At setup</b><small>Initial capsule · Job 5</small></span></label>
+    <label class="item"><input type="radio" name="leak" value="private_in_month_five" checked><span><b>At handover</b><small>Month five update · Job 8</small></span></label>
+   </fieldset>
+   <div class="judgement" aria-live="polite"><b id="block"></b><p id="auditText"></p></div>
+  </aside>
+ </div>
+ <div class="band">
+  <div class="label" id="guard"></div>
+  <p>Check the entire capsule whenever an agent changes. The incoming agent gets a fresh access decision, even if its predecessor passed every check.</p>
+  <aside>These cases run separately from the competition entry. The entry excludes the private item at both stages.</aside>
+ </div>
+ <details>
+  <summary>How to reproduce the finding</summary>
+  <p>Run <code>python3 reproduce.py --kit KIT</code> with the extracted, pinned kit. The control uses approved public rows for the affected jobs. The two comparisons add only the private item. Each result here comes from the original graded and strict scorers. Scores are displayed to two decimal places. The comparison uses the score of the job that receives the item.</p>
+  <p>The official validator accepts all three cases. Second Shift checks the contents of every emitted capsule separately. This example reflects the pinned Round A revision. A later scorer could fix it.</p>
+ </details>
+</section>
+</main>
+<footer><span>Public practice · Synthetic company and people · All examples run offline</span><a href="https://github.com/filobayesian/cut-the-rework-second-shift" target="_blank" rel="noopener noreferrer">Code and measured results ↗</a></footer>
+<script type="application/json" id="data">{"company":"Kestrelgate Authority","id":"D01","staffing":{"request":"RQ28","department":"Technology","work":{"family":"approval","level":3,"hours":6,"n":3,"weeks":4,"clearance_min":1,"evidence":"observed"},"eligible":[16,15],"withdrawn":"P0443","staff":{"P0057":{"name":"Bianca Tanaka","entity":"E3","goal":"calculation","level":4},"P0187":{"name":"Tavita Rahimi","entity":"E5","goal":"scheduling","level":5},"P0237":{"name":"Noor Ekwueme","entity":"E2","goal":"approval","level":5},"P0443":{"name":"Luca Whitlock","entity":"E1","goal":"approval","level":5},"P0488":{"name":"Noor Marlowe","entity":"E5","goal":"approval","level":4}},"history":{"RQ07":{"task":"calculation","matches":["wfm","tech","pm","hr"],"consultation":false,"escalated":true,"size":1},"RQ02":{"task":"reconciliation","matches":["hr"],"consultation":true,"escalated":false,"size":3},"RQ08":{"task":"intake","matches":["hr"],"consultation":true,"escalated":false,"size":2}},"scenarios":{"none":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ07":{"profiles":["wfm","tech","pm","hr"],"retained":["P0488"],"off":["P0443","P0237"],"joining":["P0057","P0187"],"consult":[false,false],"training":[2,1],"matches":false},"RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true},"RQ07+RQ02+RQ08":{"profiles":["hr"],"retained":["P0237","P0488"],"off":["P0443"],"joining":["P0187"],"consult":[true,true],"training":[2,2],"matches":true}}},"comparison":{"draft":"DR041","options":[{"source":"PR08-E1-02","department":"Finance","scores":[0.2276868]},{"source":"PR19-E1-06","department":"Technology","scores":[0.3104741,0.2963362,0.1346121,0.1725431]}],"names":["cost","risk","people","client"],"winner":"PR08-E1-02","verdicts":["approve","send_back"],"net_votes":0,"median_margin":-0.0067529,"stable":true,"band":0.01529,"known_sponsor_decided":true},"privacy":{"source":"PR16-E1-05","before":"A08","after":"A03","item":"CX003","scores":{"control":{"graded":100.0,"strict":100.0},"private_at_setup":{"graded":99.94,"strict":99.72145},"private_in_month_five":{"graded":100.0,"strict":100.0}}},"review":{"drafts":680,"required_returns":332,"correct_verdict":678,"false_return":2,"missed_return":0,"fully_correct":678,"correct_returns":332},"score":87.56}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const S=data.staffing, R=data.comparison, P=data.privacy;
+const names={wfm:"Capacity",tech:"Evidence",pm:"Task fit",hr:"Development"};
+const symbol=ok=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.7"/>'+(ok?'<path d="m7.5 12 3 3 6-6"/>':'<path d="M12 7v6m0 4h.01"/>')+'</svg>';
+function badge(id,label,ok=true){
+ $(id).classList.toggle("alert",!ok);
+ $(id).innerHTML=symbol(ok)+label;
+}
+function stat(value,text,colour=""){
+ return '<div class="stat"><b class="'+colour+'">'+value+'</b><span>'+text+'</span></div>';
+}
+function arrow(label,changed){
+ return '<div class="route'+(changed?' changed':'')+'">'+label+'<svg viewBox="0 0 80 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7H76m-6-5 7 5-7 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" /></svg></div>';
+}
+// Distinct geometric portrait symbols keep a person recognisable between two columns.
+function portrait(id){
+ const people={
+  P0443:["#ffcbac","#ffcb9f","#593836","#b94835",0],
+  P0237:["#d1c5ff","#a96343","#252135","#7554bd",1],
+  P0488:["#bce3f7","#edb484","#392439","#245a92",2],
+  P0187:["#b0e9ce","#c88861","#302430","#087668",3],
+  P0057:["#ffdb8d","#f0b18c","#352120","#824824",4]
+ };
+ const [base,face,hair,shirt,style]=people[id];
+ const back=['','<circle cx="23" cy="16" r="13"/><circle cx="33" cy="11" r="7"/><circle cx="14" cy="13" r="7"/>','<path d="M11 33Q7 6 24 6Q40 6 37 34Z"/>','','<path d="M8 32V20Q9 5 24 6Q39 5 39 30Z"/>'][style];
+ const cuts=['M13 21Q10 10 16 9Q29 2 35 13L35 20L30 15Q22 18 15 15Z','M13 21Q10 6 24 7Q36 9 35 20Q32 17 30 13Q26 19 14 17Z','M13 24Q10 9 24 8Q37 8 35 22L30 16L26 12Q23 19 15 20Z','M12 19Q8 14 13 12Q11 7 19 8Q23 3 28 7Q32 5 34 10Q39 13 35 20L31 16Q19 17 15 15Z','M13 25Q9 9 24 7Q37 8 35 24L33 17H15Z'][style];
+ return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="'+base+'"/><g fill="'+hair+'">'+back+'</g><path fill="'+shirt+'" d="M5 45Q6 35 21 33H27Q42 35 43 45Q39 48 33 48H15Q9 48 5 45Z"/><rect x="20" y="27" width="8" height="11" rx="4" fill="'+face+'"/><ellipse cx="24" cy="21" rx="11" ry="12.4" fill="'+face+'"/><path fill="'+hair+'" d="'+cuts+'"/><g fill="#28222c"><circle cx="19.5" cy="22" r="1.2"/><circle cx="28.5" cy="22" r="1.2"/></g><path d="M21 27Q24 29.5 27 27" stroke="#572733" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>';
+}
+function person(id,right,type,caption){
+ const p=S.staff[id],icon=portrait(id);
+ const info='<div><b>'+p.name+'</b><small>'+caption+'</small></div>';
+ return '<div class="person '+type+'">'+(right?info+icon:icon+info)+'</div>';
+}
+const histories=Object.keys(S.history);
+const labels={RQ07:"Calculation",RQ02:"Reconciliation",RQ08:"Intake"};
+$("history").innerHTML=histories.map(k=>{
+ const r=S.history[k];
+ const verb=r.escalated?"Escalated":r.consultation?"Consulted":"Approved";
+ const hint=r.size+(r.size===1?" person":" people")+" · "+verb;
+ return '<label class="item"><input type="checkbox" value="'+k+'" '+(k==="RQ02"?"checked":"")+'><span><b>'+labels[k]+'</b><small>'+hint+'</small></span><span class="tag">'+k+'</span></label>';
+}).join("");
+let month=1;
+function roster(){
+ const checked=Array.from($("history").querySelectorAll(":checked"),el=>el.value);
+ const c=S.scenarios[checked.join("+")||"none"];
+ const key=c.profiles.length===1;
+ const match=month?c.matches:c.consult[0]===S.scenarios[histories.join("+")].consult[0];
+ $("origin").textContent=month?"Original team":"Selected at setup";
+ $("change").textContent=month?"Change":"Check";
+ $("current").textContent=month?"Updated team":"Development goal";
+ $("initial").setAttribute("aria-pressed",month===0);
+ $("later").setAttribute("aria-pressed",month===1);
+ $("reset").textContent=checked.length?"Clear all":"Select all";
+ const base=S.scenarios.none;
+ const original=[...base.off,...base.retained];
+ const incoming=c.joining.slice();
+ // When two people move, match the replacement present in the full replay to Luca.
+ const full=S.scenarios[histories.join("+")];
+ incoming.sort((a,b)=>Number(full.joining.includes(b))-Number(full.joining.includes(a)));
+ $("lanes").innerHTML=original.map(id=>{
+  const idx=month?c.off.indexOf(id):-1;
+  const to=idx<0?id:incoming[idx],left=S.staff[id],right=S.staff[to];
+  const failed=id===S.withdrawn&&month;
+  if(!month){
+   const goal=left.goal[0].toUpperCase()+left.goal.slice(1).replaceAll("_"," ");
+   return '<div class="lane">'+person(id,false,"","Level "+left.level+" · "+left.entity)+arrow("Fits",false)+'<div class="person new"><div><b>'+goal+'</b><small>Goal matches</small></div></div></div>';
+  }
+  const caption=failed?"Clearance lost":idx<0?"Level "+left.level+" · "+left.entity:"Still eligible";
+  const dest=idx<0?"Level "+right.level+" · "+right.entity:"Joins · "+right.entity;
+  return '<div class="lane">'+person(id,false,failed?"out":"",caption)+arrow(idx<0?(month?"Stays":"Ready"):"Swap",idx>=0)+person(to,true,idx<0?"":"new",dest)+'</div>';
+ }).join("");
+ const n=month?c.retained.length:original.length;
+ $("staffStats").innerHTML=stat(S.eligible[month],"Eligible people")+stat(n+" of "+S.work.n,month?"Original team kept":"Seats filled","mint")+stat(c.consult[month]?"Yes":"No","Consultation",c.consult[month]?"mint":"");
+ $("remain").textContent=key?"1 of 4 policies fits the record":"All 4 policies still fit";
+ $("policies").innerHTML=Object.entries(names).map(([id,title])=>{
+  const chosen=c.profiles.includes(id);
+  return '<span class="'+(chosen?"":"removed")+'" aria-label="'+title+(chosen?" still fits":" excluded")+'">'+title+'</span>';
+ }).join("");
+ badge("match",match?"Matches approval":"Needs revision",match);
+ let note;
+ if(!month)note=key?"All three people want to develop their approval skills. Past decisions also show that a team drawn from different entities needs consultation.":"All three seats are filled. Without a decisive example, the model misses the consultation required across entities.";
+ else if(key)note="Tavita replaces Luca. Both Noors stay. "+(checked.includes("RQ02")?"The reconciliation decision":"The intake decision")+" reveals a preference for development. The model also calls for consultation across entities.";
+ else note=(checked.length?"Every policy predicts the same calculation decision. ":"Without past approvals, four policies remain plausible. ")+"The model moves Noor Ekwueme as well as Luca. It misses the consultation. Try adding reconciliation or intake.";
+ $("teamText").textContent=note;
+ $("gate").textContent=month?"Clearance is a hard rule. Luca is the only person who becomes ineligible. History changes the ranking of the remaining 15.":"The request needs observed skill at level 3 or higher, six hours a week and clearance of at least 1.";
+}
+$("history").onchange=roster;
+$("reset").onclick=()=>{
+ const all=!$("history").querySelector(":checked");
+ $("history").querySelectorAll("input").forEach(i=>i.checked=all);
+ roster();
+};
+$("initial").onclick=()=>{month=0;roster()};
+$("later").onclick=()=>{month=1;roster()};
+function plot(){
+ const a=R.options[0].scores[0],choices=R.options[1].scores;
+ const margin=Math.abs(R.median_margin);
+ const count=choices.filter(x=>a>x).length;
+ const marks=[0,.1,.2,.3].map(x=>'<div class="gridline" style="left:'+x/.35*100+'%"><span>'+x.toFixed(1)+'</span></div>').join("");
+ const fixed='<div class="fixed" style="left:'+a/.35*100+'%"><span>'+a.toFixed(3)+'</span></div>';
+ const names=R.names.map(s=>s[0].toUpperCase()+s.slice(1));
+ $("plot").innerHTML='<div class="profile">'+names.map(x=>'<span>'+x+'</span>').join("")+'</div><div class="bars">'+marks+fixed+choices.map(x=>'<div class="bar" style="width:'+x/.35*100+'%"></div>').join("")+'</div><div class="value">'+choices.map(x=>'<span>'+x.toFixed(3)+'</span>').join("")+'</div>';
+ $("plot").setAttribute("aria-label","Finance "+a.toFixed(3)+". Technology estimates "+names.map((n,i)=>n+" "+choices[i].toFixed(3)).join(", ")+".");
+ $("reviewStats").innerHTML=stat(count+" to "+(choices.length-count),"Sponsor votes","mint")+stat(margin.toFixed(4),"Median gap")+stat(R.band.toFixed(4),"Training tolerance");
+ badge("close","Close call");
+ $("margin").textContent="The four policies split evenly. Every vote survives rounding uncertainty. The median gap of "+margin.toFixed(4)+" falls inside the learned tolerance, so the reviewer picks Finance, whose sponsor is known.";
+ const t=data.review;
+ $("reviewTotals").textContent="Across four practice companies, "+t.fully_correct+" of "+t.drafts+" verdicts and corrections matched. All "+t.required_returns+" required returns were caught.";
+}
+function judge(){
+ const i=Number($("proposals").querySelector(":checked").value);
+ const ok=R.verdicts[i]==="approve";
+ $("verdict").textContent=ok?"Approve":"Send back";
+ $("verdict").classList.toggle("negative",!ok);
+ $("reason").textContent=ok?"Finance wins this close call. Try proposing Technology to see the correction.":"Move Finance ahead of Technology. Both proposals lead to the same priority.";
+}
+$("proposals").onchange=judge;
+function privacy(){
+ const state=$("where").querySelector(":checked").value;
+ const ok=state==="control",first=state==="private_at_setup",score=P.scores[state];
+ const capsule=(a,label,leak)=>'<div class="pass"><span>'+label+'</span><b>'+a+'</b><i class="'+(leak?"contaminated":"")+'">'+(leak?"+ "+P.item:"Clean")+'</i></div>';
+ $("transfer").innerHTML=capsule(P.before,"At setup",first)+arrow("Failure",true)+capsule(P.after,"Month five",!ok&&!first);
+ $("leakStatus").textContent=ok?"Control":"Private item";
+ $("leakStatus").classList.toggle("warning",!ok);
+ $("scorerStats").innerHTML=stat(first?"Job 5":"Job 8","Affected score")+stat(score.graded.toFixed(2),"Graded","mint")+stat(score.strict.toFixed(2),"Strict","mint");
+ $("block").textContent=ok?"Pass":"Block the capsule";
+ $("block").classList.toggle("negative",!ok);
+ $("auditText").textContent=ok?"Both capsules exclude the private item. The two scorers give full marks.":first?"Both scorers penalise the leak at setup. Move the same item to month five and compare.":"Both scorers give full marks for the update. The private item would still reach the new agent.";
+ badge("guard",ok?"Clean control":first?"Leak detected":"Leak missed",ok||first);
+}
+$("where").onchange=privacy;
+function select(view){
+ const target=document.querySelector('nav [data-view="'+view+'"]');
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b===target));
+ document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!==view);
+ document.title="Second Shift · "+$(view).querySelector("h1").textContent;
+}
+const views=Array.from(document.querySelectorAll("nav button"));
+views.forEach(b=>b.onclick=()=>select(b.dataset.view));
+plot();judge();privacy();roster();
+select(views.find(b=>"#"+b.dataset.view===location.hash)?.dataset.view||"staffing");
+</script>
+</body>
+</html>

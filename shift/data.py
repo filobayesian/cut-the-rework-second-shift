@@ -55,6 +55,7 @@ class Company:
 
     path: Path
     arm: str = "full"
+    proposals: list | None = None
 
     def __post_init__(self):
         if self.arm not in ARMS:
@@ -74,7 +75,11 @@ class Company:
         self.agents = index(rows(self.path / "agents.jsonl"), "aid")
         self.agent_logs = rows(self.path / "agent_logs.jsonl")
         self.items = rows(self.path / "context_items.jsonl")
-        self.drafts = rows(self.path / "planted/drafts.jsonl")
+        self.drafts = (
+            self.proposals
+            if self.proposals is not None
+            else rows(self.path / "planted/drafts.jsonl")
+        )
         self.given = {
             j: rows(self.path / "given" / f"job{j}.jsonl") for j in self.meta["given"] if j <= 6
         }

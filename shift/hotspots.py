@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
+
+from .workload import workload
 
 
 def dot(x, y):
@@ -44,6 +47,46 @@ def consensus(options):
     return [v / total for v in w]
 
 
+def inclusion(value, cutoff, step, weights, params):
+    """Fraction of feasible score combinations above the short-list boundary.
+
+    The logs truncate two independent counts. For each compatible error
+    percentage, count amendment values above the boundary arithmetically.
+    For a note without logs, marginalise over the learned volume levels too.
+    """
+    volumes = params["volumes"]
+    if not volumes:
+        return float(value >= cutoff)
+    lo, hi = params["errors"]
+    e = weights[1] / (hi - lo)
+    a = weights[6] / 40
+    ne, na = step.hi - step.lo + 1, step.ahi - step.alo + 1
+    nv = 1 if step.records else len(volumes)
+    width = ((ne - 1) * e + (na - 1) * a + (weights[0] if nv > 1 else 0)) / 2
+    if value - width > cutoff + 1e-10:
+        return 1.0
+    if value + width < cutoff - 1e-10:
+        return 0.0
+    if not width:
+        return 0.5 if abs(value - cutoff) < 1e-10 else float(value > cutoff)
+    total = 0.0
+    for v in range(nv):
+        start = value - width + v * weights[0] / max(1, nv - 1)
+        for i in range(ne):
+            gap = cutoff - start - i * e
+            if not a:
+                total += na * (0.5 if abs(gap) < 1e-10 else float(gap < 0))
+                continue
+            boundary = gap / a
+            if boundary < -1e-8:
+                total += na
+            elif boundary <= na - 1 + 1e-8:
+                total += na - 1 - math.floor(boundary + 1e-8)
+                if abs(boundary - round(boundary)) < 1e-8:
+                    total += 0.5
+    return total / (nv * ne * na)
+
+
 class Hotspots:
     def __init__(self, scan):
         self.scan, co = scan, scan.co
@@ -60,6 +103,7 @@ class Hotspots:
         }
         v = rank_grid(scan.params["volumes"] or [x.volume for x in scan.steps.values()])
         waits = rank_grid(x.wait for x in scan.steps.values())
+        self.wait_counts = Counter(waits[x.wait] for x in scan.steps.values() if x.records)
         complaints = rank_grid(x.complaints for x in scan.steps.values())
         signal = rank_grid(x.signal for x in scan.steps.values())
         lo, hi = scan.params["errors"]
@@ -110,8 +154,8 @@ class Hotspots:
                 live.append(k)
         if live and not self.given and any(len(self.distribution[k]) > 1 for k in live):
             # Each step gets the same mass, including ones whose sponsor
-            # is already known. Membership probability decides the short
-            # list. Retain the original score distribution on the new order.
+            # is already known. The candidate cut lies in this pooled
+            # distribution. Preserve the score distribution after sorting.
             size = max(1, len(live) // 10)
             count = len(self.profiles)
             samples = sorted(
@@ -124,28 +168,24 @@ class Hotspots:
 
             def support(k):
                 values = self.distribution[k]
-                return sum(z >= cutoff for z in values) / len(values), scores[k]
+                x = self.scan.steps[k]
+                if not self.scan.params["volumes"]:
+                    probability = sum(z >= cutoff for z in values) / len(values)
+                    return probability, scores[k]
+                profiles = (
+                    [self.weights[x.proc_dept]] if len(values) == 1 else self.profiles.values()
+                )
+                probability = sum(
+                    inclusion(z, cutoff, x, w, self.scan.params) for z, w in zip(values, profiles)
+                ) / len(values)
+                # Balance rank quality and short-list membership. A split
+                # sponsor vote should not flatten a large score difference.
+                return round(scores[k] + 0.5 * probability, 10), scores[k]
 
             selected = set(sorted(live, key=support, reverse=True)[:size])
             order = sorted(live, key=lambda k: (k in selected, scores[k]))
             scores.update(zip(order, sorted(scores[k] for k in live)))
         return {k: round(v, 5) for k, v in scores.items()}
-
-    def hotter(self, pair):
-        """Compare two steps, sharing a sponsor draw within a department."""
-        from itertools import product
-
-        a, b = pair
-        x, y = self.scan.mapping.get(a), self.scan.mapping.get(b)
-        if not (x and y):
-            return a if x else b
-        left, right = self.distribution[x.key], self.distribution[y.key]
-        shared = x.proc_dept == y.proc_dept and len(left) == len(right)
-        comparisons = zip(left, right) if shared else product(left, right)
-        margin = sum((u > v) - (u < v) for u, v in comparisons)
-        if margin:
-            return a if margin > 0 else b
-        return a if self.scores[x.key] >= self.scores[y.key] else b
 
     def estimate(self):
         co = self.scan.co
@@ -208,30 +248,40 @@ class Hotspots:
                 - w[1] * self.base[key][1]
                 - w[6] * self.base[key][6]
             )
+            # No log means the approval-weight contribution to priority
+            # is unavailable too. Use observed ranks for this company,
+            # without inventing a formal sign-off or a wait deadline.
+            waits = {0: 1} if x.records else (self.wait_counts or {0: 1})
             feasible = []
             for v in x.volume_choices:
                 target = y - constant - w[0] * ranked[v]
                 for err in range(x.lo, x.hi + 1):
-                    diff = target - w[1] * (err - lo) / (hi - lo)
-                    amend = round(40 * diff / w[6])
-                    if x.alo <= amend <= x.ahi and abs(w[6] * amend / 40 - diff) <= 5.01e-6:
-                        feasible.append((v, err, amend))
+                    residual = target - w[1] * (err - lo) / (hi - lo)
+                    for wait, freq in waits.items():
+                        diff = residual - w[5] * wait
+                        amend = round(40 * diff / w[6])
+                        if x.alo <= amend <= x.ahi and abs(w[6] * amend / 40 - diff) <= 5.01e-6:
+                            feasible.append((v, err, amend, freq))
             if feasible:
-                vol, err, amend = zip(*feasible)
-                x.volume_choices = tuple(sorted(set(vol)))
-                x.volume = statistics.mean(vol)
-                x.lo, x.hi = min(err), max(err)
-                x.error = statistics.mean(err) / 100
-                x.amend = statistics.mean(amend) / 100
+                counts = Counter()
+                rework = amends = 0
+                for vol, err, edit, n in feasible:
+                    counts[vol] += n
+                    rework += err * n
+                    amends += edit * n
+                weight = sum(counts.values())
+                x.volume_choices = tuple(sorted(counts))
+                if not x.records:
+                    x.volume_counts = counts
+                    x.volume = sum(v * n for v, n in counts.items()) / weight
+                x.lo = min(r[1] for r in feasible)
+                x.hi = max(r[1] for r in feasible)
+                x.error = rework / weight / 100
+                x.amend = amends / weight / 100
         self.scan.median = self.scan.threshold()
 
     def reconcile(self, jobs):
-        """Use a given process forecast to constrain missing workload.
-
-        Only reconcile when a single paper step has unobserved handling
-        time. Averaging the compatible *hours* avoids multiplying two
-        dependent posterior means.
-        """
+        """Reconcile missing volumes and durations with signed workload shares."""
         forecast = self.scan.co.given_meta.get("automatable", {})
         if not forecast or not self.scan.params["volumes"]:
             return
@@ -242,31 +292,31 @@ class Hotspots:
         for pid, proc in self.scan.procs.items():
             unlogged = [x for x in proc if not x.records]
             target = forecast.get(pid)
-            if len(unlogged) != 1 or not target:
+            if not unlogged or not target:
                 continue
-            x = unlogged[0]
             total = sum(y.volume * y.minutes for y in proc if y.records)
             auto = sum(
                 y.volume * y.minutes
                 for y in proc
                 if y.records and jobs[3][y.key]["keep"] and jobs[3][y.key]["mode"] == "automate"
             )
-            possible = [
-                (v, v * m)
-                for v in x.volume_choices
-                for m in range(lo, hi + 1)
-                if round(auto / (total + v * m), 4) == target
-            ]
-            if possible:
-                volumes, hours = zip(*possible)
-                x.volume_choices = tuple(sorted(set(volumes)))
-                x.volume = statistics.mean(volumes)
-                x.minutes = statistics.mean(hours) / x.volume
+            workload(unlogged, target, total, auto, lo, hi)
 
     def meta(self, jobs):
         share = {}
         for pid, proc in self.scan.procs.items():
-            hours = [x.minutes * x.volume for x in proc]
+            # For absolute error in shares, impute a typical workload.
+            # Multiplying two marginal means overstates the median when
+            # the volume distribution has a long right tail.
+            typical = self.scan.params.get("median_workload")
+            hours = [
+                (
+                    x.minutes * x.volume
+                    if x.records or not typical or self.scan.co.given_meta
+                    else typical
+                )
+                for x in proc
+            ]
             auto = sum(
                 cost
                 for x, cost in zip(proc, hours)

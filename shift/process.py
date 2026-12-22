@@ -182,10 +182,20 @@ class Processes:
                 f["high_volume"] = max(x.volume_choices) >= 800
         if predict(self.model["deadline"], f):
             triggers.append("deadline_risk")
-        high_error = (x.lo + x.hi) > 2 * self.scan.median + 1
+        # Error rates are only known up to the granularity of the log
+        # counts. If half of the admissible values exceed the company
+        # median, require the higher level rather than under-qualify.
+        high_error = x.lo + x.hi >= 2 * self.scan.median + 1
         level = 2 + x.judge + x.regulated + high_error
-        if not x.records and x.lo != x.hi:
-            level = 3 + x.regulated
+        if not x.records:
+            # Evidence and level must describe the same task. Where a
+            # control already requires certification it tells us nothing
+            # about judgement. Use the observed error interval alone there.
+            # Otherwise a conservative judgement call needs the extra level.
+            if x.regulated or x.control:
+                level = 2 + x.regulated + (x.hi > self.scan.median)
+            else:
+                level = 3 + (x.lo + x.hi > 2 * self.scan.median + 1)
         return dict(
             performer=performer,
             reviewer=reviewer,
@@ -311,20 +321,27 @@ class Processes:
             if len(choices) == 1:
                 pref[flag] = choices.pop()
 
-    def decode(self, hotspots=None):
+    def decode(self, hotspots=None, required=None):
         jobs = {3: {}, 4: {}, 5: {}}
         for key, x in self.scan.steps.items():
             r = self.given[3].get(key) or self.classify(x, self.pref)
             jobs[3][key] = {k: r[k] for k in ("keep", "mode")}
         if hotspots:
             hotspots.reconcile(jobs)
+        # Classifications support the pilot check in every review. Later
+        # jobs need contracts and allocations only for active processes.
+        if required is not None and not required.intersection({4, 5, 8}):
+            return jobs
+        need_agents = required is None or bool(required.intersection({5, 8}))
         for key, x in self.scan.steps.items():
+            if required is not None and x.kind != "live" and key not in self.given[4]:
+                continue
             r = jobs[3][key]
             if not r["keep"]:
                 continue
             contract = self.given[4].get(key) or self.contract(x, r["mode"], self.pref)
             jobs[4][key] = {k: v for k, v in contract.items() if k != "src"}
-            if r["mode"] != "humanize":
+            if need_agents and r["mode"] != "humanize":
                 agent = self.given[5].get(key) or self.assign(x, contract)
                 jobs[5][key] = {k: v for k, v in agent.items() if k != "src"}
         return jobs

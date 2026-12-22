@@ -13,7 +13,8 @@ import tempfile
 from pathlib import Path
 
 from run import predict
-from shift.data import ARMS, Company, dump, load
+from review_checks import aggregate, evaluate
+from shift.data import ARMS, Company, dump, load, rows
 from shift.staff import Personnel, Staff, approval_key
 from shift.scan import Scan
 from shift.hotspots import Hotspots
@@ -126,26 +127,53 @@ def standalone_case(p, root, model, job):
     co = root / "proxy" / str(job) / p.name
     out = root / "answers" / str(job) / p.name
     make_standalone(p, co, job)
-    Prediction(co, model).write(out)
+    pred = Prediction(co, model)
+    pred.write(out)
     problems = validate.check(str(co), str(out))
     if problems:
         raise ValueError(problems)
     ref = str(p / "truth")
     graded = score.score_company(str(co), str(out), ref)
     signed = score_b.strict_company(str(co), str(out), ref)
-    return dict(
+    record = dict(
         company=p.name,
         graded=graded["scores"][str(job)],
         strict=signed[str(job)],
         planted=graded["scores"]["planted"],
     )
+    if job == 7:
+        # The answer directory is outside the predictor's temporary company.
+        # Check whether exact constraints discarded the true unobserved values.
+        from collections import Counter
+
+        mp = load(p / "truth/map.json")
+        totals = Counter()
+        for x in pred.scan.steps.values():
+            if x.kind != "live" or x.records:
+                continue
+            t = mp["cid"][mp["src"][x.src]]
+            totals["unlogged_steps"] += 1
+            totals["true_volume_retained"] += t["volume"] in x.volume_choices
+            totals["one_volume_left"] += len(x.volume_choices) == 1
+            totals["true_error_retained"] += x.lo <= round(100 * t["err"]) <= x.hi
+            totals["one_error_left"] += x.lo == x.hi
+        record["paper_steps"] = dict(totals)
+    return record
 
 
 def standalone_summary(records):
-    return {
+    result = {
         k: round(statistics.mean(row[k] for row in records), 2)
         for k in ("graded", "strict", "planted")
     }
+    if "paper_steps" in records[0]:
+        from collections import Counter
+
+        checks = Counter()
+        for row in records:
+            checks.update(row["paper_steps"])
+        result["paper_steps"] = dict(checks)
+    return result
 
 
 def standalone(source, root, model):
@@ -164,14 +192,20 @@ def cross_validate(kit, root):
     """Refit *all* parameters on the other 13 companies for each prediction."""
     data = kit / "data/train"
     paths = sorted(p for p in data.iterdir() if p.is_dir())
-    reset_checks = []
+    standalones = {j: [] for j in range(2, 9)}
+    reviews = []
     for test in paths:
         params = train(kit, [p for p in paths if p != test])
-        Prediction(test, params).write(root / test.name)
-        reset_checks.append(standalone_case(test, root.parent / "holdout-alone", params, 3))
+        pred = Prediction(test, params)
+        pred.write(root / test.name)
+        reviews.append(evaluate(test, params, pred.drafts))
+        for job, checks in standalones.items():
+            checks.append(standalone_case(test, root.parent / "holdout-alone", params, job))
         print("Holdout", test.name, flush=True)
     result = summary(data, root, True)
-    result["standalone_job3"] = dict(standalone_summary(reset_checks), companies=reset_checks)
+    for job, checks in standalones.items():
+        result[f"standalone_job{job}"] = dict(standalone_summary(checks), companies=checks)
+    result["review"] = aggregate(reviews)
     return result
 
 
@@ -236,7 +270,11 @@ def practice(kit, root, model):
     results["ahead_on_both_vs_kit"] = [
         j for j in full["graded"] if all(full[k][j] > base[k][j] for k in ("graded", "strict"))
     ]
-    results["observability"] = observability(sorted(x for x in data.iterdir() if x.is_dir()), model)
+    paths = sorted(x for x in data.iterdir() if x.is_dir())
+    results["observability"] = observability(paths, model)
+    results["review"] = aggregate(
+        evaluate(p, model, rows(root / "full" / p.name / "planted.jsonl")) for p in paths
+    )
     return results
 
 

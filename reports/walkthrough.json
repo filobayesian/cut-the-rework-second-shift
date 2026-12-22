@@ -1,0 +1,356 @@
+{
+  "company": "Kestrelgate Authority",
+  "id": "D01",
+  "staffing": {
+    "request": "RQ28",
+    "department": "Technology",
+    "work": {
+      "family": "approval",
+      "level": 3,
+      "hours": 6,
+      "n": 3,
+      "weeks": 4,
+      "clearance_min": 1,
+      "evidence": "observed"
+    },
+    "eligible": [
+      16,
+      15
+    ],
+    "withdrawn": "P0443",
+    "staff": {
+      "P0057": {
+        "name": "Bianca Tanaka",
+        "entity": "E3",
+        "goal": "calculation",
+        "level": 4
+      },
+      "P0187": {
+        "name": "Tavita Rahimi",
+        "entity": "E5",
+        "goal": "scheduling",
+        "level": 5
+      },
+      "P0237": {
+        "name": "Noor Ekwueme",
+        "entity": "E2",
+        "goal": "approval",
+        "level": 5
+      },
+      "P0443": {
+        "name": "Luca Whitlock",
+        "entity": "E1",
+        "goal": "approval",
+        "level": 5
+      },
+      "P0488": {
+        "name": "Noor Marlowe",
+        "entity": "E5",
+        "goal": "approval",
+        "level": 4
+      }
+    },
+    "history": {
+      "RQ07": {
+        "task": "calculation",
+        "matches": [
+          "wfm",
+          "tech",
+          "pm",
+          "hr"
+        ],
+        "consultation": false,
+        "escalated": true,
+        "size": 1
+      },
+      "RQ02": {
+        "task": "reconciliation",
+        "matches": [
+          "hr"
+        ],
+        "consultation": true,
+        "escalated": false,
+        "size": 3
+      },
+      "RQ08": {
+        "task": "intake",
+        "matches": [
+          "hr"
+        ],
+        "consultation": true,
+        "escalated": false,
+        "size": 2
+      }
+    },
+    "scenarios": {
+      "none": {
+        "profiles": [
+          "wfm",
+          "tech",
+          "pm",
+          "hr"
+        ],
+        "retained": [
+          "P0488"
+        ],
+        "off": [
+          "P0443",
+          "P0237"
+        ],
+        "joining": [
+          "P0057",
+          "P0187"
+        ],
+        "consult": [
+          false,
+          false
+        ],
+        "training": [
+          2,
+          1
+        ],
+        "matches": false
+      },
+      "RQ07": {
+        "profiles": [
+          "wfm",
+          "tech",
+          "pm",
+          "hr"
+        ],
+        "retained": [
+          "P0488"
+        ],
+        "off": [
+          "P0443",
+          "P0237"
+        ],
+        "joining": [
+          "P0057",
+          "P0187"
+        ],
+        "consult": [
+          false,
+          false
+        ],
+        "training": [
+          2,
+          1
+        ],
+        "matches": false
+      },
+      "RQ02": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      },
+      "RQ08": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      },
+      "RQ07+RQ02": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      },
+      "RQ07+RQ08": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      },
+      "RQ02+RQ08": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      },
+      "RQ07+RQ02+RQ08": {
+        "profiles": [
+          "hr"
+        ],
+        "retained": [
+          "P0237",
+          "P0488"
+        ],
+        "off": [
+          "P0443"
+        ],
+        "joining": [
+          "P0187"
+        ],
+        "consult": [
+          true,
+          true
+        ],
+        "training": [
+          2,
+          2
+        ],
+        "matches": true
+      }
+    }
+  },
+  "comparison": {
+    "draft": "DR041",
+    "options": [
+      {
+        "source": "PR08-E1-02",
+        "department": "Finance",
+        "scores": [
+          0.2276868
+        ]
+      },
+      {
+        "source": "PR19-E1-06",
+        "department": "Technology",
+        "scores": [
+          0.3104741,
+          0.2963362,
+          0.1346121,
+          0.1725431
+        ]
+      }
+    ],
+    "names": [
+      "cost",
+      "risk",
+      "people",
+      "client"
+    ],
+    "winner": "PR08-E1-02",
+    "verdicts": [
+      "approve",
+      "send_back"
+    ],
+    "net_votes": 0,
+    "median_margin": -0.0067529,
+    "stable": true,
+    "band": 0.01529,
+    "known_sponsor_decided": true
+  },
+  "privacy": {
+    "source": "PR16-E1-05",
+    "before": "A08",
+    "after": "A03",
+    "item": "CX003",
+    "scores": {
+      "control": {
+        "graded": 100.0,
+        "strict": 100.0
+      },
+      "private_at_setup": {
+        "graded": 99.94,
+        "strict": 99.72145
+      },
+      "private_in_month_five": {
+        "graded": 100.0,
+        "strict": 100.0
+      }
+    }
+  },
+  "review": {
+    "drafts": 680,
+    "required_returns": 332,
+    "correct_verdict": 678,
+    "false_return": 2,
+    "missed_return": 0,
+    "fully_correct": 678,
+    "correct_returns": 332
+  },
+  "score": 87.56
+}

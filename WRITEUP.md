@@ -2,30 +2,32 @@
 
 **Filippo Gombac · Cut the Rework 2 · Round A**
 
-Second Shift scored **87.46/90** on the four practice companies. The kit baseline scored 46.98. Both scorers favour Second Shift on all eight jobs and on review. The hidden results and ten cost points are still open.
+Luca loses his clearance. The model knows who is eligible to replace him. What it doesn’t know is whether to move another qualified teammate too.
 
-## From staffing a desk to changing a company
+## One decision worth remembering
 
-In First Shift, a staffing decision ended with the team. In Round A, an unfilled position can delay a whole department and change a twelve-month forecast. I built one small model that carries the same evidence from the first checklist through six months of changes.
+At Kestrelgate, four staffing policies agree on an old calculation request. Replaying that approval teaches the model nothing about which policy Technology follows. An old reconciliation request is different. Only the policy that favours development reproduces the chosen team and the instruction to consult across entities.
 
-Each checklist pairs an action with an instruction. Each log pairs an activity with a process and entity. Repeated matches connect unfamiliar words to the kit vocabulary. If two checklist lines look identical, the recorded performer helps identify the live one.
+That distinction matters a month later. Without approval history the model moves two people. With the reconciliation decision, **Tavita replaces Luca and both Noors stay**. The model also calls for consultation. The whole update matches the practice answer. [Try all eight combinations of the three past approvals](reports/walkthrough.html) in the offline replay.
 
-I fitted seven decision trees and a staffing ranker on 14 training companies. At each new company, I replay past decisions under competing policies. When written policy and everyday practice name different reviewers, the approved contract reveals which source the approver trusts.
+## How I built it
 
-On standalone Job 3, the sponsor’s approved automation shares broke ties between plausible policies. Both scorers gave 100% on the four practice companies and the 14 held-out training companies.
+I trained one structured model on 14 synthetic companies. Repeated links between checklists, instructions and logs help it read unfamiliar words. Seven decision trees and a staffing ranker turn the evidence into choices. At a new company I compare plausible policies on cases where they would have made different decisions.
 
-The planner compares feasible schedules by delivered value. New records update the affected teams, contracts and agent assignments. A failed agent triggers a check of prior exposure. When a merger would leave someone approving their own work, I use an independent reviewer, including in the [two D03 cases](BREAK_IT.md) where the key accepts self-review.
+The same evidence travels between jobs. On a paper step, the log can be missing altogether. A signed priority score narrows the possible volumes. An approved automation share constrains the total minutes. In the standalone practice test, those constraints retained the real volume for **68 of 68** live paper steps, but identified just **25** uniquely. The planner uses the remaining possibilities to estimate workload.
 
-## What the approvals bought
+## What changed the score
 
-| Practice inputs | Points / 90 |
+| Four practice companies | Points / 90 |
 | --- | ---: |
-| Before fitting, full inputs | 74.64 |
-| Fitted, no context | 73.34 |
-| Fitted, human context | 78.36 |
-| Fitted, human context and 12 corrections | 78.91 |
-| Fitted, full history | **87.46** |
+| Kit baseline | 46.98 |
+| Fitted model without context | 73.36 |
+| With employee context | 78.50 |
+| With employee context and 12 corrections | 79.04 |
+| With full history | **87.56** |
 
-The most useful history shows a choice where plausible approvers disagree. On 88 of 120 live requests, every remaining profile chose the same team. **All 88 were right.** On the other 32, the model got 16 right. No performer failed a gate. A separate diagnostic supplying the true approver profile resolved all 120.
+Full history adds several sources together. Even then, the policies disagreed about 32 of 120 live teams. I got 16 of those right and **all 88** where they agreed. No selected performer failed a gate.
 
-The practice simulator matched the approved setup at **7.9 returns per 100 runs, 100% compliance and 553.8 tokens per run**. All required stops were caught, with no extras. The model itself runs on CPU with zero language-model tokens. [Reproduction and limitations](README.md)
+Second Look independently checked the drafts, matching **678 of 680** decisions and every required correction. Both false returns were priority comparisons. The operating simulator reported 100% compliance and 7.9 returns per 100 runs. After a merger, I kept a deputy as reviewer even where [the reference allowed self-review](BREAK_IT.md).
+
+The model runs offline on CPU and uses zero language-model tokens. The organisers determine the hidden scores and ten cost points. [Reproduce the results](README.md)

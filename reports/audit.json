@@ -4,7 +4,7 @@
   "files": 3660,
   "replayed": 180,
   "repeats_equal_full": true,
-  "submission_sha256": "9e00f95100d0f885615b603ff95d538405b8b7fa776e7cd9f88ff30a0972a0cb",
+  "submission_sha256": "ba27906793c691d36ea9b578a8fc914a93af7a26522005b967012a323d539201",
   "by_arm": {
     "full": {
       "files": 244,
@@ -17,7 +17,9 @@
       "monthly_changes": 435,
       "stops": 105,
       "fresh_replays": 18,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "independent_drafts": 3050,
+      "alternative_drafts": 1008,
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "off": {
       "files": 244,
@@ -30,7 +32,7 @@
       "monthly_changes": 453,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "410a99962fae5f56ebb099cdbe1e6a65bc71d6152deb9ffc15417cc6c17d2734"
+      "sha256": "2f124db2195077c44e684ea080ef122397425b866b5631ba8e840ca92a551e61"
     },
     "on": {
       "files": 244,
@@ -43,7 +45,7 @@
       "monthly_changes": 451,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "f10d928d9107805529d8bea8a8a5e009e5aef66051fea1a2caf8b955883f523a"
+      "sha256": "938511522ee48e07a280d1deec5bc0c42b11b1d780438caed5821fe512236903"
     },
     "card_off": {
       "files": 244,
@@ -56,7 +58,7 @@
       "monthly_changes": 435,
       "stops": 105,
       "fresh_replays": 18,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "untrained": {
       "files": 244,
@@ -69,7 +71,7 @@
       "monthly_changes": 489,
       "stops": 107,
       "fresh_replays": 18,
-      "sha256": "49174f4352caab71e65520b31da13959a57865ed92e9244c3a4d7ae6da2da48d"
+      "sha256": "10b6c04aa96b368b3a52fa55870b7b2cecf394f729fd11e4477c107d01f5a8c2"
     },
     "curve/n0": {
       "files": 244,
@@ -82,7 +84,7 @@
       "monthly_changes": 451,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "f10d928d9107805529d8bea8a8a5e009e5aef66051fea1a2caf8b955883f523a"
+      "sha256": "938511522ee48e07a280d1deec5bc0c42b11b1d780438caed5821fe512236903"
     },
     "curve/n1": {
       "files": 244,
@@ -95,7 +97,7 @@
       "monthly_changes": 451,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "b9da98d4c1def1cf87bf160ec8147574dba8fea22da72e269432c6a1533de5c4"
+      "sha256": "012706f0add66acd33e1a3d0bfa64ce0f2d5053567bc1a2447c5664690a57372"
     },
     "curve/n3": {
       "files": 244,
@@ -108,7 +110,7 @@
       "monthly_changes": 451,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "b9da98d4c1def1cf87bf160ec8147574dba8fea22da72e269432c6a1533de5c4"
+      "sha256": "012706f0add66acd33e1a3d0bfa64ce0f2d5053567bc1a2447c5664690a57372"
     },
     "curve/n6": {
       "files": 244,
@@ -121,7 +123,7 @@
       "monthly_changes": 451,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "8f0b0767fb52b58ae875c644c6f8d44bde88201781d40d4be294e1d7ae497078"
+      "sha256": "98de5d59cfef18606bc4b9db5050c2bfe5564a555ec4454c5c0e02e040ac184a"
     },
     "curve/n12": {
       "files": 244,
@@ -134,7 +136,7 @@
       "monthly_changes": 452,
       "stops": 99,
       "fresh_replays": 18,
-      "sha256": "68a079558186c145177bfecd88be60cb855237095fe0e5a99eb20578638cef2f"
+      "sha256": "ddf23e9f2b44f14e2453d0b5e13868ca9cae1a4df8f8c37e58eff83657463e59"
     },
     "runs/1": {
       "files": 244,
@@ -146,7 +148,7 @@
       "plans": 6,
       "monthly_changes": 435,
       "stops": 105,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "runs/2": {
       "files": 244,
@@ -158,7 +160,7 @@
       "plans": 6,
       "monthly_changes": 435,
       "stops": 105,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "runs/3": {
       "files": 244,
@@ -170,7 +172,7 @@
       "plans": 6,
       "monthly_changes": 435,
       "stops": 105,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "runs/4": {
       "files": 244,
@@ -182,7 +184,7 @@
       "plans": 6,
       "monthly_changes": 435,
       "stops": 105,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     },
     "runs/5": {
       "files": 244,
@@ -194,7 +196,7 @@
       "plans": 6,
       "monthly_changes": 435,
       "stops": 105,
-      "sha256": "3cb5fe3c4cc568effef47ae21f8a5625039836c1ce8a7387b0863691d3e5b5be"
+      "sha256": "ea3f1bb5557b5254db733c377c6bb0f94a87ee5013632b2cbae15fdfa9d07b69"
     }
   },
   "official_stability": {

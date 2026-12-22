@@ -14,6 +14,7 @@ from pathlib import Path
 from export import FOLDERS, ROOT, RUNS
 from shift.data import Company, dump, index, load, rows
 from shift.events import event_type
+from review_checks import verify as verify_reviewer
 from shift.predict import Prediction
 from shift.staff import Personnel
 
@@ -328,6 +329,10 @@ def audit(kit, root, model, replay):
                 if replay and folder not in RUNS:
                     replay_company(path, arm, params, dest)
                     totals["fresh_replays"] += 1
+                    if folder == "full":
+                        reviewed = verify_reviewer(path, params, rows(dest / "planted.jsonl"))
+                        totals["independent_drafts"] += reviewed["drafts"]
+                        totals["alternative_drafts"] += reviewed["alternative_drafts"]
             except Exception as exc:
                 raise ValueError(f"{folder}/{path.name}  {exc}") from exc
         by_arm[folder] = dict(totals, sha256=fingerprint(directory))
