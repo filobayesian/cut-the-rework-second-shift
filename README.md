@@ -16,6 +16,8 @@ When a clearance is withdrawn, a single past staffing decision can save a second
 
 On GitHub, choose **Download raw file** on either page and open the HTML file in a browser. In a clone, open the files directly from `reports/`. Both work offline with no server. The examples come from synthetic public practice company D01. The [replay generator](walkthrough.py) verifies the scenarios against fresh predictions before comparing them to the practice key.
 
+**[Which approvals are worth reading?](study/)** Four selected approvals per company reproduced every practice team from the run with eight. Both got 104 of 120 right. A random four averaged 100.36. Only three decisions changed, all about consultation. This optional study leaves the [submitted model, predictions and one-page write-up](https://github.com/filobayesian/cut-the-rework-second-shift/tree/d4d335fdcd0b89d204b722ab2120583f4720b25b) unchanged.
+
 ## Reproduce the entry
 
 Use Python 3.10 or later. The recorded run used CPython 3.11.9 on macOS arm64. Everything, including fitting, uses the Python standard library. The entry needs no model download, API key, GPU, external service or package installation.

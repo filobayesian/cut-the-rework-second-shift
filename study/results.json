@@ -1,0 +1,453 @@
+{
+  "train": {
+    "replay": {
+      "departments": 65,
+      "simulated_worlds": 260,
+      "fallbacks": 0,
+      "history_only_matches": 14,
+      "available": 112,
+      "fixed_cover": 53,
+      "live": 420,
+      "companies": 14,
+      "staffing_rows": 52,
+      "duplicates_omitted": 69,
+      "files": 546,
+      "identical_files": 546,
+      "identical_policy_sets": 14
+    },
+    "budget": [
+      {
+        "rows_per_company": 0,
+        "chosen": {
+          "teams": 348,
+          "plans": 316
+        },
+        "first": {
+          "teams": 348,
+          "plans": 316
+        },
+        "random": {
+          "teams": 348,
+          "plans": 316
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 17,
+          "reviewer": 19,
+          "escalate": 1,
+          "consult": 26,
+          "upskill": 15
+        }
+      },
+      {
+        "rows_per_company": 1,
+        "chosen": {
+          "teams": 355,
+          "plans": 326
+        },
+        "first": {
+          "teams": 351,
+          "plans": 322
+        },
+        "random": {
+          "teams": 351.75,
+          "plans": 322.25
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 13,
+          "reviewer": 14,
+          "escalate": 1,
+          "consult": 22,
+          "upskill": 11
+        }
+      },
+      {
+        "rows_per_company": 2,
+        "chosen": {
+          "teams": 363,
+          "plans": 339
+        },
+        "first": {
+          "teams": 356,
+          "plans": 328
+        },
+        "random": {
+          "teams": 355.39286,
+          "plans": 328.35714
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 9,
+          "reviewer": 8,
+          "escalate": 1,
+          "consult": 14,
+          "upskill": 8
+        }
+      },
+      {
+        "rows_per_company": 3,
+        "chosen": {
+          "teams": 372,
+          "plans": 354
+        },
+        "first": {
+          "teams": 358,
+          "plans": 334
+        },
+        "random": {
+          "teams": 358.94643,
+          "plans": 334.33929
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 1,
+          "reviewer": 3,
+          "escalate": 0,
+          "consult": 5,
+          "upskill": 1
+        }
+      },
+      {
+        "rows_per_company": 4,
+        "chosen": {
+          "teams": 374,
+          "plans": 358
+        },
+        "first": {
+          "teams": 359,
+          "plans": 335
+        },
+        "random": {
+          "teams": 362.42857,
+          "plans": 340.21429
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 1,
+          "reviewer": 1,
+          "escalate": 0,
+          "consult": 3,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 5,
+        "chosen": {
+          "teams": 374,
+          "plans": 358
+        },
+        "first": {
+          "teams": 364,
+          "plans": 345
+        },
+        "random": {
+          "teams": 365.85714,
+          "plans": 346.0
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 1,
+          "reviewer": 1,
+          "escalate": 0,
+          "consult": 3,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 6,
+        "chosen": {
+          "teams": 376,
+          "plans": 363
+        },
+        "first": {
+          "teams": 369,
+          "plans": 354
+        },
+        "random": {
+          "teams": 369.25,
+          "plans": 351.71429
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 7,
+        "chosen": {
+          "teams": 376,
+          "plans": 363
+        },
+        "first": {
+          "teams": 371,
+          "plans": 357
+        },
+        "random": {
+          "teams": 372.625,
+          "plans": 357.375
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 8,
+        "chosen": {
+          "teams": 376,
+          "plans": 363
+        },
+        "first": {
+          "teams": 376,
+          "plans": 363
+        },
+        "random": {
+          "teams": 376,
+          "plans": 363
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      }
+    ]
+  },
+  "dev": {
+    "replay": {
+      "departments": 18,
+      "simulated_worlds": 72,
+      "fallbacks": 0,
+      "history_only_matches": 4,
+      "available": 32,
+      "fixed_cover": 17,
+      "live": 120,
+      "companies": 4,
+      "staffing_rows": 17,
+      "duplicates_omitted": 11,
+      "files": 156,
+      "identical_files": 156,
+      "identical_policy_sets": 4
+    },
+    "budget": [
+      {
+        "rows_per_company": 0,
+        "chosen": {
+          "teams": 95,
+          "plans": 75
+        },
+        "first": {
+          "teams": 95,
+          "plans": 75
+        },
+        "random": {
+          "teams": 95,
+          "plans": 75
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 8,
+          "reviewer": 5,
+          "escalate": 1,
+          "consult": 19,
+          "upskill": 7
+        }
+      },
+      {
+        "rows_per_company": 1,
+        "chosen": {
+          "teams": 97,
+          "plans": 77
+        },
+        "first": {
+          "teams": 95,
+          "plans": 78
+        },
+        "random": {
+          "teams": 96.5,
+          "plans": 79.375
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 6,
+          "reviewer": 3,
+          "escalate": 2,
+          "consult": 19,
+          "upskill": 6
+        }
+      },
+      {
+        "rows_per_company": 2,
+        "chosen": {
+          "teams": 101,
+          "plans": 84
+        },
+        "first": {
+          "teams": 97,
+          "plans": 85
+        },
+        "random": {
+          "teams": 97.89286,
+          "plans": 83.21429
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 2,
+          "reviewer": 2,
+          "escalate": 2,
+          "consult": 12,
+          "upskill": 2
+        }
+      },
+      {
+        "rows_per_company": 3,
+        "chosen": {
+          "teams": 103,
+          "plans": 94
+        },
+        "first": {
+          "teams": 100,
+          "plans": 89
+        },
+        "random": {
+          "teams": 99.17857,
+          "plans": 86.57143
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 1,
+          "reviewer": 0,
+          "escalate": 1,
+          "consult": 3,
+          "upskill": 1
+        }
+      },
+      {
+        "rows_per_company": 4,
+        "chosen": {
+          "teams": 104,
+          "plans": 95
+        },
+        "first": {
+          "teams": 101,
+          "plans": 95
+        },
+        "random": {
+          "teams": 100.35714,
+          "plans": 89.5
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 3,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 5,
+        "chosen": {
+          "teams": 104,
+          "plans": 98
+        },
+        "first": {
+          "teams": 100,
+          "plans": 94
+        },
+        "random": {
+          "teams": 101.42857,
+          "plans": 92.05357
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 6,
+        "chosen": {
+          "teams": 104,
+          "plans": 98
+        },
+        "first": {
+          "teams": 104,
+          "plans": 98
+        },
+        "random": {
+          "teams": 102.39286,
+          "plans": 94.28571
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 7,
+        "chosen": {
+          "teams": 104,
+          "plans": 98
+        },
+        "first": {
+          "teams": 104,
+          "plans": 98
+        },
+        "random": {
+          "teams": 103.25,
+          "plans": 96.25
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      },
+      {
+        "rows_per_company": 8,
+        "chosen": {
+          "teams": 104,
+          "plans": 98
+        },
+        "first": {
+          "teams": 104,
+          "plans": 98
+        },
+        "random": {
+          "teams": 104,
+          "plans": 98
+        },
+        "chosen_vs_all_fields_changed": {
+          "performers": 0,
+          "reviewer": 0,
+          "escalate": 0,
+          "consult": 0,
+          "upskill": 0
+        }
+      }
+    ]
+  },
+  "round_a": {
+    "replay": {
+      "departments": 85,
+      "simulated_worlds": 340,
+      "fallbacks": 0,
+      "history_only_matches": 18,
+      "available": 144,
+      "fixed_cover": 69,
+      "live": 540,
+      "companies": 18,
+      "staffing_rows": 65,
+      "duplicates_omitted": 68,
+      "files": 244,
+      "identical_files": 244,
+      "identical_policy_sets": 18
+    }
+  }
+}
