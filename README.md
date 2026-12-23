@@ -4,9 +4,22 @@
 
 One open model covers all eight jobs and draft review. It scored **87.76/90** on four practice companies with the corrected kit. The public baseline scored **47.04/90**. The operating simulator reported **100% compliance**. The organisers score the 18 competition companies and award up to ten additional points for cost.
 
-[One-page write-up](WRITEUP.md) · [Second Look reviewer](REVIEW.md) · [Scorer checks](BREAK_IT.md) · [Submission](submission/) · [Run declaration](run.json)
+**[Open the demo](https://filobayesian.github.io/cut-the-rework-second-shift/)** · [One-page write-up](WRITEUP.md) · [Second Look reviewer](REVIEW.md) · [Scorer checks](BREAK_IT.md) · [Submission](submission/) · [Run declaration](run.json)
 
 **What changed on 22 December?** The [same 156 practice files](reports/rescore.json) went from 87.56 to 87.76. Only D03’s monthly updates gained points, from 90.94 to 95.86 on the graded scorer. The organisers excluded two steps where the reference assigned someone to review their own work. The [announced model and all 3,660 submission files](https://github.com/filobayesian/cut-the-rework-second-shift/tree/d4d335fdcd0b89d204b722ab2120583f4720b25b) are unchanged.
+
+## Watch Primary tackle all eight jobs
+
+**[Play the 96-second tour](https://filobayesian.github.io/cut-the-rework-second-shift/)** · [Download for offline use](https://github.com/filobayesian/cut-the-rework-second-shift/raw/refs/heads/main/docs/index.html) · [View the HTML](docs/index.html)
+
+Start in **Submission** to follow Primary, the only model entered in Round A. Pause at Job 1 and select **Inspect records**. Follow a fee rule from practice company D01 into Job 3, then see who reviews the work and what the agent can read. The animation replays recorded decisions. The figures below the office show measured model times.
+
+[![The Second Shift office shows the fee check beside the architecture graph, the reader input and its decision](reports/second-shift.png)](https://filobayesian.github.io/cut-the-rework-second-shift/)
+
+- **Benchmarks → Submitted files** opens all 244 files in [submission/full](submission/full/) across the 18 competition companies. The appointment example follows one R01 approval from the scan to the agent assignment. The viewer contains our predictions with no hidden answers or grades.
+- **Compare** adds two research experiments to the same moment in the replay. Choose **Try rewrite** to see how Qwen handles a new phrase, or jump to Job 6 to see how Continuous weighs staffing preferences. Only Primary produced the submitted files.
+
+For offline use, open the downloaded `index.html` in a browser. In a clone, open `docs/index.html`. The demo runs without a server or any model downloads.
 
 ## Who replaces Luca?
 
@@ -33,7 +46,7 @@ KIT="$PWD/.kit/round-a"
 python3 rebuild.py --kit "$KIT" --out fresh-build --check
 ```
 
-The last command checks the eight archive hashes, unpacks a temporary kit, fits the model, runs 64 tests, scores the baseline and all practice variants, refits 14 times, runs the robustness tests and generates all 15 submission folders in fresh interpreters. It validates the results, replays the ten distinct variants and compares predictions, fitted parameters, both offline pages and eight deterministic reports with this release. Use an empty output directory. Machine-specific timing records are allowed to vary.
+The last command checks the eight archive hashes, unpacks a temporary kit, fits the model, runs 64 tests, scores the baseline and all practice variants, refits 14 times, runs the robustness tests and generates all 15 submission folders in fresh interpreters. It validates the results, replays the ten distinct variants and compares predictions, fitted parameters, the scorecard, the staffing walkthrough and eight deterministic reports with this release. Use an empty output directory. Machine-specific timing records are allowed to vary.
 
 ### Compare the two scorers before and after the correction
 
@@ -146,7 +159,7 @@ The largest graded gain came in monthly updates. Staffing did not improve when t
 - On [standalone Job 3](reports/standalone.json), both scorers gave 100% in every practice company and in all 14 held-out folds. [Independent reviewer checks](review_checks.py) reproduced all 3,050 exported verdicts and verified all 1,008 alternative hotspot proposals on the competition inputs.
 - [Vocabulary stress](reports/stress.json) retained one verb, noun and instruction example per class, renamed the nine system-specific fields and shuffled their order. All five seeds scored 87.76/90. Real wording changes may be harder.
 - [Release audit](reports/audit.json) covers 18 companies across 15 folders, including five fresh repeats. The official validator accepted **270/270**. The audit covered **3,660 files**, replaying 180 distinct predictions and comparing repeats by path and content. All five repeats matched the headline byte for byte. The audit also checks staffing gates, contract roles, allowed context, chronology and forecasts against the kit simulator on inferred inputs. This verifies consistency and format. The hidden answer keys are unavailable.
-- **Portability.** Clean builds on CPython 3.10 through 3.15 reproduced the fitted model, both offline pages, eight deterministic reports and all 3,660 submitted files. The [constant-score test](BREAK_IT.md) also gave the same result on all six interpreters.
+- **Portability.** Clean builds on CPython 3.10 through 3.15 reproduced the fitted model, the scorecard, the staffing walkthrough, eight deterministic reports and all 3,660 submitted files. The [constant-score test](BREAK_IT.md) also gave the same result on all six interpreters.
 
 ## How the model works
 
@@ -165,5 +178,7 @@ The entry follows the Round A simulator’s arithmetic, including the adoption f
 ## Provenance
 
 I built Second Shift with Codex assistance. [First Shift](https://github.com/filobayesian/cut-the-rework-first-shift) is the independent weekend staffing entry. This repository contains the Round A source, fitted model, permitted vocabulary, reports and predictions. It excludes company input archives and answer folders. The predictor reads the selected company’s permitted files and the local model. The pre-fit run uses the public vocabulary directly. There are no hosted inference calls or external tool calls.
+
+The [interactive demo](docs/index.html) is a self-contained snapshot separate from the model rebuild. It embeds the public predictions from [9c72e47](https://github.com/filobayesian/cut-the-rework-second-shift/tree/9c72e4787a16c535a5c0c6e772a6097fcf45f9e4), selected synthetic practice examples and recorded experiment results. The office draws original pixel art in code, inspired by [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents). Jersey 10 and Space Grotesk include their SIL Open Font Licences in the HTML.
 
 Original code released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for the WORK-SELF attribution, upstream licence and synthetic data terms.
